@@ -1,0 +1,928 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\tw}{\operatorname{tw}}
+\newcommand{\loops}{\operatorname{loops}}
+\newcommand{\loopless}{\operatorname{loopless}}
+\newcommand{\Cone}{\operatorname{Cone}}
+\newcommand{\sym}{\operatorname{sym}}
+\newcommand{\rev}{\operatorname{rev}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\C}{\mathcal{C}}
+\newcommand{\OD}{\odot}
+\emergencystretch=1.5em
+
+\title[All-Coefficient Positive Association on Series-Parallel Multigraphs]{All-Coefficient Positive Association of the Random-Cluster Model on Series-Parallel Multigraphs}
+
+\author{Liuning Peng}
+\thanks{ORCID: \href{https://orcid.org/0009-0004-2819-1782}{0009-0004-2819-1782}.}
+
+\date{December 25, 2026}
+
+\subjclass[2020]{05C31, 05C83, 60K35, 82B20}
+\keywords{Random-cluster model, arboreal gas, positive association, series-parallel graphs, treewidth, SPQR tree, copositive bilinear form, exact computer-assisted proof}
+
+\begin{document}
+
+\begin{abstract}
+We prove that the two-color connectivity covariance polynomial $D_H(q;a,b;c,d)$ of the random-cluster model has exclusively nonnegative coefficients in $q$ for every finite series-parallel multigraph $H$ (i.e., $K_4$-minor-free, equivalently treewidth $\tw(H)\le 2$, permitting parallel edges, loops, and disconnected components) and for every choice of terminals $a,b,c,d\in V(H)$, covering both the disjoint four-terminal case and the common-endpoint three-terminal case ($c=a$). Via an exact minor-closed two-color expansion that preserves parallel-edge multiplicities, it follows that every $(q,\mathbf{z})$-monomial coefficient of the random-cluster connectivity covariance $\Gamma_G^{\mathrm{RC}}(a,b;c,d;q,\mathbf{z})$ is nonnegative on every finite series-parallel multigraph $G$. In particular, the connectivity positive-association conjectures of \c{C}i\c{c}eksiz and Ravichandran (2026) for the $0<q<1$ random-cluster model and for the arboreal gas (random spanning forests) hold in full generality on all series-parallel multigraphs, and every $\boldsymbol{\lambda}$-monomial coefficient of the arboreal gas covariance is nonnegative.
+
+The treewidth threshold $\tw\le 2$ is sharp: the $8$-vertex, $12$-edge layered graph $L[2,2,2,2]$ has $\tw=3$ (with an explicit $K_4$ minor and width-$3$ path decomposition) and exhibits a negative coefficient $d_4=-20$ at terminals $(0,1;6,7)$. Deleting any one of its $12$ edges restores nonnegativity ($d_L=[1,7,12,0,4]$), separating the $4$ middle-layer deletions (which are series-parallel, $\tw=2$) from the $8$ outer-layer deletions (which retain $K_4$ minors, $\tw=3$).
+
+The proof combines complete SPQR and $2$-terminal structural reductions, a $15$-dimensional $1$-mark invariant cone $\C_{1\mathrm{m}}$, a $27$-functional invariant cone $\C_{\mathrm{PLRP}}\subset\Z_{\ge 0}[q]^{91}$ for the cross-pair transfer semigroup $\langle P,L,R\rangle$, an exact single-line identity for $K(PLP)-K(P)$ via a copositive-bilinear quadratic form $Q(a,b,g,d)=a^2+b^2-g^2-d^2$ that does not lie in $\Cone(\mathcal{K}^*\otimes\mathcal{K}^*)$, an elementary analytical proof for the four-parallel base case $\mathrm{PP}$, and compact exact rational/integer certificates ($7$ core JSON files totaling $407{,}294$ bytes plus a $2{,}118$-byte supplementary diagonal $(\mathrm{S},\mathrm{S})$ certificate) verified independently using only arbitrary-precision integer and rational arithmetic.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $G=(V,E)$ be a finite multigraph (possibly disconnected, with parallel edges and loops allowed), let $q>0$, and let $\mathbf{z}=(z_e)_{e\in E}$ be positive edge weights. The \emph{random-cluster} (Fortuin--Kasteleyn) measure~\cite{FK1972,Grimmett2006} assigns to each edge subset $S\subseteq E$ probability proportional to $q^{k_G(S)}\prod_{e\in S} z_e$, where $k_G(S)$ denotes the number of connected components of the spanning subgraph $(V,S)$. Its partition function is
+\[
+Z_G(q,\mathbf{z}) := \sum_{S\subseteq E} q^{k_G(S)} \prod_{e\in S} z_e.
+\]
+For vertices $x,y\in V$, write $B_{xy}:=\{S\subseteq E : x\leftrightarrow_S y\}$ for the event that $x$ and $y$ lie in the same connected component of $(V,S)$, and let $Z_G(B_{xy})$, $Z_G(B_{ab}\cap B_{cd})$ denote the corresponding restricted sums. For $a,b,c,d\in V$, the unnormalized connectivity covariance is
+\[
+\Gamma_G^{\mathrm{RC}}(a,b;c,d;q,\mathbf{z}) := Z_G(B_{ab}\cap B_{cd})Z_G(q,\mathbf{z}) - Z_G(B_{ab})Z_G(B_{cd}).
+\]
+When $q\ge 1$, the random-cluster measure satisfies the Harris--FKG lattice condition~\cite{Harris1960,FKG1971,Grimmett2006}, so increasing events---in particular $B_{ab}$ and $B_{cd}$---are positively correlated: $\Gamma_G^{\mathrm{RC}}(a,b;c,d;q,\mathbf{z})\ge 0$. For $0<q<1$, the lattice condition reverses and individual edge indicators are widely studied under negative-dependence frameworks~\cite{Pemantle2000,GrimmettWinkler2004,BBL2009}, whereas connection events can remain positively correlated~\cite{vdBK2001}. In particular, taking $z_e=q\lambda_e$ and letting $q\to 0^+$ yields the \emph{arboreal gas} (weighted random spanning forest) measure~\cite{BCHS2021} with partition function $Z_G^{\F}(\boldsymbol{\lambda})=\sum_{F\subseteq E\text{ forest}}\prod_{e\in F}\lambda_e$ and unnormalized covariance $\Gamma_G^{\F}(a,b;c,d;\boldsymbol{\lambda})$. Recently, \c{C}i\c{c}eksiz and Ravichandran~\cite{CR2026} formulated the conjectures that $\Gamma_G^{\F}\ge 0$ for all positive edge fugacities $\boldsymbol{\lambda}$ (Conjecture~6.2) and $\Gamma_G^{\mathrm{RC}}\ge 0$ for all $0<q<1$ and positive edge weights $\mathbf{z}$ (Conjecture~6.3) on every finite graph $G$.
+
+The purpose of this paper is to prove a strictly stronger, coefficient-level theorem on the entire class of \emph{series-parallel multigraphs} (graphs with no $K_4$ minor, equivalently treewidth $\tw(H)\le 2$~\cite{Duffin1965,BLS1999,Bodlaender1998,Diestel2017}), and to establish that treewidth $2$ is the exact boundary for all-coefficient positivity.
+
+For any finite multigraph $H=(V,E)$ and any $a,b,c,d\in V$, define the \emph{two-color connectivity difference polynomial}
+\begin{equation}\label{eq:DH-def}
+D_H(q;a,b;c,d) := \frac{1}{2}\sum_{R\sqcup B = E(H)} q^{k_H(R)+k_H(B)}\bigl(X_R - X_B\bigr)\bigl(Y_R - Y_B\bigr) \in \Z[q],
+\end{equation}
+where the sum ranges over all $2^{|E(H)|}$ ordered bipartitions $(R,B)$ of $E(H)$, $X_S:=\ind[a\leftrightarrow_S b]$, and $Y_S:=\ind[c\leftrightarrow_S d]$. Following the descending power convention
+\[
+D_H(q;a,b;c,d) = \sum_{L\ge 0} d_L(H;a,b;c,d)\, q^{|V(H)|+k(H)-L},
+\]
+where $k(H):=k_H(E(H))$, nonnegativity of $D_H$ in $\Z[q]$ (written $D_H\in\Z_{\ge 0}[q]$) means $d_L(H;a,b;c,d)\ge 0$ for every integer $L\ge 0$. Throughout, for $p,r\in\Z[q]$ we write $p\ge r$ to mean $p-r\in\Z_{\ge 0}[q]$ coefficientwise, and analogously for vectors and matrices over $\Z[q]$.
+
+\begin{theorem}[All-coefficient positivity for series-parallel multigraphs]\label{thm:main}
+Let $H=(V,E)$ be any finite multigraph (possibly disconnected, and permitting parallel edges and loops) with no $K_4$ minor (equivalently $\tw(H)\le 2$). For all vertices $a,b,c,d\in V$---in particular, both when $a,b,c,d$ are pairwise distinct and when $c=a$ with $a,b,d$ distinct---we have
+\[
+D_H(q;a,b;c,d) \in \Z_{\ge 0}[q].
+\]
+\end{theorem}
+
+\begin{corollary}[Full $(q,\mathbf{z})$-monomial positivity; Conjectures~6.2 and~6.3 of~\cite{CR2026}]\label{cor:main}
+Let $G=(V,E)$ be any finite series-parallel multigraph and let $a,b,c,d\in V$. Then every $(q,\mathbf{z})$-monomial coefficient of $\Gamma_G^{\mathrm{RC}}(a,b;c,d;q,\mathbf{z})$ is nonnegative, and every $\boldsymbol{\lambda}$-monomial coefficient of $\Gamma_G^{\F}(a,b;c,d;\boldsymbol{\lambda})$ is nonnegative. In particular, Conjecture~6.3 ($0<q<1$, $z_e>0$) and Conjecture~6.2 ($\lambda_e>0$) of~\cite{CR2026} hold for every finite series-parallel multigraph (including all outerplanar graphs, all $C_k$-cactus graphs for arbitrary $k\ge 3$, all $2$-trees, fans, ladders, and nested-diamond networks).
+\end{corollary}
+
+\begin{theorem}[Sharpness at treewidth $3$]\label{thm:sharp}
+Theorem~\ref{thm:main} fails at treewidth $\tw(H)=3$. Specifically, let $L[2,2,2,2]$ be the simple $8$-vertex, $12$-edge layered graph with vertex set $\{0,\dots,7\}$ and edge set
+\[
+E = \{(i,j) : \ell\in\{0,2,4\},\; i\in\{\ell,\ell+1\},\; j\in\{\ell+2,\ell+3\}\}.
+\]
+Then $\tw(L[2,2,2,2])=3$, and at terminals $(a,b;c,d)=(0,1;6,7)$ (with $|V|+k(H)=9$),
+\[
+d_L\bigl(L[2,2,2,2];0,1;6,7\bigr) = [1,\,10,\,31,\,22,\,-20,\,16] \qquad (L=0,\dots,5),
+\]
+so the coefficient of $q^5$ is $d_4=-20<0$. By contrast, at $(0,6;1,7)$ we have $d_L=[1,12,62,134,112,52]\in\Z_{\ge 0}^6$, and deleting any single edge $e\in E$ yields $d_L(L[2,2,2,2]-e;0,1;6,7)=[1,7,12,0,4]\in\Z_{\ge 0}^5$, where the $4$ middle-layer deletions $e\in\{(2,4),(2,5),(3,4),(3,5)\}$ satisfy $\tw=2$ while the $8$ outer-layer deletions retain explicit $K_4$ minors ($\tw=3$).
+\end{theorem}
+
+\subsection{Limitations and non-claims}
+We record three explicit boundaries of our results:
+\begin{enumerate}
+\item \emph{General graphs ($\tw\ge 3$).} The pointwise conjectures of~\cite{CR2026} (Conjecture~6.3 for $0<q<1$ and Conjecture~6.2 for the arboreal gas) remain \textbf{open} for general graphs of treewidth $\ge 3$. Theorem~\ref{thm:sharp} refutes only the stronger \emph{all-coefficient} statement $D_H\in\Z_{\ge 0}[q]$ at $\tw=3$.
+\item \emph{Minimality.} We assert that $L[2,2,2,2]$ is an explicit $\tw=3$ counterexample, not that it is the unique minimum-vertex or minimum-edge counterexample among all $\tw=3$ graphs.
+\item \emph{Nature of verification.} Our proof is exact and computer-assisted using Python's arbitrary-precision \texttt{int} and \texttt{fractions.Fraction} arithmetic over $7$ core JSON certificates ($407{,}294$ bytes) plus $1$ supplementary pure-integer JSON certificate ($2{,}118$ bytes); it is not formalized in an interactive proof assistant such as Lean~4.
+\end{enumerate}
+
+\subsection{Proof blueprint}
+The global logical structure of Theorem~\ref{thm:main} is summarized in Table~\ref{tab:blueprint}. Section~\ref{sec:decomp} gives a self-contained proof of Corollary~\ref{cor:main}. Section~\ref{sec:reductions} reduces Theorem~\ref{thm:main} to $2$-connected loopless multigraphs containing no nontrivial $0$-mark $2$-terminal block. Section~\ref{sec:1mark} establishes the $1$-mark cone $\C_{1\mathrm{m}}$ and its lossless $15\to 9$ dual reduction. Section~\ref{sec:xc} analyzes the $91$-dimensional cross-pair transfer semigroup $\langle P,L,R\rangle$, the $27$-functional cone $\C_{\mathrm{PLRP}}$, the copositive-bilinear lemma for $Q(a,b,g,d)=a^2+b^2-g^2-d^2$, and the $20$-normal-form rewrite system. Section~\ref{sec:spqr} gives the exhaustive SPQR classification and base-case closure (including the analytical proof of $\mathrm{PP}$). Section~\ref{sec:sharp} proves Theorem~\ref{thm:sharp}, and Section~\ref{sec:verify} documents exact verification and code-text concordance. Appendix~\ref{app:funcs} lists every defining operator and functional explicitly, and Appendix~\ref{app:disclosure} states the AI-assistance disclosure.
+
+\begin{table}[ht]
+\centering
+\caption{Global dependency blueprint for Theorem~\ref{thm:main}, Corollary~\ref{cor:main}, and Theorem~\ref{thm:sharp}.}
+\label{tab:blueprint}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.39\textwidth}@{}}
+\toprule
+Layer & Statement & Feeds into / Evidence \\
+\midrule
+Two-color expansion & Self-contained proof of Corollary~\ref{cor:main} (preserving parallel edges) & Theorem~\ref{thm:main} $\Rightarrow$ Conjectures~6.2, 6.3~\cite{CR2026} (verified in \texttt{S1}) \\
+Degenerate, loop, component, $1$-separator & Section~\ref{sec:reductions}: all $9$ cut-vertex identities (Case~D and Case~C) & Reduces to $2$-connected loopless graphs (\texttt{Suite~2}, \texttt{S2}) \\
+$0$-mark $2$-terminal reduction & Lemma~\ref{lem:B1} ($\Z_{\ge 0}[q]$ coefficients $A_K,B_K,C_K$) & Eliminates all $0$-mark blocks with $|E(K)|\ge 2$ (\texttt{Suite~2}) \\
+$1$-mark cone $\C_{1\mathrm{m}}$ & Lemma~\ref{lem:B2}, Prop.~\ref{prop:C1m}: $8$ functionals, $6$ seeds, $15\to 9$ reduction & Covers all $1$-mark SP blocks (\texttt{Suite~1, 4}, \texttt{S5}) \\
+Cross-pair semigroup \& $\C_{\mathrm{PLRP}}$ & Prop.~\ref{prop:CPLRP} ($27$ functionals), Lemma~\ref{lem:Qt} ($Q_t$), Thm.~\ref{thm:semigroup}, Cor.~\ref{cor:20nf} & Collapses arbitrary tubes $W\in\{P,L,R\}^*$ to $20$ NFs (\texttt{Suite~3, 4}, \texttt{S3, S4}) \\
+SPQR classification & Section~\ref{sec:spqr}: $C_3,C_4$, paths, Y-trees, $K_{1,4}$, double-stars & All graphs reduce to $\mathrm{PP}$ + $13$ XC (incl.\ diagonal $(\mathrm{S},\mathrm{S})$) + $2$ SP + $3$ Case~C (\texttt{S3, S8}) \\
+Irreducible base cases & Analytical $\mathrm{PP}$ proof + $18$ exact rational/integer certs on $15^4$/$15^3$ & Closes induction for Theorem~\ref{thm:main} (\texttt{Suites~5--8, S8}) \\
+Sharpness witness & Theorem~\ref{thm:sharp}: $L[2,2,2,2]$ ($\tw=3$, $d_4=-20$) and all $12$ deletions & Sharp $\tw=2$ vs $\tw=3$ boundary (\texttt{Suite~9}, \texttt{S6}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Preliminaries and Exact Two-Color Decomposition}\label{sec:decomp}
+
+Throughout, for a finite multigraph $H=(V,E)$, the two-color sum~\eqref{eq:DH-def} satisfies the exact symmetries
+\[
+D_H(q;a,b;c,d) = D_H(q;b,a;c,d) = D_H(q;a,b;d,c) = D_H(q;c,d;a,b).
+\]
+If $a=b$ or $c=d$, then $X_R-X_B\equiv 0$ or $Y_R-Y_B\equiv 0$, so $D_H\equiv 0$. If $\{a,b\}=\{c,d\}$, then $(X_R-X_B)(Y_R-Y_B)=(X_R-X_B)^2\ge 0$ termwise, so $D_H\in\Z_{\ge 0}[q]$. Up to the symmetries above, the only remaining terminal configurations are:
+\begin{itemize}
+\item \textbf{Case~D (disjoint $4$-terminal):} $a,b,c,d$ are pairwise distinct;
+\item \textbf{Case~C (common-endpoint $3$-terminal):} $c=a$ and $a,b,d$ are pairwise distinct.
+\end{itemize}
+In our convention, every finite multigraph with $|E(H)|=0$ satisfies $D_H\equiv 0$ (when $a\ne b$, both $X_R$ and $X_B$ vanish), and every multigraph with $|V(H)|\le 2$ has at most two distinct terminals and is therefore degenerate. Notice also that for every $S\subseteq E(H)$, $k_H(S)\ge k(H)$, while every partition $(R,B)$ satisfies $k_H(R)+k_H(B)\le 2|V(H)|$, so $D_H(q)$ is a polynomial in $\Z[q]$ of degree at most $2|V(H)|$ (and in fact at most $|V(H)|+k(H)$ because $X_R-X_B$ and $Y_R-Y_B$ vanish unless both $R$ and $B$ contain edges, though for Theorem~\ref{thm:main} only nonnegativity of every coefficient of $q^e$ is required).
+
+\begin{proof}[Proof of Corollary~\ref{cor:main}]
+Expanding the products in $\Gamma_G^{\mathrm{RC}}(a,b;c,d;q,\mathbf{z})$ and symmetrizing over $(S_1,S_2)\leftrightarrow (S_2,S_1)$ yields
+\[
+\Gamma_G^{\mathrm{RC}}(a,b;c,d;q,\mathbf{z}) = \frac{1}{2}\sum_{S_1,S_2\subseteq E(G)} q^{k_G(S_1)+k_G(S_2)}(X_{S_1}-X_{S_2})(Y_{S_1}-Y_{S_2}) \prod_{e\in S_1\cap S_2} z_e^2 \prod_{e\in S_1\triangle S_2} z_e.
+\]
+Partition pairs $(S_1,S_2)$ according to $C:=S_1\cap S_2$ and $U:=S_1\cup S_2$ (so $C\subseteq U\subseteq E(G)$), and set $R:=S_1\setminus C$, $B:=S_2\setminus C$, which bijects onto ordered bipartitions $R\sqcup B = U\setminus C$. Let $G[U]/C$ be the multigraph obtained by deleting $E(G)\setminus U$ and contracting every edge of $C$ (retaining loops and parallel edges), and let $\bar{a},\bar{b},\bar{c},\bar{d}$ denote the images of $a,b,c,d$. Contracting $C$ preserves connected-component counts and connectivity relations: $k_G(C\sqcup R)=k_{G[U]/C}(R)$, $k_G(C\sqcup B)=k_{G[U]/C}(B)$, $\ind[a\leftrightarrow_{C\sqcup R}b]=\ind[\bar{a}\leftrightarrow_R\bar{b}]$, and similarly for $c,d$ and $B$. Moreover, each loop in $G[U]/C$ may be assigned to either $R$ or $B$ without changing $k$, $X$, or $Y$, contributing a factor of $2$. Writing $H_{U,C}:=\loopless(G[U]/C)$ (which removes loops while \emph{preserving parallel-edge multiplicities}), we obtain the exact identity
+\begin{equation}\label{eq:R2}
+\Gamma_G^{\mathrm{RC}}(a,b;c,d;q,\mathbf{z}) = \sum_{C\subseteq U\subseteq E(G)} \biggl(\prod_{e\in C} z_e^2 \prod_{e\in U\setminus C} z_e\biggr) 2^{\loops(G[U]/C)}\, D_{H_{U,C}}(q;\bar{a},\bar{b};\bar{c},\bar{d}).
+\end{equation}
+Because the class of $K_4$-minor-free multigraphs is closed under edge deletion and contraction, every $H_{U,C}$ has no $K_4$ minor (note that parallel edges in $H_{U,C}$ cannot be simplified away in~\eqref{eq:R2}; Supplementary Check~\texttt{S1} exhibits an explicit discrepancy on $K_4-e$ with one doubled edge). By Theorem~\ref{thm:main}, every $D_{H_{U,C}}(q;\bar{a},\bar{b};\bar{c},\bar{d})\in\Z_{\ge 0}[q]$, so every $(q,\mathbf{z})$-monomial coefficient of $\Gamma_G^{\mathrm{RC}}$ is nonnegative. In particular, $\Gamma_G^{\mathrm{RC}}\ge 0$ for all $q>0$ and $z_e>0$ (giving Conjecture~6.3 of~\cite{CR2026}).
+
+Finally, substituting $z_e=q\lambda_e$ gives $q^{k_G(S)}\prod_{e\in S}(q\lambda_e)=q^{|V(G)|+\beta_1(S)}\prod_{e\in S}\lambda_e$, where $\beta_1(S):=|S|-|V(G)|+k_G(S)\ge 0$ is the cyclomatic number, equal to $0$ if and only if $S$ is a forest. Hence $q^{-|V(G)|}Z_G(q,q\boldsymbol{\lambda})=Z_G^{\F}(\boldsymbol{\lambda})+O(q)$, so each $\boldsymbol{\lambda}$-monomial coefficient of $\Gamma_G^{\F}(a,b;c,d;\boldsymbol{\lambda})$ equals the coefficient of $q^{2|V(G)|}$ in $\Gamma_G^{\mathrm{RC}}(a,b;c,d;q,q\boldsymbol{\lambda})$, which is nonnegative. This proves Conjecture~6.2 of~\cite{CR2026} (and its monomial strengthening) on all finite series-parallel multigraphs.
+\end{proof}
+
+\section{Exact Structural Reductions: Loops, 1-Separators, and 0-Mark Blocks}\label{sec:reductions}
+
+We prove Theorem~\ref{thm:main} (Cases~D and~C simultaneously) by strong induction on the lexicographic pair $(|E(H)|,|V(H)|)$. Note that every graph with $|E(H)|=0$ or $|V(H)|\le 2$ satisfies $D_H\in\Z_{\ge 0}[q]$ by Section~\ref{sec:decomp}.
+
+\subsection{Loops and disconnected graphs}
+\begin{itemize}
+\item If $e=(v,v)\in E(H)$ is a loop, placing $e$ into $R$ or $B$ does not change $k_H(R)$, $k_H(B)$, $X_R$, $X_B$, $Y_R$, or $Y_B$, so $D_H(q)=2\,D_{H-e}(q)\in\Z_{\ge 0}[q]$ by the induction hypothesis (as $H-e$ is $K_4$-minor-free with $|E(H-e)|=|E(H)|-1$).
+\item If $H$ is disconnected and $a,b$ (or $c,d$) lie in different connected components, then $X_R=X_B=0$ (or $Y_R=Y_B=0$), so $D_H\equiv 0$. If $\{a,b\}\subseteq V(C_1)$ and $\{c,d\}\subseteq V(C_2)$ for distinct components $C_1\ne C_2$, flipping $(R,B)\leftrightarrow (B,R)$ on $E(C_2)$ alone preserves $k_H(R)+k_H(B)$ and $X_R-X_B$ while negating $Y_R-Y_B$, so $D_H\equiv 0$. Otherwise all terminals lie in a single component $C$, and
+\[
+D_H(q;a,b;c,d) = D_C(q;a,b;c,d) \prod_{C'\ne C}\biggl(\sum_{R'\sqcup B'=E(C')} q^{k_{C'}(R')+k_{C'}(B')}\biggr) \in \Z_{\ge 0}[q]
+\]
+by the induction hypothesis, since $C$ is $K_4$-minor-free with $|E(C)|\le |E(H)|$ and $|V(C)|<|V(H)|$.
+\end{itemize}
+Thus we may assume $H$ is connected and loopless (with $|V(H)|\ge 3$).
+
+\subsection{Complete \texorpdfstring{$1$}{1}-separator (cut-vertex) reduction}
+Suppose $H=H_1\cup_{\{v\}} H_2$ with $V(H_1)\cap V(H_2)=\{v\}$, $E(H)=E(H_1)\sqcup E(H_2)$, and $|E(H_1)|,|E(H_2)|\ge 1$. Both $H_1$ and $H_2$ are subgraphs of $H$, hence $K_4$-minor-free, with strictly fewer edges than $H$. For $i\in\{1,2\}$ and $x,y\in V(H_i)$, write $k_i(S):=k_{H_i}(S)$ and $e_i(R_i,B_i):=k_i(R_i)+k_i(B_i)$, and define the manifestly nonnegative polynomials in $\Z_{\ge 0}[q]$:
+\begin{align*}
+Z_i^{(2)} &:= \sum_{R_i\sqcup B_i=E(H_i)} q^{e_i(R_i,B_i)-2}, \\
+E_i(x) &:= \sum_{R_i\sqcup B_i=E(H_i)} q^{e_i(R_i,B_i)}\ind[x\leftrightarrow_{R_i} v], \\
+A_i(x,y) &:= \sum_{R_i\sqcup B_i=E(H_i)} q^{e_i(R_i,B_i)}\ind[x\leftrightarrow_{R_i} v]\ind[y\leftrightarrow_{R_i} v], \\
+C_i(x,y) &:= \sum_{R_i\sqcup B_i=E(H_i)} q^{e_i(R_i,B_i)}\ind[x\leftrightarrow_{R_i} v]\ind[y\leftrightarrow_{B_i} v].
+\end{align*}
+(Note $e_i\ge 2$ since $k_i\ge 1$.) Since $k_H(R)=k_1(R_1)+k_2(R_2)-1$ and similarly for $B$, we have $q^{k_H(R)+k_H(B)}=q^{e_1+e_2-2}$. Also, for any $x,y\in V(H_i)$,
+\[
+D_{H_i}(q;x,v;y,v) = \frac{1}{2}\sum q^{e_i}(x_i-x'_i)(y_i-y'_i) = A_i(x,y)-C_i(x,y),
+\]
+where $x_i=\ind[x\leftrightarrow_{R_i}v]$, $x'_i=\ind[x\leftrightarrow_{B_i}v]$, and similarly for $y_i,y'_i$. Moreover, $E_i(x)-C_i(x,x)=\sum q^{e_i}\ind[x\leftrightarrow_{R_i}v,\,x\not\leftrightarrow_{B_i}v]\in\Z_{\ge 0}[q]$.
+
+Let $\mathcal{M}:=\{a,b,c,d\}$ and $\mathcal{M}_i:=\mathcal{M}\cap(V(H_i)\setminus\{v\})$. Swapping $H_1\leftrightarrow H_2$ if needed, assume $|\mathcal{M}_1|\ge |\mathcal{M}_2|$.
+\begin{enumerate}
+\item \emph{$\mathcal{M}_2=\emptyset$ (all terminals in $H_1$).} Then $D_H=D_{H_1}\cdot Z_2^{(2)}\in\Z_{\ge 0}[q]$ by the induction hypothesis (both Cases~D and~C).
+\item \emph{Case~D, $(|\mathcal{M}_1|,|\mathcal{M}_2|)=(3,1)$ ($v\notin\mathcal{M}$).} By symmetry assume $a,b,c\in\mathcal{M}_1$ and $d\in\mathcal{M}_2$. Writing $Y_R=y_1y_2$, $Y_B=y'_1y'_2$ with $y_1=\ind[c\leftrightarrow_{R_1}v]$, $y_2=\ind[d\leftrightarrow_{R_2}v]$, averaging over $(R_2,B_2)\leftrightarrow(B_2,R_2)$ gives
+\[
+q^2 D_H = E_2(d)\cdot \frac{1}{2}\sum q^{e_1}(X_1-X'_1)(y_1-y'_1) = E_2(d)\,D_{H_1}(q;a,b;c,v) \in \Z_{\ge 0}[q].
+\]
+\item \emph{Case~D, $(|\mathcal{M}_1|,|\mathcal{M}_2|)=(2,2)$ ($v\notin\mathcal{M}$).} If $\{a,b\}=\mathcal{M}_1$ and $\{c,d\}=\mathcal{M}_2$, flipping $(R_2,B_2)\leftrightarrow(B_2,R_2)$ negates $Y_R-Y_B$ and fixes $X_R-X_B$, so $D_H\equiv 0$. Otherwise, up to swapping $a\leftrightarrow b$ and $c\leftrightarrow d$, we have $a,c\in\mathcal{M}_1$ and $b,d\in\mathcal{M}_2$, so $X_R=x_1x_2$, $Y_R=y_1y_2$, and symmetry yields
+\begin{multline*}
+q^2 D_H = A_1(a,c)A_2(b,d) - C_1(a,c)C_2(b,d)\\
+= D_{H_1}(q;a,v;c,v)\,A_2(b,d) + C_1(a,c)\,D_{H_2}(q;b,v;d,v) \in \Z_{\ge 0}[q],
+\end{multline*}
+using the induction hypothesis on the two common-endpoint subgraphs $H_1,H_2$.
+\item \emph{Case~D, $(|\mathcal{M}_1|,|\mathcal{M}_2|)=(2,1)$ ($v\in\mathcal{M}$).} By symmetry assume $a=v$. If $b\in\mathcal{M}_2$ (so $c,d\in\mathcal{M}_1$), then $X$ depends only on $H_2$ and $Y$ only on $H_1$, giving $D_H\equiv 0$. Otherwise $b\in\mathcal{M}_1$ and (swapping $c\leftrightarrow d$ if needed) $c\in\mathcal{M}_1$, $d\in\mathcal{M}_2$, yielding
+\[
+q^2 D_H = E_2(d)\,D_{H_1}(q;v,b;c,v) \in \Z_{\ge 0}[q].
+\]
+(Note $(|\mathcal{M}_1|,|\mathcal{M}_2|)=(1,1)$ cannot occur for $|\mathcal{M}|=4$.)
+\item \emph{Case~C ($c=a$), $(|\mathcal{M}_1|,|\mathcal{M}_2|)=(2,1)$ ($v\notin\mathcal{M}$).} If $a\in\mathcal{M}_1$, swapping $b\leftrightarrow d$ if needed gives $a,b\in\mathcal{M}_1,d\in\mathcal{M}_2$, so
+\[
+q^2 D_H = E_2(d)\,D_{H_1}(q;a,b;a,v) \in \Z_{\ge 0}[q].
+\]
+If $a\in\mathcal{M}_2$ and $b,d\in\mathcal{M}_1$, swap the labels of $H_1$ and $H_2$ so that $a\in\mathcal{M}_1$ and $b,d\in\mathcal{M}_2$. Writing $X_R=x_1x_2$, $Y_R=x_1y_2$ with $x_1^2=x_1$ gives $\sum q^{e_1}(x_1+x'_1)=2E_1(a)$ and $\sum q^{e_1}x_1x'_1=C_1(a,a)$, hence
+\begin{multline*}
+q^2 D_H = E_1(a)A_2(b,d) - C_1(a,a)C_2(b,d)\\
+= \bigl(E_1(a)-C_1(a,a)\bigr)A_2(b,d) + C_1(a,a)\,D_{H_2}(q;b,v;d,v) \in \Z_{\ge 0}[q].
+\end{multline*}
+\item \emph{Case~C ($c=a$), $(|\mathcal{M}_1|,|\mathcal{M}_2|)=(1,1)$ ($v\in\mathcal{M}$).} If $a=v$, flipping $(R_2,B_2)\leftrightarrow(B_2,R_2)$ gives $D_H\equiv 0$. Otherwise (swapping $b\leftrightarrow d$ if needed) $b=v$, $a\in\mathcal{M}_1$, $d\in\mathcal{M}_2$, so $X_R=x_1$ and $Y_R=x_1y_2$, yielding
+\[
+q^2 D_H = E_2(d)\cdot \frac{1}{2}\sum q^{e_1}(x_1-x'_1)^2 = E_2(d)\,D_{H_1}(q;a,v;a,v) \in \Z_{\ge 0}[q].
+\]
+\end{enumerate}
+(All nine nonzero/zero identities above are additionally cross-checked against direct $2^m$ enumeration in Supplementary Check~\texttt{S2}.) Thus we may assume $H$ is \textbf{$2$-connected} and loopless, with $|V(H)|\ge 3$ and $|E(H)|\ge 3$.
+
+\subsection{Elimination of nontrivial \texorpdfstring{$0$}{0}-mark \texorpdfstring{$2$}{2}-terminal blocks}
+A \emph{$2$-terminal block} of $H$ with poles $s\ne t$ is a subgraph $K=(V(K),E(K))$ with $s,t\in V(K)$ such that no vertex in $V(K)\setminus\{s,t\}$ is incident to any edge in $E(H)\setminus E(K)$; write $H_{\mathrm{out}}:=(V(H)\setminus(V(K)\setminus\{s,t\}),\,E(H)\setminus E(K))$ for its complement, so $H=H_{\mathrm{out}}\cup_{\{s,t\}} K$. It is a \emph{$0$-mark block} if $(V(K)\setminus\{s,t\})\cap\mathcal{M}=\emptyset$.
+
+\begin{lemma}[$0$-mark $2$-terminal reduction]\label{lem:B1}
+Let $H=H_{\mathrm{out}}\cup_{\{s,t\}} K$ where $K$ is a $0$-mark $2$-terminal block with poles $s\ne t$ and $|E(K)|\ge 2$. Define
+\begin{align*}
+A_K(q)&:=\sum_{00} q^{k_K(R_K)+k_K(B_K)-4}, &
+B_K(q)&:=\sum_{10} q^{k_K(R_K)+k_K(B_K)-3}, \\
+C_K(q)&:=\sum_{11} q^{k_K(R_K)+k_K(B_K)-2},
+\end{align*}
+where the sums range over bipartitions $R_K\sqcup B_K=E(K)$ indexed by $(\ind[s\leftrightarrow_{R_K}t],\ind[s\leftrightarrow_{B_K}t])\in\{00,10,11\}$. Then $A_K,B_K,C_K\in\Z_{\ge 0}[q]$, and
+\begin{equation}\label{eq:lemmaB1}
+D_H(q) = A_K(q)\,D_{H_{\mathrm{out}}}(q) + B_K(q)\,D_{H_{\mathrm{out}}+e_{st}}(q) + C_K(q)\,D_{H_{\mathrm{out}}/(s=t)}(q),
+\end{equation}
+where $e_{st}$ is a new edge between $s$ and $t$ (possibly parallel to an existing edge), and terminals are carried to their images under $s=t$ in $H_{\mathrm{out}}/(s=t)$.
+\end{lemma}
+
+\begin{proof}
+Since $k_K(S)\ge 2$ when $s\not\leftrightarrow_S t$ and $k_K(S)\ge 1$ when $s\leftrightarrow_S t$, every exponent in $A_K,B_K,C_K$ is nonnegative. Partition all bipartitions $(R,B)$ of $E(H)$ according to $(\ind[s\leftrightarrow_{R_K}t],\ind[s\leftrightarrow_{B_K}t])\in\{00,10,01,11\}$:
+\begin{itemize}
+\item For $00$, $k_H(R)=k_{\mathrm{out}}(R_{\mathrm{out}})+k_K(R_K)-2$ and similarly for $B$, contributing $A_K(q)D_{H_{\mathrm{out}}}(q)$.
+\item For $10$, $k_H(R)=k_{\mathrm{out}+e_{st}}(R_{\mathrm{out}}\cup\{e_{st}\})+k_K(R_K)-1$ and $k_H(B)=k_{\mathrm{out}+e_{st}}(B_{\mathrm{out}})+k_K(B_K)-2$, matching the terms of $D_{H_{\mathrm{out}}+e_{st}}(q)$ with $e_{st}\in R$; by $R_K\leftrightarrow B_K$ symmetry, $01$ matches the terms with $e_{st}\in B$ with the same factor $B_K(q)$, summing to $B_K(q)D_{H_{\mathrm{out}}+e_{st}}(q)$.
+\item For $11$, $k_H(R)=k_{\mathrm{out}/(s=t)}(R_{\mathrm{out}})+k_K(R_K)-1$ and similarly for $B$, contributing $C_K(q)D_{H_{\mathrm{out}}/(s=t)}(q)$.
+\end{itemize}
+Because $\mathcal{M}\subseteq V(H_{\mathrm{out}})$, connectivity between terminals is preserved in each case, proving~\eqref{eq:lemmaB1}. Whenever $B_K\ne 0$ or $C_K\ne 0$, $K$ contains an $(s,t)$-path, so contracting all but one edge (resp.\ all edges) of that path and deleting the rest of $K$ exhibits $H_{\mathrm{out}}+e_{st}$ (resp.\ $H_{\mathrm{out}}/(s=t)$) as a minor of $H$; $H_{\mathrm{out}}$ is a subgraph of $H$. All three graphs are therefore $K_4$-minor-free and have at most $|E(H)|-|E(K)|+1\le |E(H)|-1$ edges. (Note that contracting $s=t$ may create loops, parallel edges, cut-vertices, or terminal coincidences, all covered by the induction hypothesis.)
+\end{proof}
+
+Henceforth we assume that $H$ is a \textbf{$2$-connected, loopless, $K_4$-minor-free multigraph containing no $0$-mark $2$-terminal block with $|E(K)|\ge 2$}. In particular, parallel real edges between any two vertices and non-terminal vertices of degree~$2$ are unconditionally forbidden (each forms a $0$-mark $2$-terminal block with $|E|=2$).
+
+\section{The \texorpdfstring{$1$}{1}-Mark Series-Parallel Cone \texorpdfstring{$\C_{1\mathrm{m}}$}{C1m}}\label{sec:1mark}
+
+A \emph{$1$-mark $2$-terminal block} $(K;a;s,t)$ is a $2$-terminal block with poles $s\ne t$ such that $K+e_{st}$ is $K_4$-minor-free and $K$ carries a single designated terminal $a\in V(K)$ (possibly $a\in\{s,t\}$). In our reduced graph $H$, any $2$-terminal block $K$ with $V(K)\cap\mathcal{M}=\{a\}$ automatically has $K+e_{st}$ $K_4$-minor-free because $H$ is $2$-connected, so $H_{\mathrm{out}}$ contains an $(s,t)$-path whose contraction exhibits $K+e_{st}$ as a minor of $H$.
+
+Index the $5$ set partitions of $\{a,s,t\}$ as
+\[
+0:\; a|s|t\;(n_c=3), \quad
+1:\; st|a\;(n_c=2), \quad
+2:\; as|t\;(n_c=2), \quad
+3:\; at|s\;(n_c=2), \quad
+4:\; ast\;(n_c=1),
+\]
+where $n_c(p)$ is the number of blocks of partition $p$. Order the $15$ unordered pairs $\mathcal{P}_{1\mathrm{m}}=\{(p,p'):0\le p\le p'\le 4\}$ lexicographically:
+\[
+\begin{aligned}
+0:(0,0),\; 1:(0,1),\; 2:(0,2),\; 3:(0,3),\; 4:(0,4),\; 5:(1,1),\; 6:(1,2),\; 7:(1,3),\\
+8:(1,4),\; 9:(2,2),\; 10:(2,3),\; 11:(2,4),\; 12:(3,3),\; 13:(3,4),\; 14:(4,4).
+\end{aligned}
+\]
+To each $1$-mark block $(K;a;s,t)$ associate the vector $v(K)\in\Z_{\ge 0}[q]^{15}$ whose $(p,p')$-coordinate is
+\[
+v(K)_{(p,p')}(q) := \sum_{\substack{R\sqcup B=E(K)\\ \pi(R)=p,\;\pi(B)=p'}} q^{(k_K(R)-n_c(p))+(k_K(B)-n_c(p'))},
+\]
+where $\pi(S)\in\{0,\dots,4\}$ is the partition induced on $\{a,s,t\}$ by connected components of $(V(K),S)$ (when $p<p'$, by $R\leftrightarrow B$ symmetry this equals the count of ordered pairs with $\pi(R)=p,\pi(B)=p'$, and when $p=p'$ it equals the count with $\pi(R)=\pi(B)=p$).
+
+Define the three $\Z_{\ge 0}[q]$-nonnegative $15\times 15$ linear operators $M_P$ (adding a parallel edge $st$), $M_L$ (attaching a new pole $s'$ via edge $s's$ and relabeling $s'\mapsto s$), and $M_R$ (attaching $t't$ and relabeling $t'\mapsto t$), given explicitly in Appendix~\ref{app:funcs}. Let $\mathbf{e}_{(p,p')}$ denote the standard basis vector at index $(p,p')$, and let $v_0:=\mathbf{e}_{(0,4)}+\mathbf{e}_{(2,3)}$ be the vector of the $2$-edge path $s\text{--}a\text{--}t$. Direct computation (verified in \texttt{Suite~1} and \texttt{S5}) gives
+\[
+M_P(\mathbf{e}_{(2,2)})=\mathbf{e}_{(2,4)},\quad M_P(\mathbf{e}_{(3,3)})=\mathbf{e}_{(3,4)},\quad M_L M_P(\mathbf{e}_{(2,2)})=M_R M_P(\mathbf{e}_{(3,3)})=v_0.
+\]
+
+\begin{lemma}[$1$-mark generation]\label{lem:B2}
+In a reduced graph $H$ (no $0$-mark $2$-terminal block with $|E(K_0)|\ge 2$ and no $1$-separators), every $1$-mark block $(K;a;s,t)$ (with $s\ne t$ and $K+e_{st}$ $K_4$-minor-free) has its vector $v(K)$ generated from the degenerate seeds $\mathcal{S}_0:=\{\mathbf{e}_{(2,2)},\mathbf{e}_{(3,3)},\mathbf{e}_{(2,4)},\mathbf{e}_{(3,4)},\mathbf{e}_{(4,4)},v_0\}$ by a finite word in $\langle M_P,M_L,M_R\rangle$.
+\end{lemma}
+
+\begin{proof}
+We induct on $|E(K)|$. If $|E(K)|=0$, then $a\in\{s,t\}$ (giving $\mathbf{e}_{(2,2)}$ or $\mathbf{e}_{(3,3)}$), since an isolated vertex in $V(K)\setminus\{s,t\}$ would disconnect $H$. (The degenerate seed $\mathbf{e}_{(4,4)}\in\C_{1\mathrm{m}}$ is included in $\mathcal{S}_0$ for completeness, as it is produced by $M_P(\mathbf{e}_{(2,4)})=\mathbf{e}_{(2,4)}+2\mathbf{e}_{(4,4)}$.) Otherwise $|E(K)|\ge 1$; since $H$ is $2$-connected, $K$ has no component disjoint from $\{s,t\}$ and no component meeting $\{s,t\}$ in only one vertex, so $K+e_{st}$ is $2$-connected and $K_4$-minor-free. By Duffin's characterization of $2$-terminal series-parallel multigraphs~\cite{Duffin1965}, $K$ is either a single edge $e_{st}$ (forcing $a\in\{s,t\}$ and giving $\mathbf{e}_{(2,4)}$ or $\mathbf{e}_{(3,4)}$), a parallel composition $K=K_1\cup_{\{s,t\}}K_2$, or a series composition $K=K_1\cup_{\{m\}}K_2$ across a vertex $m\notin\{s,t\}$ separating $s$ from $t$ (with $|E(K_1)|,|E(K_2)|\ge 1$).
+\begin{itemize}
+\item \emph{Parallel:} One side (say $K_2$) contains no terminal in $V(K_2)\setminus\{s,t\}$, so it is a $0$-mark $2$-terminal block of $H$. Since $H$ is reduced, $|E(K_2)|=1$, i.e., $K_2=e_{st}$, and $v(K)=M_P v(K_1)$ (note that if $a\in\{s,t\}$ and $|E(K_1)|=0$, this yields $M_P(\mathbf{e}_{(2,2)})=\mathbf{e}_{(2,4)}$ or $M_P(\mathbf{e}_{(3,3)})=\mathbf{e}_{(3,4)}$).
+\item \emph{Series:} If $a\in V(K_1)\setminus\{m\}$, then $K_2$ is a $0$-mark $2$-terminal block with poles $\{m,t\}$, forcing $K_2=e_{mt}$ and $v(K)=M_R v(K_1)$. Symmetrically, if $a\in V(K_2)\setminus\{m\}$, then $K_1=e_{sm}$ and $v(K)=M_L v(K_2)$. If $a=m$, then both $K_1$ (poles $s,m$) and $K_2$ (poles $m,t$) are $0$-mark $2$-terminal blocks of $H$, forcing $K_1=e_{sm}$ and $K_2=e_{mt}$, so $K$ is the path $s\text{--}a\text{--}t$ with $v(K)=v_0$.
+\end{itemize}
+In every recursive case, $K_1$ (or $K_2$) has strictly fewer edges than $K$, completing the induction.
+\end{proof}
+
+\begin{definition}[The $1$-mark cone $\C_{1\mathrm{m}}$]\label{def:C1m}
+Define the following linear functionals on $\Z[q]^{15}$:
+\begin{align*}
+A(v) &:= v_{(0,4)} - v_{(1,2)} - v_{(1,3)} - v_{(2,3)},\\
+\mathrm{FL}(v) &:= v_{(2,2)} + v_{(2,4)} + q\bigl(v_{(0,2)}+v_{(1,2)}+v_{(2,3)}\bigr) - (1-q)A(v),\\
+\mathrm{FR}(v) &:= v_{(3,3)} + v_{(3,4)} + q\bigl(v_{(0,3)}+v_{(1,3)}+v_{(2,3)}\bigr) - (1-q)A(v),\\
+\mathrm{FL}_0(v) &:= \mathrm{FL}(v) - v_{(2,2)}, \qquad \mathrm{FR}_0(v) := \mathrm{FR}(v) - v_{(3,3)},\\
+H(v) &:= v_{(2,2)} + v_{(2,4)} + v_{(3,3)} + v_{(3,4)} + q\bigl(v_{(0,2)}+v_{(0,3)}+v_{(1,2)}+v_{(1,3)}\bigr) - 2A(v),\\
+\mathrm{LH} &:= M_L^T H, \qquad \mathrm{RH} := M_R^T H.
+\end{align*}
+Let $\F_{1\mathrm{m}}:=\{A,\mathrm{FL}_0,\mathrm{FR}_0,\mathrm{FL},\mathrm{FR},H,\mathrm{LH},\mathrm{RH}\}$ and set
+\[
+\C_{1\mathrm{m}} := \bigl\{v\in\Z_{\ge 0}[q]^{15} : f(v)\in\Z_{\ge 0}[q]\text{ for all }f\in\F_{1\mathrm{m}}\bigr\}.
+\]
+\end{definition}
+
+\begin{proposition}[Invariance of $\C_{1\mathrm{m}}$ and Theorem~B.3]\label{prop:C1m}
+Every seed in $\mathcal{S}_0$ lies in $\C_{1\mathrm{m}}$, and the operators $M_P,M_L,M_R$ map $\C_{1\mathrm{m}}$ into $\C_{1\mathrm{m}}$. Consequently, $v(K)\in\C_{1\mathrm{m}}$ for every $1$-mark block $K$ of Lemma~\ref{lem:B2}, and in particular $v_{(0,4)}(K)-v_{(1,2)}(K)-v_{(1,3)}(K)-v_{(2,3)}(K)\in\Z_{\ge 0}[q]$.
+\end{proposition}
+
+\begin{proof}
+Direct evaluation verifies $f(s)\in\Z_{\ge 0}[q]$ for all $s\in\mathcal{S}_0$ and $f\in\F_{1\mathrm{m}}$ (\texttt{Suite~1}). In the nonnegative generating basis $\mathrm{BV}_j:=\mathbf{e}_j+\mathbf{e}_4$ for $j\in\{6,7,10\}$ (i.e., $(1,2),(1,3),(2,3)$) and $\mathrm{BV}_j:=\mathbf{e}_j$ for all other $j\in\{0,\dots,14\}$, every $v\in\C_{1\mathrm{m}}$ satisfies the exact expansion
+\begin{equation}\label{eq:BV-expand}
+v = A(v)\,\mathrm{BV}_4 + \sum_{j\ne 4} v_j\,\mathrm{BV}_j,
+\end{equation}
+with all coefficients in $\Z_{\ge 0}[q]$. Exact $15$-coordinate evaluation (\texttt{Suite~1}, $24$ transitions) confirms that in this basis:
+\begin{itemize}
+\item $M_P^T A\ge A$, $M_L^T A\ge qA$, $M_R^T A\ge qA$;
+\item $M_P^T F\ge F$, $M_L^T F\ge qF$, $M_R^T F\ge 0$ for $F\in\{\mathrm{FL}_0,\mathrm{FL}\}$, and symmetrically for $\{\mathrm{FR}_0,\mathrm{FR}\}$;
+\item $M_P^T H\ge H$, $M_L^T H=\mathrm{LH}$, $M_R^T H=\mathrm{RH}$, and $M_P^T,M_L^T,M_R^T$ map $\mathrm{LH}$ and $\mathrm{RH}$ into nonnegative combinations of $\mathrm{BV}^*$.
+\end{itemize}
+Hence $f(M_{op}v)\in\Z_{\ge 0}[q]$ for all $op\in\{P,L,R\}$, $f\in\F_{1\mathrm{m}}$, and $v\in\C_{1\mathrm{m}}$. (In fact, $A$ alone admits the three-line direct proof: on $M_P$, $A' = v_{(0,4)}-v_{(1,2)}-v_{(1,3)}\ge A$; on $M_L$, $A'=q(v_{(0,4)}-v_{(1,3)}-v_{(2,3)})\ge qA$; and symmetrically on $M_R$.)
+\end{proof}
+
+\subsection{Exact \texorpdfstring{$15\to 9$}{15->9} basis reduction}\label{sec:15to9}
+Define the ordered basis $v_{15}:=(\mathrm{BV}_{\iota(0)},\dots,\mathrm{BV}_{\iota(14)})$ using the index permutation
+\[
+\iota = [4,\,10,\,11,\,13,\,9,\,12,\,2,\,3,\,14,\,6,\,7,\,8,\,0,\,1,\,5],
+\]
+corresponding to labels $(\mathrm{A},\mathrm{M},24,34,22,33,02,03,44,12,13,14,00,01,11)$, and let $v_9:=(v_{15}[0],\dots,v_{15}[8])$ be its first $9$ elements. Define the dual functional family
+\begin{multline*}
+\F_{15} := \bigl\{A,\mathrm{FL}_0,\mathrm{FR}_0,\mathrm{FL},\mathrm{FR},H,M,\\
+\widehat{24},\widehat{34},\widehat{44},e_{(2,2)},e_{(3,3)},e_{(0,2)},e_{(0,3)}\bigr\},
+\end{multline*}
+where $M(v)=v_{(2,3)}=v_{10}$, $\widehat{24}(v):=v_{(2,4)}+qv_{(1,2)}=v_{11}+qv_6$, $\widehat{34}(v):=v_{(3,4)}+qv_{(1,3)}=v_{13}+qv_7$, and $\widehat{44}(v):=v_{(4,4)}+qv_{(1,4)}=v_{14}+qv_8$. Every $f\in\F_{15}$ satisfies:
+\begin{enumerate}
+\item $f(v)\in\Z_{\ge 0}[q]$ for all $v\in\C_{1\mathrm{m}}$;
+\item $f(\mathrm{BV}_j)=0$ for $j\in\{0,1,5\}$ (i.e., $v_{15}[12..14]$, verified in \texttt{S5});
+\item $f(d_\alpha)=0$ for the three difference vectors $d_1:=\mathrm{BV}_6-q\mathrm{BV}_{11}$, $d_2:=\mathrm{BV}_7-q\mathrm{BV}_{13}$, $d_3:=\mathrm{BV}_8-q\mathrm{BV}_{14}$ (verified in \texttt{Suite~4} for $\F_{1\mathrm{m}}$ and immediate by definition for the remaining functionals).
+\end{enumerate}
+By~\eqref{eq:BV-expand}, every $v\in\C_{1\mathrm{m}}$ decomposes uniquely as
+\begin{equation}\label{eq:15to9}
+v = \tilde{v} + v_6 d_1 + v_7 d_2 + v_8 d_3 + v_0\mathrm{BV}_0 + v_1\mathrm{BV}_1 + v_5\mathrm{BV}_5,
+\end{equation}
+where $\tilde{v}\in\Cone_{\Z_{\ge 0}[q]}(v_9)$ satisfies $f(\tilde{v})=f(v)$ for all $f\in\F_{15}$.
+
+\begin{lemma}[Lossless base-case and bilinear reductions]\label{lem:15to9}
+\begin{enumerate}
+\item[(a)] Let $T$ be an $r$-linear form ($r\in\{3,4\}$) over $\Z[q]^{15}$ such that $T(v_{15}[i_1],\dots,v_{15}[i_r])=0$ whenever some $i_k\ge 12$, and suppose
+\[
+T(v_{15}[i_1],\dots,v_{15}[i_r]) - \sum_m c_m q^{s_m} \prod_{k=1}^r f_{m,k}(v_{15}[i_k]) \in \Z_{\ge 0}[q]
+\]
+for all $(i_1,\dots,i_r)\in\{0,\dots,11\}^r$, with $c_m\in\Q_{>0}$, $s_m\in\Z_{\ge 0}$, and $f_{m,k}\in\F_{15}$. Then $T(v^{(1)},\dots,v^{(r)})\in\Z_{\ge 0}[q]$ for all $v^{(1)},\dots,v^{(r)}\in\C_{1\mathrm{m}}$.
+\item[(b)] Let $B:\Z[q]^{15}\times\Z[q]^{15}\to\Z[q]^{91}$ be a bilinear map and $f:\Z[q]^{91}\to\Z[q]$ a linear functional such that: (i) $f(B(\mathrm{BV}_i,\mathrm{BV}_j))=f(B(\mathrm{BV}_j,\mathrm{BV}_i))=0$ for $i\in\{0,1,5\}$ and all $j$; (ii) $f(B(d_\alpha,\mathrm{BV}_j))\ge 0$ and $f(B(\mathrm{BV}_j,d_\alpha))\ge 0$ for $\alpha\in\{1,2,3\}$ and all $j$; and (iii) on $v_9\times v_9$,
+\[
+f(B(v_9[i],v_9[j])) - \sum_m c_m q^{s_m} g_{m,1}(v_9[i])g_{m,2}(v_9[j]) \in \Z_{\ge 0}[q]
+\]
+with $c_m\in\Q_{>0}$, $s_m\in\Z_{\ge 0}$, and $g_{m,1},g_{m,2}\in\F_{15}\cup\{\mathrm{LH},\mathrm{RH}\}$. Then $f(B(v^{(1)},v^{(2)}))\in\Z_{\ge 0}[q]$ for all $v^{(1)},v^{(2)}\in\C_{1\mathrm{m}}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(a) follows immediately from~\eqref{eq:BV-expand}, multilinearity of $T$, vanishing on $\{v_{15}[12..14]\}$, and $f_{m,k}(v^{(k)})\in\Z_{\ge 0}[q]$. For~(b), note that $\mathrm{LH},\mathrm{RH}\in\F_{1\mathrm{m}}$ also vanish on $\mathrm{BV}_0,\mathrm{BV}_1,\mathrm{BV}_5$ and $d_1,d_2,d_3$ (\texttt{Suite~4}, \texttt{S5}). Expand $v^{(1)}$ via~\eqref{eq:15to9} while keeping $v^{(2)}\in\Cone_{\Z_{\ge 0}[q]}(\mathrm{BV})$: by~(i) and~(ii), $f(B(v^{(1)},v^{(2)}))\ge f(B(\tilde{v}^{(1)},v^{(2)}))$. Next expand $v^{(2)}$ via~\eqref{eq:15to9} while keeping $\tilde{v}^{(1)}\in\Cone_{\Z_{\ge 0}[q]}(v_9)\subseteq\Cone_{\Z_{\ge 0}[q]}(\mathrm{BV})$: again by~(i) and~(ii), $f(B(\tilde{v}^{(1)},v^{(2)}))\ge f(B(\tilde{v}^{(1)},\tilde{v}^{(2)}))$. Finally~(iii) gives $f(B(\tilde{v}^{(1)},\tilde{v}^{(2)}))\ge\sum_m c_m q^{s_m} g_{m,1}(\tilde{v}^{(1)})g_{m,2}(\tilde{v}^{(2)})=\sum_m c_m q^{s_m} g_{m,1}(v^{(1)})g_{m,2}(v^{(2)})\ge 0$, since each $g_{m,\ell}\in\F_{15}\cup\{\mathrm{LH},\mathrm{RH}\}$ annihilates $d_\alpha$ and $\mathrm{BV}_0,\mathrm{BV}_1,\mathrm{BV}_5$.
+\end{proof}
+
+Note that in Lemma~\ref{lem:15to9}, the rational coefficients $c_m>0$ are used solely to certify that every integer polynomial coefficient of $T(v^{(1)},\dots,v^{(r)})$ (resp.\ $f(B(v^{(1)},v^{(2)}))$) is nonnegative as a real number, hence a nonnegative integer.
+
+\section{Cross-Pair Semigroup, \texorpdfstring{$\C_{\mathrm{PLRP}}$}{CPLRP}, and Copositive-Bilinear Reduction}\label{sec:xc}
+
+A \emph{$2$-mark $2$-terminal block} $(H_1;a,c;s,t)$ carries two designated terminals $a,c$ and two poles $s\ne t$. For a single color subset $S\subseteq E(H_1)$, its partition quotient relative to $\{s,t\}$ is encoded by a triple $(\mathrm{st},r_a,r_c)$:
+\begin{itemize}
+\item if $s\not\leftrightarrow_S t$ ($\mathrm{st}=0$, $2$ pole blocks): $r_a,r_c\in\{0\text{ (neither)},1\text{ ($s$)},2\text{ ($t$)}\}$ ($9$ states);
+\item if $s\leftrightarrow_S t$ ($\mathrm{st}=1$, $1$ pole block): $r_a,r_c\in\{0\text{ (neither)},1\text{ ($st$)}\}$ ($4$ states).
+\end{itemize}
+The resulting $13$ states give $\binom{13+1}{2}=91$ unordered two-color pairs, forming the state space $\Z[q]^{91}$ with weights $q^{(k(R)-b(R))+(k(B)-b(B))}$ where $b=2-\mathrm{st}$. (Note that even when $a=s$ and $c=t$, the block is encoded as the degenerate base vector $u_{\mathrm{base}}=\mathbf{e}_{((0,1,2),(0,1,2))}$.)
+
+Let $P,L,R\in\Z_{\ge 0}[q]^{91\times 91}$ be the forward transfer matrices adding a parallel edge $st$, extending $s's$, and extending $t't$, respectively, and let $K\in\Z[q]^{91\times 91}$ be the symmetric gluing kernel for the \emph{cross-pair} pairing: $u^T K w = D_{H_1\cup_{\{s,t\}} H_2}(q;a,b;c,d)$ whenever $u$ represents $(H_1;a,c;s,t)$ and $w$ represents $(H_2;b,d;s,t)$. For any tube word $W=w_1\cdots w_r\in\{P,L,R\}^*$, define
+\[
+M_{\mathrm{lr}}(W):=w_r\cdots w_1, \qquad M_{\mathrm{rl}}(W):=w_1\cdots w_r, \qquad K(W):=M_{\mathrm{lr}}(W)^T K = w_1^T\cdots w_r^T K,
+\]
+so that $u_0^T K(W) w_0$ evaluates $H_1\text{--}W\text{--}H_2$ (with $w_1$ adjacent to $H_1$ and $w_r$ adjacent to $H_2$). In \texttt{Suite~3} and \texttt{S3} we verify the exact $91\times 91$ identities:
+\begin{equation}\label{eq:K-identities}
+K\cdot op = op^T K \quad (op\in\{P,L,R\}), \qquad LR = RL, \qquad K(W)^T = K(W^{\rev}),
+\end{equation}
+from which it follows immediately by induction on $|W_1|$ and $|W_2|$ that
+\begin{equation}\label{eq:KW-comp}
+K(W_1 X W_2) = M_{\mathrm{lr}}(W_1)^T K(X) M_{\mathrm{rl}}(W_2) \qquad \forall\, W_1,X,W_2\in\{P,L,R\}^*.
+\end{equation}
+
+Two involutions act on the $13$ states: $\sym_{ac}$ swaps $a\leftrightarrow c$, and $\sym_{st}$ swaps $s\leftrightarrow t$ (exchanging $1\leftrightarrow 2$ when $\mathrm{st}=0$). Denote the induced $91\times 91$ permutation matrices by the same symbols, and let $\sigma_{23}$ be the $15\times 15$ involution swapping $1$-mark partitions $2\leftrightarrow 3$ (preserving $\C_{1\mathrm{m}}$ since it fixes $A,H$ and swaps $\mathrm{FL}\leftrightarrow\mathrm{FR}$, $\mathrm{FL}_0\leftrightarrow\mathrm{FR}_0$, $\mathrm{LH}\leftrightarrow\mathrm{RH}$). Let $P(v_1,v_2)$ and $S(v_1,v_2)$ denote the bilinear parallel and series compositions of two $1$-mark blocks into $\Z[q]^{91}$ (placing $v_1$'s mark at $a$ and $v_2$'s mark at $c$). Checks~\texttt{Suite~2}, \texttt{Suite~3}, and~\texttt{S3} verify:
+\begin{itemize}
+\item $u_{\mathrm{base}}=P(\mathbf{e}_{(2,2)},\mathbf{e}_{(3,3)})$;
+\item exact absorption laws on all $15\times 15$ pairs and all $15$ single indices:
+\begin{equation}\label{eq:absorb}
+P(P(v_1,v_2)) = P(M_P v_1,v_2),\quad L(S(v_1,v_2))=S(M_L v_1,v_2),\quad R(S(v_1,v_2))=S(v_1,M_R v_2),
+\end{equation}
+and $op(u_a)=u_{M_{op}a}$ for $op\in\{P,L,R\}$, where $u_a\in\Z_{\ge 0}[q]^{91}$ is the embedding of a single $1$-mark block with $c=a$ (Case~C);
+\item $\sym_{ac}$ commutes with $P,L,R,K$ and satisfies $\sym_{ac}(P(v_1,v_2))=P(v_2,v_1)$;
+\item $\sym_{st}$ conjugates $P\leftrightarrow P$, $L\leftrightarrow R$, $K(L)\leftrightarrow K(R)$, $K(LL)\leftrightarrow K(RR)$, $K(PLP)\leftrightarrow K(PRP)$, and satisfies
+\begin{equation}\label{eq:symst-PS}
+\sym_{st}(P(v_1,v_2)) = P(\sigma_{23}v_1,\sigma_{23}v_2), \qquad \sym_{st}(S(v_1,v_2)) = \sym_{ac}\bigl(S(\sigma_{23}v_2,\sigma_{23}v_1)\bigr).
+\end{equation}
+\end{itemize}
+
+\subsection{The 27-functional closed cone \texorpdfstring{$\C_{\mathrm{PLRP}}$}{CPLRP}}
+Let $\F_{\mathrm{PLRP}}\subset\Z[q]^{91}$ be the $27$-functional family defined explicitly in Appendix~\ref{app:funcs}, consisting of $14$ unscaled atomic functionals
+\begin{align*}
+&\{a_{0,0},\,a_{0,1},\,c_{0,0},\,c_{0,1},\,b_{s,0},\,b_{t,0},\,b_{st,0},\\
+&\quad b_{ts,0},\,g_{s,0},\,g_{t,0},\,d_{s,0},\,d_{t,0},\,g_1,\,d_1\}\subset\Z_{\ge 0}[q]^{91}
+\end{align*}
+and $13$ non-atomic functionals obtained by closing $\{\mathrm{dl},\,f_{cg0},\,Lf_{cg0},\,\Delta_L f_{cg0},\,RLf_{cg0},\,\mathrm{FD1},\,\mathrm{FSt},\,G_0\}$ under $\sym_{ac}$ and $\sym_{st}$ and deduplicating (in particular $\mathrm{FSt}=Lf_{cg0}$ identically):
+\begin{align*}
+&\{\mathrm{dl},\,f_{cg0},\,Lf_{cg0},\,Lf_{cg0,\mathrm{st}},\,\Delta_L f_{cg0},\,\Delta_L f_{cg0,\mathrm{st}},\,RLf_{cg0},\\
+&\quad \mathrm{FD1},\,\mathrm{FD1}_{ac},\,\mathrm{FD1}_{\mathrm{st}},\,\mathrm{FD1}_{ac\mathrm{st}},\,G_0,\,G_{0,\mathrm{st}}\}.
+\end{align*}
+Set
+\[
+\C_{\mathrm{PLRP}} := \bigl\{u\in\Z_{\ge 0}[q]^{91} : f(u)\in\Z_{\ge 0}[q]\text{ for all }f\in\F_{\mathrm{PLRP}}\bigr\}.
+\]
+Writing
+\begin{equation}\label{eq:abgd-def}
+a_{0,q}:=q a_{0,0}+a_{0,1},\quad b_{t,q}:=q b_{t,0}+c_{0,1},\quad g_{t,q}:=q g_{t,0}+g_1,\quad d_{t,q}:=q d_{t,0}+d_1,
+\end{equation}
+we have the exact identities (checked in \texttt{Suite~3})
+\begin{equation}\label{eq:FD-ids}
+\mathrm{FD1} = a_{0,q} - g_{t,q}, \qquad \mathrm{FD1}_{ac} = a_{0,q} - d_{t,q}, \qquad Lf_{cg0} = a_{0,q} + b_{t,q} - g_{t,q} - d_{t,q}.
+\end{equation}
+
+\begin{proposition}[Closure and membership of $\C_{\mathrm{PLRP}}$]\label{prop:CPLRP}
+\begin{enumerate}
+\item[(a)] $\F_{\mathrm{PLRP}}$ is closed under both $\sym_{st}$ and $\sym_{ac}$.
+\item[(b)] For every $f\in\F_{\mathrm{PLRP}}$ and $op\in\{P,L,R\}$, $op^T f$ dominates a $\Z_{\ge 0}[q]$-combination of elements of $\F_{\mathrm{PLRP}}$ (certified by $39$ exact integer transitions in \texttt{cplrp\_closure\_cert.json}, \texttt{Suite~4}). Thus $P,L,R$ preserve $\C_{\mathrm{PLRP}}$.
+\item[(c)] $u_{\mathrm{base}}\in\C_{\mathrm{PLRP}}$ (\texttt{Suite~4}), and $P(v_1,v_2),S(v_1,v_2)\in\C_{\mathrm{PLRP}}$ for all $v_1,v_2\in\C_{1\mathrm{m}}$ (certified via Lemma~\ref{lem:15to9}(b) by $26$ exact rational certificates in \texttt{cplrp\_1m\_certs.json}, \texttt{Suite~4}, plus \texttt{S5}).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+All $14$ atoms have manifestly nonnegative entries in $\Z_{\ge 0}[q]^{91}$, and $P,L,R$ as well as $P(\mathrm{BV}_i,\mathrm{BV}_j)$ and $S(\mathrm{BV}_i,\mathrm{BV}_j)$ are entrywise nonnegative (\texttt{S5}). Part~(a) is verified directly in \texttt{Suite~3} ($\sym_{st}$) and \texttt{S8} ($\sym_{ac}$). Part~(b) follows from \texttt{cplrp\_closure\_cert.json} ($39$ non-atom transitions, $62$ pure-integer terms, all checked coordinatewise on $91$ entries). Part~(c) verifies $f(u_{\mathrm{base}})\in\Z_{\ge 0}[q]$ for all $27$ functionals, checks hypotheses~(i)--(iii) of Lemma~\ref{lem:15to9}(b) for all $13$ non-atoms and both $P,S$ ($26$ certificates, $201$ rational terms, max denominator $3{,}260$), and additionally confirms $f(B(d_\alpha,d_\beta))\ge 0$ in \texttt{S5}.
+\end{proof}
+
+\subsection{The copositive-bilinear quadratic form \texorpdfstring{$Q$}{Q}}\label{sec:Qt}
+A classical theorem of Diananda~\cite{Diananda1962} characterizes copositive quadratic forms on the nonnegative orthant. Here we require an elementary \emph{copositive-bilinear} form on a $4$-dimensional polyhedral cone $\mathcal{K}$.
+
+\begin{lemma}[Copositive-bilinear form $Q$ and non-separability]\label{lem:Qt}
+Let $\mathcal{K}:=\{(a,b,g,d)\in\R_{\ge 0}^4 : g\le a,\; d\le a,\; g+d\le a+b\}$, and define the symmetric bilinear form
+\[
+Q(x,y) := x_1y_1 + x_2y_2 - x_3y_3 - x_4y_4.
+\]
+\begin{enumerate}
+\item[(a)] For all $x,y\in\mathcal{K}$, we have $Q(x,y)\ge 0$. In particular, for
+\[
+Q_t := q^2\bigl(a_{0,q}\otimes a_{0,q} + b_{t,q}\otimes b_{t,q} - g_{t,q}\otimes g_{t,q} - d_{t,q}\otimes d_{t,q}\bigr) \in \Z[q]^{91\times 91},
+\]
+every pair $u,w\in\C_{\mathrm{PLRP}}$ satisfies $u^T Q_t w \in \Z_{\ge 0}[q]$.
+\item[(b)] $Q$ does \emph{not} lie in $\Cone(\mathcal{K}^*\otimes\mathcal{K}^*)$; that is, there is no finite representation $Q=\sum_m f_m\otimes g_m$ with $f_m,g_m\in\mathcal{K}^*$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(a), let $x=(a,b,g,d)\in\mathcal{K}$ and set $\lambda_5:=\min(b,g,d)\ge 0$, together with
+\[
+\lambda_1:=b-\lambda_5,\qquad \lambda_2:=a+\lambda_5-g-d,\qquad \lambda_3:=g-\lambda_5,\qquad \lambda_4:=d-\lambda_5.
+\]
+Clearly $\lambda_1,\lambda_3,\lambda_4,\lambda_5\ge 0$. Moreover, $\lambda_2$ equals $a+b-g-d$ (if $\lambda_5=b$), $a-d$ (if $\lambda_5=g$), or $a-g$ (if $\lambda_5=d$), so $\lambda_2\ge 0$ in all three cases. With the five rays
+\[
+r_1=(0,1,0,0),\quad r_2=(1,0,0,0),\quad r_3=(1,0,1,0),\quad r_4=(1,0,0,1),\quad r_5=(1,1,1,1) \in \mathcal{K},
+\]
+we have $x=\sum_{\alpha=1}^5 \lambda_\alpha r_\alpha$. The $5\times 5$ evaluation matrix $(Q(r_\alpha,r_\beta))_{\alpha,\beta=1}^5$ is
+\[
+\begin{pmatrix}
+1 & 0 & 0 & 0 & 1\\
+0 & 1 & 1 & 1 & 1\\
+0 & 1 & 0 & 1 & 0\\
+0 & 1 & 1 & 0 & 0\\
+1 & 1 & 0 & 0 & 0
+\end{pmatrix},
+\]
+whose entries all lie in $\{0,1\}$. By bilinearity, $Q(x,y)\ge 0$ for all $x,y\in\mathcal{K}$. For $u,w\in\C_{\mathrm{PLRP}}$, at every degree $i,j\ge 0$, the coefficient vectors $x_i:=([q^i]a_{0,q}(u),[q^i]b_{t,q}(u),[q^i]g_{t,q}(u),[q^i]d_{t,q}(u))$ and $y_j:=([q^j]a_{0,q}(w),[q^j]b_{t,q}(w),[q^j]g_{t,q}(w),[q^j]d_{t,q}(w))$ belong to $\mathcal{K}\cap\Z_{\ge 0}^4$ by~\eqref{eq:FD-ids} and membership of $\mathrm{FD1},\mathrm{FD1}_{ac},Lf_{cg0}$ in $\F_{\mathrm{PLRP}}$ (and the $14$ atoms). Hence $[q^{i+j+2}](u^T Q_t w)=\sum_{i'+j'=i+j} Q(x_{i'},y_{j'})\ge 0$, proving $u^T Q_t w\in\Z_{\ge 0}[q]$.
+
+For~(b), suppose $Q=\sum_m f_m\otimes g_m$ with $f_m,g_m\in\mathcal{K}^*$. Since $f_m(r_\alpha)g_m(r_\beta)\ge 0$, the zeros $Q(r_1,r_2)=Q(r_1,r_3)=Q(r_1,r_4)=0$ force every index $m$ with $f_m(r_1)>0$ to satisfy $g_m(r_2)=g_m(r_3)=g_m(r_4)=0$. Because $r_2,r_3,r_4$ span $\{x_2=0\}$, such $g_m$ must be a positive scalar multiple of the coordinate functional $x\mapsto x_2$ (i.e., $b$), and symmetrically every term with $g_m(r_1)>0$ has $f_m$ a positive multiple of $b$. Since $Q(r_1,r_1)=1$, the sub-sum of all terms with $f_m(r_1)>0$ or $g_m(r_1)>0$ equals $b\otimes b$. Subtracting it leaves $Q':=Q-b\otimes b = a\otimes a - g\otimes g - d\otimes d \in \Cone(\mathcal{K}^*\otimes\mathcal{K}^*)$, contradicting $Q'(r_5,r_5)=1^2-1^2-1^2=-1<0$.
+\end{proof}
+
+Lemma~\ref{lem:Qt}(b) explains why no purely separable tensor decomposition in $\Cone(\F_{\mathrm{PLRP}}\otimes\F_{\mathrm{PLRP}})$ exists for $K(PLP)-K(P)$, whereas adding the single form $Q_t$ collapses the difference to $7$ unit-coefficient terms.
+
+\subsection{Exact semigroup-reduction theorems and \texorpdfstring{$20$}{20} normal forms}
+For functionals $x,y\in\Z[q]^{91}$, write $x\OD y:=x\otimes y + y\otimes x$ when $x\ne y$ and $x\OD x:=x\otimes x$.
+
+\begin{theorem}[Exact tube reductions]\label{thm:semigroup}
+Let $H=H_1\text{--}W_1 X W_2\text{--}H_2$ be a reduced $2$-connected series-parallel multigraph with $W_1,X,W_2\in\{P,L,R\}^*$, where $H_1,H_2$ have vectors $u_0,w_0\in\{u_{\mathrm{base}}\}\cup P(\C_{1\mathrm{m}},\C_{1\mathrm{m}})\cup S(\C_{1\mathrm{m}},\C_{1\mathrm{m}})\cup\sym_{ac}(S(\C_{1\mathrm{m}},\C_{1\mathrm{m}}))$, and set $u:=M_{\mathrm{lr}}(W_1)u_0\in\C_{\mathrm{PLRP}}$, $w:=M_{\mathrm{rl}}(W_2)w_0\in\C_{\mathrm{PLRP}}$. Then:
+\begin{enumerate}
+\item[(1)] \emph{($PP\ge P$)} Exact $91\times 91$ identity (residual $0/8{,}281$, \texttt{semigroup\_diff\_certs.json["PP\_P"]}):
+\[
+K(PP) - K(P) = q^2\bigl(a_{0,0}+a_{0,1}+d_{s,0}+d_{t,0}+d_1\bigr)\OD f_{cg0},
+\]
+whence $u^T K(PP) w \ge u^T K(P) w$.
+\item[(2)] \emph{($LL\ge qL$ and $RR\ge qR$)} Let $K_{\mathrm{disc}}\in\Z[q]^{91\times 91}$ be the symmetric kernel gluing $(H_1';a,c;s,t)$ to $(H_2';b,d;s',t)$ by identifying only $t=t'$ while keeping $s\ne s'$. Then (residual $0/8{,}281$, \texttt{Suite~3})
+\[
+K(LL) = 2K_{\mathrm{disc}} + qK(L).
+\]
+Moreover, $u^T K_{\mathrm{disc}} w = D_{H_1'\cup_{\{t\}}H_2'}(q;a,b;c,d)\in\Z_{\ge 0}[q]$ by the induction hypothesis on the strictly smaller $K_4$-minor-free subgraph $H_1'\cup_{\{t\}}H_2'$ (with $|E|=|E(H)|-2$ and cut-vertex $t$). Hence $u^T K(LL) w \ge q\,u^T K(L) w$, and by $\sym_{st}$ conjugation, $u^T K(RR) w \ge q\,u^T K(R) w$.
+\item[(3)] \emph{($PLP\ge P$ and $PRP\ge P$)} Exact $91\times 91$ identity (residual $0/8{,}281$, \texttt{semigroup\_diff\_certs.json["PLP\_P"]}):
+\[
+K(PLP) - K(P) = Q_t + q^2(a_{0,q}+b_{t,q})\OD f_{cg0} + q^2(g_{s,0}+g_{t,0}+g_1)\OD Lf_{cg0}.
+\]
+By Lemma~\ref{lem:Qt}(a) and Proposition~\ref{prop:CPLRP}, $u^T K(PLP) w \ge u^T K(P) w$, and by $\sym_{st}$ conjugation, $u^T K(PRP) w \ge u^T K(P) w$.
+\item[(4)] \emph{($PLRP\ge qP$)} Exact $136$-term rational certificate (\texttt{plrp\_diff\_cert.json}, max denominator $3{,}338{,}408$, residual $0/8{,}281$, \texttt{Suite~4}):
+\[
+K(PLRP)-qK(P)\in\Cone_{\Q_{>0}[q]}(\F_{\mathrm{PLRP}}\otimes\F_{\mathrm{PLRP}}),
+\]
+whence $u^T K(PLRP) w \ge q\,u^T K(P) w$.
+\item[(5)] \emph{($LR=RL$)} Exact $91\times 91$ equality $LR=RL$ (\texttt{Suite~3}), so $K(W_1RLW_2)=K(W_1LRW_2)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Items~(1), (3), (4), and~(5) follow immediately from~\eqref{eq:KW-comp}, Proposition~\ref{prop:CPLRP}, Lemma~\ref{lem:Qt}(a), and exact $91\times 91$ verification over $\Q[q]$ (\texttt{Suites~3--4}). For~(2), the two edges $(s,m),(m,s')$ of $LL$ have four two-colorings: $(R,R)$ and $(B,B)$ connect $s$ to $s'$ in one color and isolate $m$ in the other (adding a factor $q$), contributing $qK(L)$; $(R,B)$ and $(B,R)$ attach $m$ to $s$ in one color and to $s'$ in the other without connecting $s$ to $s'$ or altering component counts relative to $H_1'\cup_{\{t\}}H_2'$, contributing $2K_{\mathrm{disc}}$. In the subgraph $H'=H_1'\cup_{\{t\}}H_2'$, we have $\{a,c\}\subseteq V(H_1')$, $\{b,d\}\subseteq V(H_2')$, and $|E(H')|=|E(H)|-2<|E(H)|$: if $t\notin\mathcal{M}$, then $1$-separator Case~3 of Section~\ref{sec:reductions} reduces $D_{H'}$ to common-endpoint subgraphs; if some terminal equals $t$ (e.g., $c=t$ when $u_0=u_{\mathrm{base}}$ and $W_1$ contains no $R$-step), then either $c=d$ (degenerate, $D_{H'}\equiv 0$) or $1$-separator Case~4 yields $D_{H'}\equiv 0$ (or $E_2(d)D_{H_1'}(q;a,t;c,t)$ if $a$ or $c=t$). In every case, $u^T K_{\mathrm{disc}} w = D_{H'}\in\Z_{\ge 0}[q]$ by the induction hypothesis on $H'$. Finally, $\sym_{st}$ preserves $\C_{\mathrm{PLRP}}$ (Proposition~\ref{prop:CPLRP}(a)) and conjugates $K(LL)\leftrightarrow K(RR)$, $K(L)\leftrightarrow K(R)$, and $K(PLP)\leftrightarrow K(PRP)$, yielding the symmetric inequalities $RR\ge qR$ and $PRP\ge P$.
+\end{proof}
+
+\begin{corollary}[$20$-normal-form rewrite system]\label{cor:20nf}
+Repeatedly applying the rules
+\[
+PP\to P,\quad LL\to L,\quad RR\to R,\quad RL\to LR,\quad PLP\to P,\quad PRP\to P,\quad PLRP\to P
+\]
+reduces every word $W\in\{P,L,R\}^*$ to one of the $20$ normal forms
+\begin{multline*}
+\mathcal{N}_{20} := \{\varepsilon,L,R,LR,P,LP,RP,LRP,PL,PR,\\
+PLR,LPL,LPR,RPL,RPR,LPLR,LRPL,LRPR,RPLR,LRPLR\},
+\end{multline*}
+and every step preserves the direction $D_{\text{old}}\ge q^{\delta}D_{\text{new}}$ ($\delta\in\{0,1\}$) by Theorem~\ref{thm:semigroup}.
+\end{corollary}
+
+\begin{proof}
+Each rule either strictly decreases word length or preserves length while reducing the number of $(R,L)$-inversions, so rewriting terminates. In any normal form, every maximal subword in $\{L,R\}^*$ lies in $\{\varepsilon,L,R,LR\}$ (by $LL,RR,RL$), so no two $P$'s can occur (otherwise the intervening $\{L,R\}$-subword triggers $PP$, $PLP$, $PRP$, or $PLRP$). Hence a normal form has either $0$ occurrences of $P$ ($4$ words) or $1$ occurrence of $P$ flanked by elements of $\{\varepsilon,L,R,LR\}$ ($4\times 4=16$ words), giving exactly $20$ words. (Exhaustively confirmed on all $3{,}280$ words of length $\le 7$ in \texttt{Suite~3}.)
+\end{proof}
+
+\section{Complete SPQR Classification and Base-Case Closure}\label{sec:spqr}
+
+Let $H$ be a reduced graph (connected, loopless, $2$-connected, $K_4$-minor-free, $|V(H)|\ge 3$, with no $0$-mark $2$-terminal block of $\ge 2$ edges) and terminal set $\mathcal{M}\subseteq V(H)$, $|\mathcal{M}|\in\{3,4\}$. Let $T$ be the Tutte/SPQR decomposition tree of $H$~\cite{Tutte1966,HT1973,DBT1996}, where adjacent nodes share a virtual edge on a separating pair $\{s_e,t_e\}$, no two S-nodes are adjacent, and no two P-nodes are adjacent.
+
+\begin{lemma}[Shape of the SPQR tree of a reduced graph]\label{lem:SPQR}
+\begin{enumerate}
+\item[(a)] $T$ contains no R-nodes: every node skeleton $G_\nu$ is either an \emph{S-node} (a simple cycle of length $\ge 3$) or a \emph{P-node} (a dipole of $\ge 3$ parallel edges).
+\item[(b)] If $|V(T)|\ge 2$, then no leaf of $T$ is a P-node, and every leaf $\ell$ (with parent pole pair $\{s_\ell,t_\ell\}$) contains at least one terminal of $\mathcal{M}$ strictly inside $V(G_\ell)\setminus\{s_\ell,t_\ell\}$. Consequently, $T$ has at most $|\mathcal{M}|$ leaves.
+\item[(c)] Every degree-$2$ P-node of $T$ contains exactly one real edge (a $P$-step). Every degree-$2$ S-node of $T$ has two side paths $\pi_1,\pi_2$ connecting its two virtual-edge pole pairs; any side path containing no internal terminal has length in $\{0,1\}$ (contributing an $L$- or $R$-step, not both $0$). Thus every maximal chain of degree-$2$ nodes containing no internal terminals defines a tube word $W\in\{P,L,R\}^*$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(a), each R-node skeleton is a simple $3$-connected graph on $\ge 4$ vertices obtained by contracting each attached $2$-terminal component to its virtual edge (valid since $H$ is $2$-connected, so each component contains a path between its poles), hence is a minor of $H$. By~\cite[Lemma~3.2.1]{Diestel2017}, every $3$-connected graph on $>4$ vertices contains an edge whose contraction remains $3$-connected; induction down to $4$ vertices produces a $K_4$ minor (as the unique simple $3$-connected graph on $4$ vertices is $K_4$), contradicting $K_4$-minor-freeness. For~(b), the subgraph $K_\ell$ of $H$ corresponding to a leaf $\ell$ is a $2$-terminal block with poles $\{s_\ell,t_\ell\}$ and $|E(K_\ell)|\ge 2$ (as $G_\ell$ has $\ge 3$ edges and one is virtual), so it cannot be $0$-mark; if $\ell$ were a P-node, $V(G_\ell)\setminus\{s_\ell,t_\ell\}=\emptyset$, impossible. By the running-intersection property of $T$, the sets $V(G_\ell)\setminus\{s_\ell,t_\ell\}$ for distinct leaves $\ell$ are pairwise disjoint, so $T$ has at most $|\mathcal{M}|$ leaves. Part~(c) follows immediately because two parallel real edges in a degree-$2$ P-node or a terminal-free path of length $\ge 2$ in a degree-$2$ S-node would form a $0$-mark $2$-terminal block with $\ge 2$ edges.
+\end{proof}
+
+Observe also that whenever $T$ has a single node ($|V(T)|=1$), it cannot be a P-node (a dipole of $\ge 3$ parallel edges has $|V(H)|=2$); it must be an S-node (a simple cycle), and since no $0$-mark path of length $\ge 2$ may exist, every vertex of the cycle must lie in $\mathcal{M}$. Hence $H=C_3$ in Case~C and $H=C_4$ in Case~D.
+
+\subsection{Case~C (common-endpoint 3-terminal: \texorpdfstring{$c=a$}{c=a}, \texorpdfstring{$|\mathcal{M}|=3$}{|M|=3})}
+By Lemma~\ref{lem:SPQR}(b), $T$ has at most $3$ leaves:
+\begin{itemize}
+\item \emph{Single node ($H=C_3$):} Setting poles $\{s,t\}=\{a,b\}$ represents $H$ as $K_a\cup P(K_b,K_d)$ with $K_a=\mathbf{e}_{(2,4)}$ (edge $ab$), $K_b=\mathbf{e}_{(3,3)}$, and $K_d=v_0$ (path $a\text{--}d\text{--}b$), which is $\mathrm{CC\_P}$.
+\item \emph{Path ($2$ leaves $\ell_1,\ell_2$):} The two leaves hold at least one private terminal each ($y$ in $\ell_1$, $x$ in $\ell_2$), while the third terminal $z$ lies (i) on a separating pair $\{s_e,t_e\}$ along the path, (ii) on a side path of an internal degree-$2$ S-node $\mu$, or (iii) inside a leaf S-node (say $\ell_1$). Note that any maximal terminal-free tube between a leaf and the rest of $T$ absorbs into the leaf's $1$-mark block by Lemma~\ref{lem:B2} (and $op(u_x)=u_{M_{op}x}$ absorbs any tube facing $K_x$). In~(i), attaching $z$ as $\mathbf{e}_{(2,2)}$ (or $\mathbf{e}_{(3,3)}$) in parallel at $\{s_e,t_e\}$ gives $K_x\cup P(K_y,K_z)=\mathrm{CC\_P}$ (symmetric in $a,b,d$). In~(ii), the S-node $\mu$ forms a cycle of $K_x,K_y,K_z$ (with any single $0$-mark edge on the opposite side path absorbed via $M_L$ or $M_R$ into $K_x$). In~(iii), $y$ and $z$ sit sequentially on the cycle path of leaf $\ell_1$, yielding $S(K_y,K_z)$ (absorbing any intermediate single edge via $M_R$ into $K_y$) glued across the absorbed tube to $K_x$. In both~(ii) and~(iii), the result is $K_a\cup S(K_b,K_d)$ ($\mathrm{CC\_S}$) if $x=a$, or $K_b\cup S(K_a,K_d)$ ($\mathrm{CC\_S2}$) if $x\in\{b,d\}$ (by $b\leftrightarrow d$ symmetry, and pole-reversal symmetry $s\leftrightarrow t$ swapping $K_a,K_d$ on the two halves of $S$).
+\item \emph{Y-tree ($3$ leaves around a degree-$3$ center $\mu$):} Each leaf branch absorbs its tube into a single $1$-mark block $K_a,K_b,K_d$ attached to the three virtual edges of $\mu$. If $\mu$ is a P-node (at most $1$ extra real edge, absorbed via $M_P$), we obtain $\mathrm{CC\_P}$; if $\mu$ is an S-node (at most $1$ real edge between consecutive virtual edges, absorbed via $M_L$ or $M_R$), we obtain $\mathrm{CC\_S}$.
+\end{itemize}
+All three base cases are certified over the \emph{full} $15^3=3{,}375$ tuples of $v_{15}$ via Lemma~\ref{lem:15to9}(a) in \texttt{magic\_remaining.json} (\texttt{Suite~8}, zero use of $\mathrm{LH},\mathrm{RH}$, $0$ negative residuals):
+$\mathrm{CC\_P}$ ($5$ integer terms), $\mathrm{CC\_S}$ ($1$ integer term), and $\mathrm{CC\_S2}$ ($1$ integer term).
+
+\subsection{Case~D (disjoint 4-terminal: \texorpdfstring{$|\mathcal{M}|=4$}{|M|=4})}
+By Lemma~\ref{lem:SPQR}(b), $T$ has at most $4$ leaves. Using Lemma~\ref{lem:B2} to view every terminal-containing $2$-terminal branch as a $1$-mark block in $\C_{1\mathrm{m}}$ (with degenerate blocks $\mathbf{e}_{(2,2)},\mathbf{e}_{(3,3)}$ representing terminals sitting on poles), every configuration reduces to $B_1\text{--}W\text{--}B_2$ with $B_1,B_2\in\{P(\C_{1\mathrm{m}},\C_{1\mathrm{m}}),S(\C_{1\mathrm{m}},\C_{1\mathrm{m}}),\sym_{ac}(S(\C_{1\mathrm{m}},\C_{1\mathrm{m}}))\}$ and $W\in\{P,L,R\}^*$:
+\begin{itemize}
+\item \emph{Single node ($H=C_4$, cyclic order $x_1\text{--}x_2\text{--}x_3\text{--}x_4\text{--}x_1$):} Choosing poles $\{s,t\}=\{x_1,x_3\}$ decomposes $H$ as $P(v_0,\mathbf{e}_{(2,2)})\cup_{\{s,t\}} P(v_0,\mathbf{e}_{(3,3)})$ (with $x_2,x_4$ inside the two $v_0$'s and $x_1=s,x_3=t$ on the poles), which is $\mathrm{PP}$ (with $W=\varepsilon$) in every pairing of $\{a,b\}$ and $\{c,d\}$.
+\item \emph{Path ($2$ leaves $\ell_1,\ell_2$):} Each leaf holds $\ge 1$ private terminal ($x_1$ in $\ell_1$, $x_4$ in $\ell_2$); the other $2$ terminals $z_1,z_2$ sit in the leaves, on separating pairs $\{s_e,t_e\}$, or on side paths of internal degree-$2$ S-nodes.
+  \begin{itemize}
+  \item If $z_1$ and $z_2$ sit on opposite side paths of the \emph{same} degree-$2$ S-node $\mu$ connecting virtual edges $e_1$ (attaching $K_{x_1}$ at $\{t_{e_1},s_{e_1}\}$) and $e_2$ (attaching $K_{x_4}$ at $\{s_{e_2},t_{e_2}\}$), choose poles $\{t_{e_1},s_{e_2}\}$ to obtain $S(K_{x_1},K_{x_2})\cup_{\{t_{e_1},s_{e_2}\}} S(K_{x_3},K_{x_4})$ ($\mathrm{SS}$, $W=\varepsilon$; possibly diagonal!).
+  \item If $z_1$ and $z_2$ sit on the \emph{same} side path $\pi_1$ of a degree-$2$ S-node $\mu$ ($s_1\text{--}z_1\text{--}z_2\text{--}s_2$, absorbing any single edge on $\pi_2$ into $K_{x_4}$), splitting at poles $\{z_1,t_1\}$ gives $P(M_L(K_{x_1}),\mathbf{e}_{(2,2)})\cup_{\{z_1,t_1\}} S(v_0,K_{x_4}')$ ($\mathrm{PS}$, $W=\varepsilon$).
+  \item If $z_1$ and $z_2$ both sit inside one leaf S-node $\ell_1$ ($s_1\text{--}x_1\text{--}z_1\text{--}z_2\text{--}t_1$), splitting at $\{z_1,t_1\}$ inside $\ell_1$ (absorbing the tube from $e_1$ to $\ell_2$ into $K_{x_4}$) gives $P(K_{x_1}',\mathbf{e}_{(3,3)})\cup_{\{z_1,t_1\}} S(v_0,K_{x_4}')$ ($\mathrm{PS}$, $W=\varepsilon$).
+  \item If $z_1$ and $z_2$ sit on the \emph{same} separating pair $\{s_e,t_e\}$ (say $z_1=s_e,z_2=t_e$), absorb the entire tube from $e$ to $\ell_2$ into $K_{x_4}$ (and from $\ell_1$ to $e$ into $K_{x_1}$), yielding $P(K_{x_1},\mathbf{e}_{(2,2)})\cup_{\{s_e,t_e\}} P(K_{x_4},\mathbf{e}_{(3,3)})$ ($\mathrm{PP}$, $W=\varepsilon$).
+  \item In all remaining placements (one in each leaf, one on a separating pair and one in a leaf/S-node, or on two distinct separating pairs / S-nodes), ordering the $4$ terminals along the path splits them $2+2$ across a (possibly empty) terminal-free tube $W\in\{P,L,R\}^*$ between two $2$-mark blocks $B_1,B_2$ of type $P$ or $S$ (absorbing any single real edge inside $B_1,B_2$ into a $1$-mark block or into $W$).
+  \end{itemize}
+\item \emph{Y-tree ($3$ leaves around a degree-$3$ center $\mu$):} Either one branch carries $2$ terminals (forming $B_1\in\{P,S\}$ followed by a tube $W$ to $\mu$) and the other two branches absorb into $K_{x_3},K_{x_4}$ attached at $\mu$ (forming $B_2=P$ if $\mu$ is a P-node or $B_2=S$ if $\mu$ is an S-node, with any single real edge of $\mu$ absorbed into $W$ or $K_{x_3},K_{x_4}$); or each branch carries $1$ terminal ($K_{x_1},K_{x_2},K_{x_3}$) and the fourth terminal $x_4$ sits at $\mu$. In the latter case, if $\mu$ is a P-node ($x_4$ on a pole), we get $P(K_{x_1},\mathbf{e}_{(2,2)})\cup P(K_{x_2},K_{x_3})$ ($\mathrm{PP}$); if $\mu$ is an S-node and $x_4$ sits on an arc between two virtual edges, we get a $4$-cycle of $1$-mark blocks ($\mathrm{SS}$, possibly diagonal); if $\mu$ is an S-node and $x_4$ sits on a pole between two virtual edges $e_1,e_2$ (first absorbing any length-$1$ arc edge adjacent to $x_4$ into $K_{x_1}$ or $K_{x_2}$ via $M_R$/$M_L$ so the pole is shared by $K_{x_1}$ and $K_{x_2}$), splitting at the poles of $K_{x_1}$ gives $P(K_{x_1},\mathbf{e}_{(3,3)})\cup S(K_{x_2},K_{x_3})$ ($\mathrm{PS}$).
+\item \emph{$4$-leaf tree:} Every tree with $4$ leaves is a subdivision of either the star $K_{1,4}$ or a double-star (two degree-$3$ nodes $\mu_1,\mu_2$ joined by a terminal-free path). Absorbing each leaf branch's tube into its $1$-mark block $K_{x_i}$ yields: for $K_{1,4}$, $\mathrm{PP}$ (if the center is a P-node) or $\mathrm{SS}$ (if an S-node, possibly diagonal); for the double-star, $B_1\text{--}W\text{--}B_2$ with $B_1,B_2$ of type $P$ or $S$ and $W\in\{P,L,R\}^*$.
+\end{itemize}
+(In all cases, any $2$-mark block with two terminals on poles $\{s,t\}$ gives $u_{\mathrm{base}}=P(\mathbf{e}_{(2,2)},\mathbf{e}_{(3,3)})\in P(\C_{1\mathrm{m}},\C_{1\mathrm{m}})$.)
+
+\subsection{Same-pair reduction}
+If $B_1$ holds $\{a,b\}$ and $B_2$ holds $\{c,d\}$, the $2$-mark blocks reduce to the $5$-state quotient ($15$ unordered color pairs) with nonnegative transition matrices $T_P^{\mathrm{sp}},T_L^{\mathrm{sp}}=T_R^{\mathrm{sp}}\in\Z_{\ge 0}[q]^{15\times 15}$ and symmetric kernel $K_{\mathrm{sp}}$. \texttt{Suite~3} verifies that $(T_P^{\mathrm{sp}})^T K_{\mathrm{sp}}\ge K_{\mathrm{sp}}$, $(T_L^{\mathrm{sp}})^T K_{\mathrm{sp}}\ge qK_{\mathrm{sp}}$, and $P(\mathrm{BV}_i,\mathrm{BV}_j),S(\mathrm{BV}_i,\mathrm{BV}_j)\in\Z_{\ge 0}[q]^{15}$, and \texttt{S8} verifies $S(v_1,v_2)=S(\sigma_{23}v_2,\sigma_{23}v_1)$ (so pole orientation of an $S$-block is immaterial in the same-pair quotient). Peeling letters of $W$ one by one reduces every tube word to $W=\varepsilon$, leaving (by $(a,b)\leftrightarrow(c,d)$ symmetry) only three base cases:
+\begin{itemize}
+\item $\mathrm{PP}$: proved analytically in Section~\ref{sec:PP} below;
+\item $\mathrm{SS\_same}$ ($25$ integer terms) and $\mathrm{PS\_same}$ ($90$ integer terms): both verified over the full $15^4=50{,}625$ tuples of $v_{15}$ via Lemma~\ref{lem:15to9}(a) in \texttt{magic\_remaining.json} (\texttt{Suite~7}).
+\end{itemize}
+
+\subsection{Cross-pair reduction: \texorpdfstring{$20$}{20} normal forms \texorpdfstring{$\to 14$}{->14} base cases}
+If $B_1$ holds $\{a,c\}$ and $B_2$ holds $\{b,d\}$, then each $S$-block places its two terminals either as $(a,c)$ / $(b,d)$ (untwisted, $S(v_1,v_2)$) or as $(c,a)$ / $(d,b)$ (twisted, $\sym_{ac}(S(v_1,v_2))$). Since $\sym_{ac}$ commutes with $P,L,R,K$ and preserves $\C_{\mathrm{PLRP}}$ (Proposition~\ref{prop:CPLRP}(a)):
+\begin{itemize}
+\item By swapping $B_1\leftrightarrow B_2$ and reversing $W\mapsto W^{\rev}$ via~\eqref{eq:K-identities} if necessary, assume $(B_1,B_2)\in\{(\mathrm{S},\mathrm{S}),(\mathrm{P},\mathrm{S}),(\mathrm{P},\mathrm{P})\}$.
+\item For $(\mathrm{P},\mathrm{P})$, $\sym_{ac}(P(v_3,v_4))=P(v_4,v_3)$, so no twist arises.
+\item For $(\mathrm{P},\mathrm{S})$, any twist $\sym_{ac}$ on the right $S$-block pushes across $K(W)$ onto the left $P$-block, yielding $P(v_2,v_1)^T K(W) S(v_3,v_4)$ (untwisted).
+\item For $(\mathrm{S},\mathrm{S})$, applying $\sym_{ac}$ simultaneously to both blocks leaves two inequivalent relative orientations: \emph{parallel} $(\mathrm{S},\mathrm{S})_{\mathrm{par}}$, i.e.\ $S(v_1,v_2)^T K(W) S(v_3,v_4)$ (cyclic order $(a,c,d,b)$), and \emph{diagonal} $(\mathrm{S},\mathrm{S})_{\mathrm{diag}}$, i.e.\ $S(v_1,v_2)^T K(W)\sym_{ac}(S(v_3,v_4))$ (cyclic order $(a,c,b,d)$).
+\end{itemize}
+Applying Corollary~\ref{cor:20nf} reduces $W$ to $\mathcal{N}_{20}$. We then strip leading $P$'s into a left $P$-block, leading $L,R$'s into a left $S$-block, trailing $P$'s into a right $P$-block, and trailing $L,R$'s into a right $S$-block via~\eqref{eq:absorb} (note that $\sym_{ac}$ commutes with $L,R$, so absorption applies identically to $(\mathrm{S},\mathrm{S})_{\mathrm{diag}}$), and apply $\sym_{st}$ (valid by~\eqref{eq:symst-PS}, $\sigma_{23}(\C_{1\mathrm{m}})=\C_{1\mathrm{m}}$, and $\sym_{ac}$-invariance of $P,L,R,K$) as well as left-right reversal $W\mapsto W^{\rev}$ when $B_1=B_2$. Table~\ref{tab:nf-collapse} accounts for all $80/80$ pairs across $(\mathrm{S},\mathrm{S})_{\mathrm{par}},(\mathrm{S},\mathrm{S})_{\mathrm{diag}},(\mathrm{P},\mathrm{S}),(\mathrm{P},\mathrm{P})$ and $W\in\mathcal{N}_{20}$, every single one verified as an exact $91\times 91$ matrix identity (\texttt{S3}, \texttt{S8}).
+
+\begin{table}[ht]
+\centering
+\caption{Exact collapse of all $80$ pairs (endpoint orientation, $W\in\mathcal{N}_{20}$) onto $14$ irreducible cross-pair base cases, with certificate term counts and exact maximum rational denominators (full $15^4=50{,}625$ tuples, \texttt{Suites~5--6}, \texttt{S8}).}
+\label{tab:nf-collapse}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}llrl@{}}
+\toprule
+Endpoint & Normal forms in $\mathcal{N}_{20}$ (count) & Base case & Tube $W$ & Terms & Max denom. \\
+\midrule
+$(\mathrm{S},\mathrm{S})_{\mathrm{par}}$ & $\varepsilon,L,R,LR$ (4) & $\mathrm{SS\_cross}$ & $\varepsilon$ & $25$ & $1$ \\
+$(\mathrm{S},\mathrm{S})_{\mathrm{par}}$ & all $16$ words containing $P$ (16) & $\mathrm{SPS}$ & $P$ & $119$ & $1$ \\
+\midrule
+$(\mathrm{S},\mathrm{S})_{\mathrm{diag}}$ & $\varepsilon,L,R,LR$ (4) & $\mathrm{SS\_diag}$ & $\varepsilon$ & $4$ & $1$ \\
+$(\mathrm{S},\mathrm{S})_{\mathrm{diag}}$ & all $16$ words containing $P$ (16) & $\mathrm{SPS\_diag}$ & $P$ & $16$ & $1$ \\
+\midrule
+$(\mathrm{P},\mathrm{S})$ & $\varepsilon,L,R,LR,P,PL,PR,PLR$ (8) & $\mathrm{PS}$ & $\varepsilon$ & $1{,}465$ & $221$ digits \\
+$(\mathrm{P},\mathrm{S})$ & $LP,LPL,LPR,LPLR$; $\sym_{st}$: $RP,RPL,RPR,RPLR$ (8) & $\mathrm{PLPS}$ & $LP$ & $215$ & $2$ \\
+$(\mathrm{P},\mathrm{S})$ & $LRP,LRPL,LRPR,LRPLR$ (4) & $\mathrm{PLRPS}$ & $LRP$ & $65$ & $1$ \\
+\midrule
+$(\mathrm{P},\mathrm{P})$ & $\varepsilon,P$ (2) & $\mathrm{PP}$ & $\varepsilon$ & \multicolumn{2}{c}{analytical (\S\ref{sec:PP})} \\
+$(\mathrm{P},\mathrm{P})$ & $L,LP,PL$; $\sym_{st}$: $R,RP,PR$ (6) & $\mathrm{PLP}$ & $L$ & $3{,}380$ & $824$ digits \\
+$(\mathrm{P},\mathrm{P})$ & $LR,LRP,PLR$ (3) & $\mathrm{PLRP}$ & $LR$ & $149$ & $1$ \\
+$(\mathrm{P},\mathrm{P})$ & $LPL$; $\sym_{st}$: $RPR$ (2) & $\mathrm{PLPL}$ & $LPL$ & $572$ & $2$ \\
+$(\mathrm{P},\mathrm{P})$ & $LPR$; $\sym_{st}$: $RPL$ (2) & $\mathrm{PLPR}$ & $LPR$ & $360$ & $2$ \\
+$(\mathrm{P},\mathrm{P})$ & $LPLR$; rev: $LRPL$; $\sym_{st}$: $RPLR$; rev+$\sym_{st}$: $LRPR$ (4) & $\mathrm{PLPLR}$ & $LPLR$ & $175$ & $1$ \\
+$(\mathrm{P},\mathrm{P})$ & $LRPLR$ (1) & $\mathrm{PLRPLR}$ & $LRPLR$ & $147$ & $1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All $13$ certificate-verified cross-pair base cases pass Lemma~\ref{lem:15to9}(a) over the full $15^4=50{,}625$ tuples with zero nonzero entries on $\{v_{15}[12..14]\}$, zero negative residuals, and zero use of $\mathrm{LH}$ or $\mathrm{RH}$ (\texttt{Suite~6} for the $11$ original cases; \texttt{S8} with \texttt{certs\_supp/ss\_diag\_certs.json} for $\mathrm{SS\_diag}$ and $\mathrm{SPS\_diag}$).
+
+\subsection{Exact analytical proof of \texorpdfstring{$\mathrm{PP}$}{PP}}\label{sec:PP}
+In the four-parallel configuration $\mathrm{PP}=P(K_1,K_2,K_3,K_4)$, all permutations of the four terminals yield the same graph, so this single proof covers both same-pair and cross-pair $\mathrm{PP}$. For any $v\in\C_{1\mathrm{m}}$, recall $A,M,\mathrm{FL},\mathrm{FR},H$ from Definition~\ref{def:C1m} and define
+\[
+\widetilde{B}:=A+M,\qquad d:=\mathrm{FL}-\mathrm{FR},\qquad \ell:=\mathrm{FL}-qM+(1-q)A,\qquad r:=\mathrm{FR}-qM+(1-q)A.
+\]
+Direct inspection on all $15$ coordinates (\texttt{Suite~5}) verifies $\ell,r,M\in\Z_{\ge 0}[q]^{15}$, $\ell+r=H+2A$, and $\ell-r=d$. Since also $\mathrm{FL}+\mathrm{FR}=H+2q\widetilde{B}$ and $A\le\widetilde{B}$ coefficientwise (as $M\ge 0$), for every degree $k\ge 0$ (with $\widetilde{B}_{-1}:=0$) we have
+\[
+|[q^k]d(v)| \le \min\bigl([q^k](\ell+r),\,[q^k](\mathrm{FL}+\mathrm{FR})\bigr) \le [q^k]H(v) + 2\,m_k(v),
+\]
+where $m_k(v):=\min(\widetilde{B}_k(v),\widetilde{B}_{k-1}(v))\ge 0$. Set $m(v):=\sum_{k\ge 0} m_k(v)q^k\in\Z_{\ge 0}[q]$; then $m(v)\le\widetilde{B}(v)$ and $m(v)\le q\widetilde{B}(v)$ coefficientwise.
+
+For each pair $(v_{2i-1},v_{2i})$ ($i\in\{1,2\}$), write $B_{i,1}:=\widetilde{B}(v_{2i-1})$, $B_{i,2}:=\widetilde{B}(v_{2i})$, and similarly for $H,d,m$. Define
+\[
+V_i:=B_{i,1}B_{i,2},\qquad \widetilde{R}_i:=H_{i,1}B_{i,2}+B_{i,1}H_{i,2},\qquad W_i:=H_{i,1}H_{i,2},
+\]
+\[
+\widetilde{A}_i:=(4+q)V_i+\widetilde{R}_i,\qquad Z_i:=4V_i+2\widetilde{R}_i+W_i-d_{i,1}d_{i,2},\qquad \widetilde{Z}_i:=(4-3q-q^2)V_i+(1-q)\widetilde{R}_i.
+\]
+Since $H_{i,j},m_{i,j}\in\Z_{\ge 0}[q]$ and $|[q^k]d_{i,j}|\le [q^k](H_{i,j}+2m_{i,j})$, coefficientwise convolution gives
+\[
+d_{i,1}d_{i,2} \le (H_{i,1}+2m_{i,1})(H_{i,2}+2m_{i,2}) = W_i + 2m_{i,1}H_{i,2} + 2H_{i,1}m_{i,2} + 4m_{i,1}m_{i,2}.
+\]
+Because $m_{i,j}\le B_{i,j}$ and $m_{i,j}\le qB_{i,j}$ (all nonnegative polynomials), we have
+\[
+2m_{i,1}H_{i,2}+2H_{i,1}m_{i,2} \le (1+q)\widetilde{R}_i, \qquad 4m_{i,1}m_{i,2} \le 3qB_{i,1}B_{i,2}+q^2B_{i,1}B_{i,2} = (3q+q^2)V_i
+\]
+coefficientwise in $\Z_{\ge 0}[q]$ (writing the second slack as $3(qB_{i,1}B_{i,2}-m_{i,1}m_{i,2})+(q^2B_{i,1}B_{i,2}-m_{i,1}m_{i,2})$). Subtracting yields $Z_i-\widetilde{Z}_i\in\Z_{\ge 0}[q]$.
+
+On the other hand, exact evaluation of the $4$-linear polynomial form across \emph{all} $15^4=50{,}625$ tuples of $\mathrm{BV}$ (\texttt{Suite~5}: $48{,}513$ exact equalities, $0$ negative coefficients) proves that
+\[
+4\,D_{\mathrm{PP}}(v_1,v_2,v_3,v_4) \ge q^4\bigl[2(\widetilde{A}_1Z_2+Z_1\widetilde{A}_2)-4(1-q)\widetilde{A}_1\widetilde{A}_2\bigr]
+\]
+for all $v_1,v_2,v_3,v_4\in\C_{1\mathrm{m}}$ (since every $v\in\C_{1\mathrm{m}}$ lies in $\Cone_{\Z_{\ge 0}[q]}(\mathrm{BV})$ by~\eqref{eq:BV-expand}). Since $\widetilde{A}_1,\widetilde{A}_2\in\Z_{\ge 0}[q]$ and $Z_i-\widetilde{Z}_i\in\Z_{\ge 0}[q]$, we obtain
+\[
+4\,D_{\mathrm{PP}} \ge q^4\bigl[2(\widetilde{A}_1\widetilde{Z}_2+\widetilde{Z}_1\widetilde{A}_2)-4(1-q)\widetilde{A}_1\widetilde{A}_2\bigr].
+\]
+Substituting $\widetilde{A}_i=(4+q)V_i+\widetilde{R}_i$ and $\widetilde{Z}_i=(1-q)(4+q)V_i+(1-q)\widetilde{R}_i=(1-q)\widetilde{A}_i$, the right-hand side vanishes identically in $\Z[q]$:
+\[
+2(\widetilde{A}_1\widetilde{Z}_2+\widetilde{Z}_1\widetilde{A}_2)-4(1-q)\widetilde{A}_1\widetilde{A}_2 = 2\bigl(\widetilde{A}_1(1-q)\widetilde{A}_2+(1-q)\widetilde{A}_1\widetilde{A}_2\bigr)-4(1-q)\widetilde{A}_1\widetilde{A}_2 = 0.
+\]
+(All three monomial coefficients $V_1V_2$, $V_1\widetilde{R}_2+\widetilde{R}_1V_2$, $\widetilde{R}_1\widetilde{R}_2$ are also separately asserted to equal $0$ in \texttt{Suite~5}.) Hence $D_{\mathrm{PP}}\in\Z_{\ge 0}[q]$. Together with Sections~\ref{sec:reductions}--\ref{sec:spqr}, this completes the proof of Theorem~\ref{thm:main}. \qed
+
+\section{Sharpness at Treewidth Three}\label{sec:sharp}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+Consider the simple $8$-vertex, $12$-edge graph $L[2,2,2,2]$ with edges $\{(i,j):\ell\in\{0,2,4\},\,i\in\{\ell,\ell+1\},\,j\in\{\ell+2,\ell+3\}\}$.
+\begin{itemize}
+\item \emph{Upper bound $\tw\le 3$:} The three bags $\mathcal{B}_1=\{0,1,2,3\}$, $\mathcal{B}_2=\{2,3,4,5\}$, $\mathcal{B}_3=\{4,5,6,7\}$ form a valid path decomposition of width $\max_i |\mathcal{B}_i|-1=3$ (verified in \texttt{S6}).
+\item \emph{Lower bound $\tw\ge 3$:} The four pairwise disjoint connected branch sets $\{0,2\}$, $\{1,3\}$, $\{4,6\}$, $\{5,7\}$ are mutually adjacent via the six edges $(0,3),(2,4),(2,5),(3,4),(3,5),(4,7)\in E$, exhibiting a $K_4$ minor (\texttt{Suite~9}, \texttt{S6}). Hence $\tw(L[2,2,2,2])=3$.
+\item \emph{Exact polynomials:} Direct $2^{12}$ enumeration (\texttt{Suite~9}) yields $d_L(L[2,2,2,2];0,1;6,7)=[1,10,31,22,-20,16]$ for $L=0,\dots,5$ (with $|V|+k(H)=9$, so $[q^5]D=-20<0$), $d_L(L[2,2,2,2];0,6;1,7)=[1,12,62,134,112,52]$, and $d_L(L[2,2,2,2]-e;0,1;6,7)=[1,7,12,0,4]$ for every $e\in E$.
+\item \emph{Treewidth dichotomy under single-edge deletion (\texttt{S6}):} For the $4$ middle-layer edges $(2,4),(2,5),(3,4),(3,5)$, all four deletions are isomorphic; $L[2,2,2,2]-(2,4)$ admits the width-$2$ tree decomposition with bags
+\[\{0,2,3\},\;\{1,2,3\},\;\{2,3,5\},\;\{3,4,5\},\;\{4,5,6\},\;\{4,5,7\}\]
+and tree edges $(0,2),(1,2),(2,3),(3,4),(3,5)$ (indexing bags $0$--$5$), hence is series-parallel ($\tw=2$). For the $8$ outer-layer edges, every deletion retains an explicit $K_4$ minor ($\tw=3$):
+\begin{align*}
+-(0,2):\;&(\{1,2\},\{3\},\{4,6\},\{5,7\}), & -(4,6):\;&(\{0,2\},\{1,3\},\{4,7\},\{5\}),\\
+-(0,3):\;&(\{1,3\},\{2\},\{4,6\},\{5,7\}), & -(4,7):\;&(\{0,2\},\{1,3\},\{4,6\},\{5\}),\\
+-(1,2):\;&(\{0,2\},\{3\},\{4,6\},\{5,7\}), & -(5,6):\;&(\{0,2\},\{1,3\},\{5,7\},\{4\}),\\
+-(1,3):\;&(\{0,3\},\{2\},\{4,6\},\{5,7\}), & -(5,7):\;&(\{0,2\},\{1,3\},\{5,6\},\{4\}). \qedhere
+\end{align*}
+\end{itemize}
+\end{proof}
+
+\section{Exact Computer-Assisted Verification and Concordance}\label{sec:verify}
+
+The entire proof package is reproduced single-core on Python~3.9.6 using only standard-library modules (\texttt{\_\_future\_\_}, \texttt{collections}, \texttt{copy}, \texttt{fractions.Fraction}, \texttt{int}, \texttt{itertools}, \texttt{json}, \texttt{pathlib}, \texttt{random}, \texttt{re}, \texttt{sys}, \texttt{typing}) via a single fail-closed command \texttt{./reproduce.sh}, which:
+\begin{enumerate}
+\item verifies SHA-256 checksums (\texttt{code/CORE\_SHA256SUMS.txt}) for all $12$ core local Python modules (the verifier plus all $11$ transitively imported helper modules) and all $7$ original JSON certificates;
+\item executes the AST and JSON zero-floating-point audit (\texttt{code/ast\_zero\_float\_audit.py}), confirming zero imports or uses of external solvers or floating-point libraries (and forbidding \texttt{eval}, \texttt{exec}, \texttt{pow}, \texttt{importlib}, negative exponents, and non-canonical numeric strings), zero float tokens in all $7+1$ JSON certificates (\texttt{parse\_float=REJECT}, \texttt{parse\_constant=REJECT}), $11/11$ completely clean helper/supplement modules, and isolating the only two non-proof sites: \texttt{rng.random() < 0.5} at line~1273 of \texttt{verify\_conjecture\_b\_certificate.py} (inside Suite~9's random SP multigraph smoke test) and the unreachable dead function \texttt{main()} in \texttt{final\_solve\_2.py} (only \texttt{make\_LR\_2A} is imported);
+\item executes \texttt{code/verify\_conjecture\_b\_certificate.py} (single-core, under $7$\,s, $<50$\,MB peak RSS), passing \texttt{10/10} suites and catching \texttt{16/16} negative tamper tests;
+\item executes \texttt{code/audit\_supplements.py}, passing supplementary exact checks \texttt{S1}--\texttt{S8} (including the Gate~5 diagonal $(\mathrm{S},\mathrm{S})$ closure certificates \texttt{SS\_diag} and \texttt{SPS\_diag} with $2/2$ tamper tests caught);
+\item asserts every expected log marker and prints \texttt{REPRODUCE\_ALL\_OK}.
+\end{enumerate}
+
+Table~\ref{tab:certs} lists all $7$ original plus $1$ supplementary JSON certificates, and Table~\ref{tab:concordance} maps every formal statement in this paper to its exact verification suite.
+
+\begin{table}[ht]
+\centering
+\caption{Exact rational/integer certificate manifest (\texttt{code/certs/}: $7$ files, $407{,}294$\,B; \texttt{code/certs\_supp/}: $1$ file, $2{,}118$\,B; total $409{,}412$\,B, $0$ float tokens).}
+\label{tab:certs}
+\footnotesize
+\begin{tabular}{@{}l r >{\raggedright\arraybackslash}p{0.42\textwidth} l@{}}
+\toprule
+Certificate file & Size (B) & Contents / term counts & Max denom. / shift \\
+\midrule
+\texttt{cplrp\_closure\_cert.json} & $1{,}794$ & $39$ transitions ($62$ terms), $\C_{\mathrm{PLRP}}$ closure & $1$ / $q^1$ \\
+\texttt{cplrp\_1m\_certs.json} & $5{,}152$ & $26$ proofs ($201$ terms), $P,S(\C_{1\mathrm{m}},\C_{1\mathrm{m}})\subseteq\C_{\mathrm{PLRP}}$ & $3{,}260$ / $q^4$ \\
+\texttt{plrp\_diff\_cert.json} & $5{,}397$ & $136$ terms, $K(PLRP)-qK(P)$, residual $0/8{,}281$ & $3{,}338{,}408$ / $q^5$ \\
+\texttt{semigroup\_diff\_certs.json} & $402$ & $\mathrm{PP\_P}$ ($5$ terms), $\mathrm{PLP\_P}$ ($Q_t$ + $7$ terms), $0/8{,}281$ & $1$ / $q^3$ \\
+\texttt{magic\_peel\_certs.json} & $370{,}390$ & $\mathrm{SPS}(119),\mathrm{PLPS}(215),\mathrm{PLPR}(360),\mathrm{PLPL}(572),$ & $824$ digits / $q^9$ \\
+ & & $\mathrm{PS}(1465),\mathrm{PLP}(3380)$ on full $15^4=50{,}625$ & \\
+\texttt{magic\_4\_more.json} & $18{,}909$ & $\mathrm{PLRPLR}(147),\mathrm{PLRPS}(65),\mathrm{PLRP}(149),\mathrm{PLPLR}(175)$ & $1$ / $q^9$ \\
+\texttt{magic\_remaining.json} & $5{,}250$ & $\mathrm{SS\_cross}(25),\mathrm{SS\_same}(25),\mathrm{PS\_same}(90),$ & $1$ / $q^8$ \\
+ & & $\mathrm{CC\_P}(5),\mathrm{CC\_S}(1),\mathrm{CC\_S2}(1)$ on $15^4$/$15^3$ & \\
+\midrule
+\texttt{certs\_supp/ss\_diag\_certs.json} & $2{,}118$ & $\mathrm{SS\_diag}(4),\mathrm{SPS\_diag}(16)$ on full $15^4=50{,}625$ & $1$ / $q^5$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{Paper-to-verifier concordance table.}
+\label{tab:concordance}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.31\textwidth}>{\raggedright\arraybackslash}p{0.64\textwidth}@{}}
+\toprule
+Paper component & Verification suite / exact check \\
+\midrule
+Corollary~\ref{cor:main} (\texttt{R2} multigraph) & \texttt{S1} ($5/5$ graphs incl.\ parallel+loop+ce+disconn.; \texttt{strip\_parallel} fails) \\
+Section~\ref{sec:reductions} ($1$-sep., Lemma~\ref{lem:B1}) & \texttt{Suite~2} ($4$ blocks, $6$ $1$-sep.), \texttt{S2} ($9/9$ + $a=v$ $1$-sep.\ identities vs $2^m$) \\
+Lemma~\ref{lem:B2}, Prop.~\ref{prop:C1m} ($\C_{1\mathrm{m}}$) & \texttt{Suite~1} ($10$ words vs $2^m$, $6$ seeds, $8$ funcs, $24$ transitions) \\
+Lemma~\ref{lem:15to9} ($15\to 9$ reduction) & \texttt{Suite~4}, \texttt{S5} (invertibility, $16/16$ incl.\ $\mathrm{LH},\mathrm{RH}$ vanish on $v_{15}[12..14]+d_\alpha$, $f(B(d_\alpha,d_\beta))\ge 0$) \\
+Prop.~\ref{prop:CPLRP} ($\C_{\mathrm{PLRP}}$) & \texttt{Suite~4} ($27$ funcs, $39/39$ closure, $u_{\mathrm{base}}$, $26/26$ $P/S$ certs), \texttt{S5} ($P,L,R,\Delta_L\ge 0$), \texttt{S8} ($\sym_{ac}$) \\
+Lemma~\ref{lem:Qt} ($Q_t$ copositive-bilinear) & \texttt{Suite~3} ($25/25$ ray pairs, $\lambda$ decomp.), \texttt{S4} ($Q_t$ shift $2$, $Q'(r_5,r_5)=-1$) \\
+Thm.~\ref{thm:semigroup}, Cor.~\ref{cor:20nf} & \texttt{Suite~3} ($K_{\mathrm{disc}}$ vs $2^m$, $LR=RL$, $K(W_1XW_2)$, $3{,}280$ words $\to 20$ NFs), \texttt{Suite~4} \\
+Table~\ref{tab:nf-collapse}, base cases & \texttt{S3} ($60/60$ pairs, $\sym_{st}/\sym_{ac}/\sigma_{23}$), \texttt{Suites~5--8}, \texttt{S8} ($\mathrm{SS\_diag},\mathrm{SPS\_diag}$ + $2^m$) \\
+Analytical $\mathrm{PP}$ proof (\S\ref{sec:PP}) & \texttt{Suite~5} (identities, monomials $=0$, $48{,}513$ eq / $0$ neg on $15^4=50{,}625$) \\
+Theorem~\ref{thm:sharp} ($L[2,2,2,2]$) & \texttt{Suite~9} ($K_4$ minor, $[1,10,31,22,-20,16]$, all $12$ $-e$), \texttt{S6} ($\tw$ dichotomy + tree check) \\
+Ground-truth \& tamper tests & \texttt{Suite~9} ($K_{2,4},C_4\mathrm{L}_2,\mathrm{PLP},\mathrm{SPS}$, $60$ random SP), \texttt{Suite~10} ($16/16$), \texttt{S8} ($2/2$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\appendix
+
+\section{Explicit Definitions of \texorpdfstring{$M_P,M_L,M_R$}{MP,ML,MR} and \texorpdfstring{$\F_{\mathrm{PLRP}}$}{FPLRP}}\label{app:funcs}
+
+\subsection{The \texorpdfstring{$15\times 15$}{15x15} operators \texorpdfstring{$M_P,M_L,M_R$}{MP,ML,MR}}
+Using the $15$-pair ordering of Section~\ref{sec:1mark}, the nonzero output coordinates are:
+\begin{itemize}
+\item $M_P$: $(0,1)'=(0,0)+(0,1)$, $(0,4)'=(0,2)+(0,3)+(0,4)$, $(1,1)'=2(0,1)+2(1,1)$, $(1,2)'=(0,2)+(1,2)$, $(1,3)'=(0,3)+(1,3)$, $(1,4)'=(0,4)+(1,2)+(1,3)+2(1,4)$, $(2,4)'=(2,2)+(2,3)+(2,4)$, $(3,4)'=(2,3)+(3,3)+(3,4)$, $(4,4)'=2(2,4)+2(3,4)+2(4,4)$.
+\item $M_L$: $(0,0)'=2q(0,0)+2(0,1)+2(0,2)$, $(0,1)'=q(0,1)+(1,1)+(1,2)$, $(0,2)'=q(0,2)+(1,2)+(2,2)$, $(0,3)'=2q(0,3)+(0,4)+(1,3)+(2,3)$, $(0,4)'=q(0,4)+(1,4)+(2,4)$, $(1,3)'=q(1,3)+(1,4)$, $(2,3)'=q(2,3)+(2,4)$, $(3,3)'=2q(3,3)+2(3,4)$, $(3,4)'=q(3,4)+(4,4)$.
+\item $M_R$: obtained from $M_L$ by exchanging partition indices $2\leftrightarrow 3$.
+\end{itemize}
+For completeness, the two adjoint functionals $\mathrm{LH}=M_L^TH$ and $\mathrm{RH}=M_R^TH$ in Definition~\ref{def:C1m} are
+\begin{align*}
+\mathrm{LH}(v) &= q^2v_{(0,2)}+2q^2v_{(0,3)}-qv_{(0,4)}+qv_{(1,2)}+(3q+q^2)v_{(1,3)}+qv_{(1,4)}\\
+&\quad + qv_{(2,2)}+3qv_{(2,3)}+2qv_{(3,3)}+(2+q)v_{(3,4)}+v_{(4,4)},
+\end{align*}
+and $\mathrm{RH}$ is obtained from $\mathrm{LH}$ by exchanging partition indices $2\leftrightarrow 3$.
+
+\subsection{The \texorpdfstring{$27$}{27} functionals of \texorpdfstring{$\F_{\mathrm{PLRP}}$}{FPLRP}}
+Each functional $f\in\Z[q]^{91}$ is defined on unordered state pairs $(r,b)$ ($0\le r\le b\le 12$) by summing a predicate $\phi(s_r,s_b)$ over the ordered orientations $\{(r,b)\}$ if $r=b$, or $\{(r,b),(b,r)\}$ if $r<b$. Write $s=(\mathrm{st},a,c)$ and $s'=(\mathrm{st}',a',c')$, and define $\mathrm{at}_s(s',m):=\ind[m\ne 0]$ if $\mathrm{st}'=1$ and $\ind[m=1]$ if $\mathrm{st}'=0$, and $\mathrm{at}_t(s',m):=\ind[m\ne 0]$ if $\mathrm{st}'=1$ and $\ind[m=2]$ if $\mathrm{st}'=0$. The $14$ unscaled atomic indicator predicates $\phi(s,s')\in\{0,1\}$ are:
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{\qquad}ll@{}}
+\toprule
+Atom & Predicate $\phi(s,s')=1$ & Atom & Predicate $\phi(s,s')=1$ \\
+\midrule
+$a_{0,0}$ & $\mathrm{st}'=0,\, a\ne 0,\, c\ne 0$ & $b_{ts,0}$ & $\mathrm{st}'=0,\, \mathrm{at}_t(s',a'),\, \mathrm{at}_s(s',c')$ \\
+$a_{0,1}$ & $\mathrm{st}'=1,\, a\ne 0,\, c\ne 0$ & $g_{s,0}$ & $\mathrm{st}'=0,\, a\ne 0,\, \mathrm{at}_s(s',c')$ \\
+$c_{0,0}$ & $\mathrm{st}'=0,\, a'\ne 0,\, c'\ne 0$ & $g_{t,0}$ & $\mathrm{st}'=0,\, a\ne 0,\, \mathrm{at}_t(s',c')$ \\
+$c_{0,1}$ & $\mathrm{st}'=1,\, a'\ne 0,\, c'\ne 0$ & $d_{s,0}$ & $\mathrm{st}'=0,\, \mathrm{at}_s(s',a'),\, c\ne 0$ \\
+$b_{s,0}$ & $\mathrm{st}'=0,\, \mathrm{at}_s(s',a'),\, \mathrm{at}_s(s',c')$ & $d_{t,0}$ & $\mathrm{st}'=0,\, \mathrm{at}_t(s',a'),\, c\ne 0$ \\
+$b_{t,0}$ & $\mathrm{st}'=0,\, \mathrm{at}_t(s',a'),\, \mathrm{at}_t(s',c')$ & $g_1$ & $\mathrm{st}'=1,\, a\ne 0,\, c'\ne 0$ \\
+$b_{st,0}$ & $\mathrm{st}'=0,\, \mathrm{at}_s(s',a'),\, \mathrm{at}_t(s',c')$ & $d_1$ & $\mathrm{st}'=1,\, a'\ne 0,\, c\ne 0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Writing $c_0:=c_{0,0}+c_{0,1}$, $\Delta_L:=\frac{1}{2}(L^2-qL)$ (evenness asserted in \texttt{build\_c\_plrp()}; entrywise nonnegativity in $\Z_{\ge 0}[q]^{91\times 91}$ asserted in \texttt{S5}), and using~\eqref{eq:abgd-def}, the $8$ seed non-atomic functionals are
+\begin{align*}
+\mathrm{dl} &:= c_{0,1}-a_{0,1}, &
+f_{cg0} &:= c_0 - g_1 - g_{s,0} - g_{t,0},\\
+Lf_{cg0} &:= L^T f_{cg0}, &
+\Delta_L f_{cg0} &:= \Delta_L^T f_{cg0},\\
+RLf_{cg0} &:= R^T L^T f_{cg0}, &
+\mathrm{FD1} &:= a_{0,q} - g_{t,q},\\
+\mathrm{FSt} &:= b_{t,q} + a_{0,q} - g_{t,q} - d_{t,q}\;(=Lf_{cg0}), &
+G_0 &:= q c_0 + b_{t,q} - a_{0,q}.
+\end{align*}
+Closing these under the group $\{\id,\sym_{ac},\sym_{st},\sym_{ac}\sym_{st}\}$ and removing duplicates yields exactly the $13$ distinct non-atomic functionals listed in Section~\ref{sec:xc} (and $14+13=27$ total functionals in $\F_{\mathrm{PLRP}}$).
+
+\section{AI-Assistance Disclosure and Code Availability}\label{app:disclosure}
+
+AI tools were used during proof exploration, certificate generation, supplementary verification scripting, and manuscript editing/typesetting. No AI system is listed as an author. Every mathematical claim, reduction case, algebraic identity, certificate file, and bibliographic citation was independently audited against exact arbitrary-precision execution (\texttt{./reproduce.sh}), primary literature metadata, and a cold-start adversarial review. The human author assumes full responsibility for the correctness and completeness of this paper.
+
+\begin{sloppypar}
+The complete self-contained verification package (\texttt{code/}, \texttt{code/certs/}, \texttt{code/certs\_supp/}, \texttt{code/CORE\_SHA256SUMS.txt}, \texttt{code/ast\_zero\_float\_audit.py}, \texttt{code/audit\_supplements.py}, \texttt{reproduce.sh}, and \texttt{logs/}) accompanies this manuscript and reproduces all computational assertions in under $15$ seconds on a single CPU core.
+\end{sloppypar}
+
+\begin{thebibliography}{99}
+
+\bibitem{BCHS2021}
+R.~Bauerschmidt, N.~Crawford, T.~Helmuth, and A.~Swan,
+\emph{Random spanning forests and hyperbolic symmetry},
+Comm.\ Math.\ Phys.\ \textbf{381} (2021), 1223--1261.
+doi:10.1007/s00220-020-03921-y.
+
+\bibitem{vdBK2001}
+J.~van den Berg and J.~Kahn,
+\emph{A correlation inequality for connection events in percolation},
+Ann.\ Probab.\ \textbf{29} (2001), no.~1, 123--126.
+doi:10.1214/aop/1008956324.
+
+\bibitem{Bodlaender1998}
+H.~L.~Bodlaender,
+\emph{A partial $k$-arboretum of graphs with bounded treewidth},
+Theoret.\ Comput.\ Sci.\ \textbf{209} (1998), no.~1--2, 1--45.
+doi:10.1016/S0304-3975(97)00228-4.
+
+\bibitem{BBL2009}
+J.~Borcea, P.~Br\"and\'en, and T.~M.~Liggett,
+\emph{Negative dependence and the geometry of polynomials},
+J.\ Amer.\ Math.\ Soc.\ \textbf{22} (2009), no.~2, 521--567.
+doi:10.1090/S0894-0347-08-00618-8.
+
+\bibitem{BLS1999}
+A.~Brandst\"adt, V.~B.~Le, and J.~P.~Spinrad,
+\emph{Graph Classes: A Survey},
+SIAM Monographs on Discrete Mathematics and Applications, Vol.~3, SIAM, Philadelphia, 1999.
+doi:10.1137/1.9780898719796.
+
+\bibitem{CR2026}
+R.~A.~\c{C}i\c{c}eksiz and M.~Ravichandran,
+\emph{Negative correlations for forests and the $q<1$ random cluster model},
+arXiv:2610.00549 (2026).
+
+\bibitem{DBT1996}
+G.~Di~Battista and R.~Tamassia,
+\emph{On-line planarity testing},
+SIAM J.\ Comput.\ \textbf{25} (1996), no.~5, 956--997.
+doi:10.1137/S0097539794280736.
+
+\bibitem{Diananda1962}
+P.~H.~Diananda,
+\emph{On non-negative forms in real variables some or all of which are non-negative},
+Proc.\ Cambridge Philos.\ Soc.\ \textbf{58} (1962), no.~1, 17--25.
+doi:10.1017/S0305004100036185.
+
+\bibitem{Diestel2017}
+R.~Diestel,
+\emph{Graph Theory}, 5th ed.,
+Graduate Texts in Mathematics, Vol.~173, Springer, Berlin, 2017.
+ISBN 978-3-662-53621-6.
+
+\bibitem{Duffin1965}
+R.~J.~Duffin,
+\emph{Topology of series-parallel networks},
+J.\ Math.\ Anal.\ Appl.\ \textbf{10} (1965), no.~2, 303--318.
+doi:10.1016/0022-247X(65)90125-3.
+
+\bibitem{FK1972}
+C.~M.~Fortuin and P.~W.~Kasteleyn,
+\emph{On the random-cluster model. I. Introduction and relation to other models},
+Physica \textbf{57} (1972), no.~4, 536--564.
+doi:10.1016/0031-8914(72)90045-6.
+
+\bibitem{FKG1971}
+C.~M.~Fortuin, P.~W.~Kasteleyn, and J.~Ginibre,
+\emph{Correlation inequalities on some partially ordered sets},
+Comm.\ Math.\ Phys.\ \textbf{22} (1971), 89--103.
+doi:10.1007/BF01651330.
+
+\bibitem{Grimmett2006}
+G.~Grimmett,
+\emph{The Random-Cluster Model},
+Grundlehren der mathematischen Wissenschaften, Vol.~333, Springer, Berlin, 2006.
+doi:10.1007/978-3-540-32891-9.
+
+\bibitem{GrimmettWinkler2004}
+G.~R.~Grimmett and S.~N.~Winkler,
+\emph{Negative association in uniform forests and connected graphs},
+Random Structures Algorithms \textbf{24} (2004), no.~4, 444--460.
+doi:10.1002/rsa.20012.
+
+\bibitem{Harris1960}
+T.~E.~Harris,
+\emph{A lower bound for the critical probability in a certain percolation process},
+Proc.\ Cambridge Philos.\ Soc.\ \textbf{56} (1960), no.~1, 13--20.
+doi:10.1017/S0305004100034241.
+
+\bibitem{HT1973}
+J.~E.~Hopcroft and R.~E.~Tarjan,
+\emph{Dividing a graph into triconnected components},
+SIAM J.\ Comput.\ \textbf{2} (1973), no.~3, 135--158.
+doi:10.1137/0202012.
+
+\bibitem{Pemantle2000}
+R.~Pemantle,
+\emph{Towards a theory of negative dependence},
+J.\ Math.\ Phys.\ \textbf{41} (2000), no.~3, 1371--1390.
+doi:10.1063/1.533200.
+
+\bibitem{Tutte1966}
+W.~T.~Tutte,
+\emph{Connectivity in Graphs},
+Mathematical Expositions, No.~15, University of Toronto Press, Toronto, 1966.
+
+\end{thebibliography}
+
+\end{document}
