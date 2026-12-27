@@ -31,3 +31,14 @@ AI assistants were used during exploration, certificate discovery, LaTeX draftin
 ## License
 
 MIT License — see `LICENSE`.
+
+## 2026-12-27 Progress Update: `R3.H3` Positive-Correlation Checks (`r3h3_progress_20261227/`)
+
+Parent subproblem `random-cluster-connectivity-positive-correlation.R3.H3` remains **OPEN** (no negative-covariance counterexample found; `R1` was previously merged in OMA PR `#349549`). Added reports, source code, and `SHA256SUMS` (large data tables `> 45 MB` omitted from Git):
+- 61 deduplicated graphs, 43,723,533 distinct endpoint pairs, 781 rational grid points (13.33 billion strictly positive terms; 20.82 billion undecided);
+- 57 graphs (including Tutte–Coxeter) verified all-coefficient non-negative ($q \ge 0, t > 0$);
+- Gray, Harries, Foster, and the 126-vertex generalized hexagon incidence graph strictly positive on $0 \le q \le 1,\; 0 < t \le 0.205334$.
+
+The [results](r3h3_progress_20261227/docs/RESULT.md) distinguish coefficient certificates, interval bounds and individual grid evaluations. A graph count or a finite grid does not settle the uniform quantifiers in R3.H3. The [2,103-entry manifest](r3h3_progress_20261227/SHA256SUMS) records the complete offline dataset, including tables and logs omitted from Git.
+
+Check the files distributed in this update with `(cd r3h3_progress_20261227 && shasum -a 256 -c SHA256SUMS.txt)`.
