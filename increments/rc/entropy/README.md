@@ -46,3 +46,13 @@ Apply the cut repair in both directions. A collision forces the common output to
 * The source law proportional to $q^K$ has Shannon entropy **strictly greater than** $\log 2$.
 
 Indeed a singleton can be repaired, and otherwise the two choices dominate twice the contribution of any individual input. The direction of implication matters. A bad group alone does not produce negative covariance at positive activities.
+
+## A quantitative bound from disagreement between sources
+
+Fix two source pairs $x=(A,B)$ and $x'=(C,D)$ with identical edge multiplicities $m$. Set $d=|A\setminus C|$. By [RC.reserve_bound](Cube.lean),
+
+$$\sum_{y\in T_m} q^{K(y)}\ \ge\ q(1+q)^d q^{K(x)}.$$
+
+To see this, keep $A\cap D$ in the configuration that will miss both tests. It misses the first test because it lies in $D$. The recipient can realize the first test without it since $C\subseteq B\cup(A\setminus(A\cap D))$. [RC.protected_repair](Reserve.lean) first merges recipient components and, if necessary, then cuts the donor. The extra cost is at most one component. Every edge of $A\setminus C$ is now in the donor only. Moving any subset of these $d$ edges back gives distinct targets with a cost at most one component per moved edge. The binomial sum gives the displayed bound.
+
+[RC.negative_spread](Cube.lean) proves that a violation of the original inequality forces one bad multiplicity class where, simultaneously for every ordered pair $x,x'$ of sources, the source share of $x$ is strictly below $1/\max(2,q(1+q)^d)$. The bound can be exponentially smaller than one half even for a fixed $q$. The construction separates subsets for fixed $x,x'$. It does not bound collisions between different input pairs.

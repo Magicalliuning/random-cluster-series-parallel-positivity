@@ -1,4 +1,4 @@
-import Fiber
+import Cube
 
 open OMA.S_random_cluster_connectivity_positive_correlation
 universe u
@@ -31,3 +31,11 @@ example : Target.{u} = (
 #print axioms RC.entropy_barrier
 #print axioms RC.peak_obstruction
 #print axioms RC.negative_witness
+
+#check RC.reserve_bound
+#check RC.negative_spread
+#print axioms RC.protected_repair
+#print axioms RC.reserve_target
+#print axioms RC.cube_sum
+#print axioms RC.reserve_bound
+#print axioms RC.negative_spread
