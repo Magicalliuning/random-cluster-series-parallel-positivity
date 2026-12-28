@@ -6,6 +6,6 @@ out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 export LEAN_PATH="$out${LEAN_PATH:+:$LEAN_PATH}"
 lean --version
-for f in Original Rank Gibbs Envelope Dual Graph Repair Two Fiber Reserve Cube Audit; do
+for f in Original Rank Gibbs Envelope Dual Graph Repair Two Fiber Reserve Cube Packing Mass Audit; do
   lean -j1 -t0 -M6144 -DwarningAsError=true -R "$src" -o "$out/$f.olean" "$src/$f.lean"
 done

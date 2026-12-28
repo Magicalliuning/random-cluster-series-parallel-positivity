@@ -56,3 +56,13 @@ $$\sum_{y\in T_m} q^{K(y)}\ \ge\ q(1+q)^d q^{K(x)}.$$
 To see this, keep $A\cap D$ in the configuration that will miss both tests. It misses the first test because it lies in $D$. The recipient can realize the first test without it since $C\subseteq B\cup(A\setminus(A\cap D))$. [RC.protected_repair](Reserve.lean) first merges recipient components and, if necessary, then cuts the donor. The extra cost is at most one component. Every edge of $A\setminus C$ is now in the donor only. Moving any subset of these $d$ edges back gives distinct targets with a cost at most one component per moved edge. The binomial sum gives the displayed bound.
 
 [RC.negative_spread](Cube.lean) proves that a violation of the original inequality forces one bad multiplicity class where, simultaneously for every ordered pair $x,x'$ of sources, the source share of $x$ is strictly below $1/\max(2,q(1+q)^d)$. The bound can be exponentially smaller than one half even for a fixed $q$. The construction separates subsets for fixed $x,x'$. It does not bound collisions between different input pairs.
+
+## A simultaneous power-sum estimate
+
+[RC.fiber_power](Mass.lean) works in every multiplicity class, even when the sets of possible outputs overlap. For every real $r\ge1$ with $(1+q)^r\ge 2$,
+
+$$\sum_{x\in S_m}(q\,q^{K(x)})^r\ \le\ \left(\sum_{y\in T_m}q^{K(y)}\right)^r.$$
+
+Write $A_x$ for the first source edge set and $B_y$ for the edges in the second target configuration only. These labels each determine their pair at fixed multiplicities. For every subfamily of sources, each shattered set is contained in some $A_x\setminus A_{x'}$ from the subfamily. Pajor's version of Sauer–Shelah and Hall's theorem assign distinct labels $L_x\subseteq A_x\setminus A_{x'}$ to all sources. The protected repair puts each label inside some $B_y$ with $q^{K(y)}\ge q\,q^{K(x)}$.
+
+The final step is [RC.packing](Packing.lean). For a nonnegative set function $f$ satisfying $f(S-e)\ge q f(S)$, the sum of the $r$th powers of its superset maxima is at most $(\sum f)^r$. Split one coordinate into $f_0,f_1$. Apply induction to $\max(f_0,f_1)$ and $f_1$ and use $a^r+b^r\le(a+qb)^r$ for $a\ge b\ge0$. This condition on $r$ is sharp for this abstract lemma by the example $f(\varnothing)=q$, $f(\{e\})=1$. In the graph application $f$ is the target weight extended by zero and the single-edge estimate follows by moving a blue-only edge. The exponent and the factor $q$ still leave a gap to the desired first-moment comparison.

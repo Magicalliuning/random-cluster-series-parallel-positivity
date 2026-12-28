@@ -1,4 +1,4 @@
-import Cube
+import Mass
 
 open OMA.S_random_cluster_connectivity_positive_correlation
 universe u
@@ -39,3 +39,9 @@ example : Target.{u} = (
 #print axioms RC.cube_sum
 #print axioms RC.reserve_bound
 #print axioms RC.negative_spread
+
+#check RC.fiber_power
+#print axioms RC.trace_labels
+#print axioms RC.packing
+#print axioms RC.combined
+#print axioms RC.fiber_power
