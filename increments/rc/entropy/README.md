@@ -1,0 +1,32 @@
+# Four-point connectivity via entropy transfer
+
+Liuning Peng (@Magicalliuning), with OpenAI Codex (GPT-6) for research, implementation and verification. December 2026. This directory is licensed under Apache-2.0. See [NOTICE](NOTICE) for upstream credits.
+
+**Partial progress.** The unrestricted sign in [Çiçeksiz and Ravichandran, Conjecture 6.3](https://arxiv.org/html/2610.00549v1#S6) remains open here. This package gives an exact reduction for the [finite simple graph statement](https://github.com/lefttosolve2/open-math-agents/blob/0d6b8b3a04986ddcd470e84d5a2814847bc513d3/statements/random-cluster-connectivity-positive-correlation.lean) and a pointwise repair lemma.
+
+## What is equivalent
+
+Fix a finite graph and marks. Write $X$ and $Y$ for the two connection indicators. Each configuration is a subset of the actual edges, with isolated vertices counted in $k$. Write $ij$ for configurations with $(X,Y)=(i,j)$. Use ordered pairs from
+
+$$S=10\times01,\qquad T=11\times00.$$
+
+For a pair $(A,B)$ let $m_e=1_{e\in A}+1_{e\in B}$ and $K=k(A)+k(B)$. [RC.graph_iff](Graph.lean) says the following are equivalent.
+
+* The correlation inequality holds for every $0<q<1$ and every choice of positive edge activities.
+* For **every** law $p$ on $S$ there exists a law $r$ on $T$ with $E_r m_e=E_p m_e$ for every edge, $E_r K\le E_p K$ and $H(r)\ge H(p)$. Here $H$ is Shannon entropy in nats with $0\log 0=0$. The two configurations may be dependent.
+
+[RC.original_iff](Graph.lean) quantifies over all finite vertex types with the original distinctness assumptions. No parameter remains in the second condition. Failure for one law gives a counterexample on the same marked graph by contraposition. This existence proof does not compute explicit weights.
+
+The determinant reduces to $Z_{11}Z_{00}-Z_{10}Z_{01}$. The log of each product is the variational maximum of $H+\langle\log z,E m\rangle- b E K$ with $b=-\log q>0$, when its support is nonempty. [Gibbs.lean](Gibbs.lean) handles empty supports too. The achievable set with downward slack on entropy and on $-E K$ is closed and convex. A separating functional has nonnegative coefficients on these two coordinates. The closed projection argument in [Dual.lean](Dual.lean) extends the test from strictly positive coefficients to the boundary. Thus if all tests at allowed parameters hold, separation is impossible.
+
+## What is proved unconditionally
+
+[RC.repair](Repair.lean) takes any $A$ missing the second connection and $B$ realizing it. It enlarges $A$ inside $A\cup B$ and shrinks $B$, reversing that connection, preserving each $m_e$ exactly and never increasing $K$. For an input in $S$, monotonicity keeps the first connection in the enlarged set and absent in the other. This proves the point-mass case mathematically. The cut construction first retains all blue edges redundant in red, extends to a maximal blue nonconnection and moves the cut to red. The blue component count increases by one, paid for by a red merge. Further transfers always merge red components.
+
+The outstanding issue is entropy for general laws. Several inputs may have the same repaired output. Choosing one repair per input does not control the entropy loss.
+
+## Reproduction and sources
+
+Use Lean 4.33.1 and its matching built Mathlib. From the Mathlib project run `lake env bash /absolute/path/to/check.sh`. Only this directory and Mathlib are needed. [Audit.lean](Audit.lean) checks the type by definitional equality and prints the axioms. The clean rebuild passed with warnings treated as errors. [Selected check output](checks.txt) lists only `propext`, `Classical.choice`, and `Quot.sound`.
+
+[Original.lean](Original.lean) adapts @rongou's statement (after @ajghergich, problem proposed by @rpinho). The statement theorem is replaced by its type. [Rank.lean](Rank.lean) adapts the component lemmas of [@0thomas, R2](https://github.com/lefttosolve2/open-math-agents/pull/351913). The cut proof develops an earlier one-way recoloring argument in our research notes. This work is separate from the stationary reduction [R4](https://github.com/lefttosolve2/open-math-agents/pull/389294) and its [derivative calculation](https://github.com/lefttosolve2/open-math-agents/pull/390230). No upstream acceptance is claimed.

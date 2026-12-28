@@ -1,0 +1,25 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03  mathlib/lake-manifest.json
+RC.original_iff.{u} : Target ↔ RC.GraphTransfer
+RC.graph_iff.{u_1} {V : Type u_1} [Fintype V] (G : SimpleGraph V) (a b c d : V) :
+  RC.exchange G (connectivityEvent a b) (connectivityEvent c d) ↔
+    ∀ (q : ℝ), 0 < q → q < 1 → ∀ (z : Sym2 V → ℝ), (∀ e ∈ G.edgeSet, 0 < z e) → CorrelationInequality G q z a b c d
+RC.repair.{u_1} {V : Type u_1} [Fintype V] {A B : RC.Cfg V} {c d : V} (ha : ¬connectivityEvent c d A)
+  (hb : connectivityEvent c d B) :
+  ∃ R S,
+    A ⊆ R ∧
+      R ⊆ A ∪ B ∧
+        S ⊆ B ∧
+          connectivityEvent c d R ∧
+            ¬connectivityEvent c d S ∧
+              RC.inc A + RC.inc B = RC.inc R + RC.inc S ∧
+                componentCount R + componentCount S ≤ componentCount A + componentCount B
+'RC.gibbs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Family.in_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Family.dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.inc_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.original_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.graph_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.cut_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.finish_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.repair' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,23 @@
+import Repair
+
+open OMA.S_random_cluster_connectivity_positive_correlation
+universe u
+
+example : Target.{u} = (
+    ∀ (V : Type u) [Fintype V] (G : SimpleGraph V) (q : ℝ) (z : Sym2 V → ℝ),
+      0 < q → q < 1 → (∀ e ∈ G.edgeSet, 0 < z e) →
+      ∀ a b c d : V, a ≠ b → a ≠ c → a ≠ d → b ≠ c → b ≠ d → c ≠ d →
+        CorrelationInequality G q z a b c d) := rfl
+
+#check RC.original_iff
+#check RC.graph_iff
+#check RC.repair
+#print axioms RC.gibbs
+#print axioms RC.Family.in_region
+#print axioms RC.Family.dual
+#print axioms RC.inc_eq
+#print axioms RC.original_iff
+#print axioms RC.graph_iff
+#print axioms RC.cut_stage
+#print axioms RC.finish_stage
+#print axioms RC.repair
