@@ -1,4 +1,4 @@
-import Repair
+import Two
 
 open OMA.S_random_cluster_connectivity_positive_correlation
 universe u
@@ -21,3 +21,8 @@ example : Target.{u} = (
 #print axioms RC.cut_stage
 #print axioms RC.finish_stage
 #print axioms RC.repair
+
+#check RC.two_choices
+#print axioms RC.first_choices
+#print axioms RC.slide
+#print axioms RC.two_choices

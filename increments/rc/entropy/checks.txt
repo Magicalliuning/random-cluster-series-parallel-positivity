@@ -23,3 +23,9 @@ RC.repair.{u_1} {V : Type u_1} [Fintype V] {A B : RC.Cfg V} {c d : V} (ha : ¬co
 'RC.cut_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RC.finish_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RC.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.two_choices.{u_1} {V : Type u_1} [Fintype V] {G : SimpleGraph V} {a b c d : V} {x x' : RC.Src G a b c d}
+  (hne : x ≠ x') (hinc : (RC.src G a b c d).useEdge x = (RC.src G a b c d).useEdge x') :
+  ∃ y z, RC.improves x y ∧ RC.improves x z ∧ y ≠ z
+'RC.first_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.two_choices' depends on axioms: [propext, Classical.choice, Quot.sound]

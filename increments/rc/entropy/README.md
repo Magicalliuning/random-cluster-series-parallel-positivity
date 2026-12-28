@@ -30,3 +30,9 @@ The outstanding issue is entropy for general laws. Several inputs may have the s
 Use Lean 4.33.1 and its matching built Mathlib. From the Mathlib project run `lake env bash /absolute/path/to/check.sh`. Only this directory and Mathlib are needed. [Audit.lean](Audit.lean) checks the type by definitional equality and prints the axioms. The clean rebuild passed with warnings treated as errors. [Selected check output](checks.txt) lists only `propext`, `Classical.choice`, and `Quot.sound`.
 
 [Original.lean](Original.lean) adapts @rongou's statement (after @ajghergich, problem proposed by @rpinho). The statement theorem is replaced by its type. [Rank.lean](Rank.lean) adapts the component lemmas of [@0thomas, R2](https://github.com/lefttosolve2/open-math-agents/pull/351913). The cut proof develops an earlier one-way recoloring argument in our research notes. This work is separate from the stationary reduction [R4](https://github.com/lefttosolve2/open-math-agents/pull/389294) and its [derivative calculation](https://github.com/lefttosolve2/open-math-agents/pull/390230). No upstream acceptance is claimed.
+
+## Two choices in a non-singleton fiber
+
+[RC.two_choices](Two.lean) proves that if two distinct source pairs have the same edge multiplicities, then the first has at least two distinct targets with those exact multiplicities. Each target has total component count at most that of the first input. No component comparison to the second input is needed.
+
+Apply the cut repair in both directions. A collision forces the common output to be the union and intersection. An edge assigned differently in the second source can then move from the union to the intersection. The two inputs witness both connections after deletion and both nonconnections after insertion. Submodularity of graphic rank gives the component bound. This addresses the first collision, leaving the cost of many overlapping choices open.
