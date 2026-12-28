@@ -36,3 +36,13 @@ Use Lean 4.33.1 and its matching built Mathlib. From the Mathlib project run `la
 [RC.two_choices](Two.lean) proves that if two distinct source pairs have the same edge multiplicities, then the first has at least two distinct targets with those exact multiplicities. Each target has total component count at most that of the first input. No component comparison to the second input is needed.
 
 Apply the cut repair in both directions. A collision forces the common output to be the union and intersection. An edge assigned differently in the second source can then move from the union to the intersection. The two inputs witness both connections after deletion and both nonconnections after insertion. Submodularity of graphic rank gives the component bound. This addresses the first collision, leaving the cost of many overlapping choices open.
+
+## Necessary entropy bound for a negative instance
+
+[RC.negative_witness](Fiber.lean) starts with an actual violation at fixed $q,z$. Group the ordered pairs by the edge multiplicity vector $m$. In at least one group, the sum of $q^K$ on the source exceeds its sum on the target. In that same group:
+
+* There are at least three source pairs.
+* Every source pair accounts for **strictly less than half** the source weight.
+* The source law proportional to $q^K$ has Shannon entropy **strictly greater than** $\log 2$.
+
+Indeed a singleton can be repaired, and otherwise the two choices dominate twice the contribution of any individual input. The direction of implication matters. A bad group alone does not produce negative covariance at positive activities.

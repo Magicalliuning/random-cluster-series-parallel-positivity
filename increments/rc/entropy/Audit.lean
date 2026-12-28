@@ -1,4 +1,4 @@
-import Two
+import Fiber
 
 open OMA.S_random_cluster_connectivity_positive_correlation
 universe u
@@ -26,3 +26,8 @@ example : Target.{u} = (
 #print axioms RC.first_choices
 #print axioms RC.slide
 #print axioms RC.two_choices
+
+#check RC.negative_witness
+#print axioms RC.entropy_barrier
+#print axioms RC.peak_obstruction
+#print axioms RC.negative_witness

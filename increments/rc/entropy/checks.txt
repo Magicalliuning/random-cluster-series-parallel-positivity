@@ -29,3 +29,16 @@ RC.two_choices.{u_1} {V : Type u_1} [Fintype V] {G : SimpleGraph V} {a b c d : V
 'RC.first_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RC.slide' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RC.two_choices' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.negative_witness.{u} {V : Type u} [Fintype V] {G : SimpleGraph V} {a b c d : V} {q : ℝ} {z : Sym2 V → ℝ} (hq : 0 < q)
+  (hq' : q < 1) (hz : ∀ e ∈ G.edgeSet, 0 < z e) (h : ¬CorrelationInequality G q z a b c d) :
+  have A := RC.src G a b c d;
+  have B := RC.dst G a b c d;
+  have w := fun x => Real.exp (-Real.log q * A.gain x);
+  have v := fun y => Real.exp (-Real.log q * B.gain y);
+  ∃ m,
+    have U := RC.fiber A.useEdge m;
+    ∑ y ∈ RC.fiber B.useEdge m, v y < ∑ i ∈ U, w i ∧
+      (∀ x ∈ U, 2 * w x < ∑ i ∈ U, w i) ∧ 2 < U.card ∧ Real.log 2 < ∑ i ∈ U, (w i / ∑ k ∈ U, w k).negMulLog
+'RC.entropy_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.peak_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.negative_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
