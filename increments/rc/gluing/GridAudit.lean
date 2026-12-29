@@ -1,3 +1,4 @@
+import GluePlan
 import GridStar
 open RC.GridStar
 #check RC.GridStar.shape
@@ -24,3 +25,16 @@ open RC.GridStar
 #print axioms RC.GridStar.pair_usage
 #print axioms RC.GridStar.pair_defect
 #print axioms RC.GridStar.pair_charge_eq
+
+#check RC.Glue.Pull.optimal
+#check RC.Glue.Pull.entropy_bound
+#check RC.Glue.Pull.entropy_bind
+#check RC.Glue.Plan.transfer_iff
+#check RC.Glue.Plan.Preserves.attach
+#check RC.Glue.Plan.Exact.attach
+#print axioms RC.Glue.Pull.optimal
+#print axioms RC.Glue.Pull.entropy_bound
+#print axioms RC.Glue.Pull.entropy_bind
+#print axioms RC.Glue.Plan.transfer_iff
+#print axioms RC.Glue.Plan.Preserves.attach
+#print axioms RC.Glue.Plan.Exact.attach

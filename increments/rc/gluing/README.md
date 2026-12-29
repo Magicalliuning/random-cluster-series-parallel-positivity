@@ -20,3 +20,19 @@ These trial laws need not be random-cluster laws. The observation tests what sta
 [GridProtocol.lean](GridProtocol.lean) adapts OpenAI's [Protocol.charge](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Protocol.lean) definitions. The test uses invariance of the prefix equality classes under an output inversion. No application of the [Full grid inequality](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex#L33634-L33682) or its arithmetic hypotheses is claimed. The logarithms here are natural.
 
 The entropy-transfer base is [the earlier Lean package](../entropy). Its original graph definitions come from the [Left to Solve statement](https://github.com/lefttosolve2/open-math-agents/blob/0d6b8b3a04986ddcd470e84d5a2814847bc513d3/statements/random-cluster-connectivity-positive-correlation.lean) by @rongou after @ajghergich, proposed by @rpinho. Rank lemmas adapt [@0thomas's R2](https://github.com/lefttosolve2/open-math-agents/pull/351913). Reproduce with Lean 4.33.1 and matching built Mathlib, via `lake env bash /absolute/path/to/gluing/check.sh`. See [types and axioms](checks.txt).
+
+## Exact gluing over a shared observation
+
+Suppose a joint sample space lists each compatible pair $(x,y)$ exactly once. Compatibility means $f(x)=g(y)$. The finite marginal laws $u,v$ can be glued precisely when $f_*u=g_*v=m$. Among such gluings the exact maximum entropy is
+
+$$H(u)+H(v)-H(m).$$
+
+[Pull.optimal](GlueEntropy.lean) proves both directions for any required entropy floor. The attaining law places mass $u(x)v(y)/m(f(x))$ on a compatible pair, with zero on zero-mass fibers. The proof keeps arbitrary zero masses and covers empty sample spaces. This is the finite separator calculation underlying junction trees. Compare [Wainwright and Jordan, §2.5 and Proposition 1](https://people.eecs.berkeley.edu/~jordan/sail/readings/wainwright-jordan-fnt.pdf#page=39). No novelty is claimed for that entropy identity.
+
+[GluePlan.lean](GluePlan.lean) applies it to the two resources in the random-cluster transfer criterion. Each plan specifies a boundary distribution, a full vector of edge means, an additive gain and an attainable entropy. Exactness requires that every law be representable at identical boundary and resource values with at least its entropy, and that each valid plan have a realizing law with precisely its stated entropy.
+
+* `Plan.Exact.attach` composes exact plans along any deterministic maps of their boundary states. The joint use and gain are additive. The entropy subtracts the shared observation once. Repeated attachments may use different observations of the retained state.
+* `Plan.Preserves.attach` composes comparisons that preserve their entire boundary laws. This is sufficient for using a comparison inside a larger system.
+* `Plan.transfer_iff` gives equivalence to the original family transfer at the outermost level. There the output boundary distribution can change.
+
+The construction keeps the full distribution on the separator, even if the two subproblems use different internal state spaces. These abstract results by themselves do not supply the desired transfer on a general graph.

@@ -6,6 +6,6 @@ out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 export LEAN_PATH="$out${LEAN_PATH:+:$LEAN_PATH}"
 lean --version
-for f in Original Rank Gibbs Envelope Dual Graph GridProtocol GridStar GridAudit; do
+for f in Original Rank Gibbs Envelope Dual Graph GridProtocol GridStar GlueFinite GlueEntropy GluePlan GridAudit; do
   lean -j1 -t0 -M6144 -DwarningAsError=true -R "$src" -o "$out/$f.olean" "$src/$f.lean"
 done

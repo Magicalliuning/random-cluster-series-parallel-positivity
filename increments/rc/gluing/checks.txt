@@ -38,3 +38,39 @@ RC.GridStar.pair_charge_eq (p : Bool → ℝ) (i : Fin 2) :
 'RC.GridStar.pair_usage' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RC.GridStar.pair_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RC.GridStar.pair_charge_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Glue.Pull.optimal.{u_1, u_2, u_3, u_4} {W : Type u_1} {X : Type u_2} {Y : Type u_3} {S : Type u_4} [Fintype W]
+  [Fintype X] [Fintype Y] [Fintype S] {l : W → X} {r : W → Y} {f : X → S} {g : Y → S} (D : RC.Glue.Pull l r f g)
+  (u : X → ℝ) (v : Y → ℝ) (h₀ : ℝ) :
+  (∃ p ∈ stdSimplex ℝ W, RC.Glue.push l p = u ∧ RC.Glue.push r p = v ∧ h₀ ≤ RC.entropy p) ↔
+    u ∈ stdSimplex ℝ X ∧
+      v ∈ stdSimplex ℝ Y ∧
+        RC.Glue.push f u = RC.Glue.push g v ∧ h₀ ≤ RC.entropy u + RC.entropy v - RC.entropy (RC.Glue.push f u)
+RC.Glue.Pull.entropy_bound.{u_1, u_2, u_3, u_4} {W : Type u_1} {X : Type u_2} {Y : Type u_3} {S : Type u_4} [Fintype W]
+  [Fintype X] [Fintype Y] [Fintype S] {l : W → X} {r : W → Y} {f : X → S} {g : Y → S} (D : RC.Glue.Pull l r f g)
+  {p : W → ℝ} (hp : p ∈ stdSimplex ℝ W) :
+  RC.entropy p ≤
+    RC.entropy (RC.Glue.push l p) + RC.entropy (RC.Glue.push r p) - RC.entropy (RC.Glue.push f (RC.Glue.push l p))
+RC.Glue.Pull.entropy_bind.{u_1, u_2, u_3, u_4} {W : Type u_1} {X : Type u_2} {Y : Type u_3} {S : Type u_4} [Fintype W]
+  [Fintype X] [Fintype Y] [Fintype S] {l : W → X} {r : W → Y} {f : X → S} {g : Y → S} (D : RC.Glue.Pull l r f g)
+  {u : X → ℝ} {v : Y → ℝ} (hu : u ∈ stdSimplex ℝ X) (hv : v ∈ stdSimplex ℝ Y)
+  (h : RC.Glue.push f u = RC.Glue.push g v) :
+  RC.entropy (RC.Glue.bind l r f u v) = RC.entropy u + RC.entropy v - RC.entropy (RC.Glue.push f u)
+RC.Glue.Plan.transfer_iff.{u_1, u_2, u_3, u_4, u_6, u_8, u_9} {I : Type u_1} {J : Type u_2} {S : Type u_3}
+  {T : Type u_4} {E : Type u_6} {X : Type u_8} {Y : Type u_9} [Fintype X] [Fintype Y] {P : RC.Glue.Plan I S E}
+  {Q : RC.Glue.Plan J T E} {A : RC.Family X E} {B : RC.Family Y E} {s : X → S} {t : Y → T} (hP : P.Exact A s)
+  (hQ : Q.Exact B t) : A.Transfer B ↔ P.Moves Q
+RC.Glue.Plan.Preserves.attach.{u_1, u_2, u_3, u_4, u_5, u_6, u_10, u_11} {I : Type u_1} {J : Type u_2} {S : Type u_3}
+  {T : Type u_4} {U : Type u_5} {E : Type u_6} [Fintype S] [Fintype T] [Fintype U] {I' : Type u_10} {J' : Type u_11}
+  {P : RC.Glue.Plan I S E} {P' : RC.Glue.Plan I' S E} {Q : RC.Glue.Plan J T E} {Q' : RC.Glue.Plan J' T E}
+  (a : P.Preserves P') (b : Q.Preserves Q') (f : S → U) (g : T → U) : (P.attach Q f g).Preserves (P'.attach Q' f g)
+RC.Glue.Plan.Exact.attach.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9} {I : Type u_1} {J : Type u_2} {S : Type u_3}
+  {T : Type u_4} {U : Type u_5} {E : Type u_6} {W : Type u_7} {X : Type u_8} {Y : Type u_9} [Fintype X] [Fintype Y]
+  [Fintype W] [Fintype S] [Fintype T] [Fintype U] {P : RC.Glue.Plan I S E} {Q : RC.Glue.Plan J T E} {A : RC.Family X E}
+  {B : RC.Family Y E} {s : X → S} {t : Y → T} (hP : P.Exact A s) (hQ : Q.Exact B t) (l : W → X) (r : W → Y) (f : S → U)
+  (g : T → U) (D : RC.Glue.Pull l r (f ∘ s) (g ∘ t)) : (P.attach Q f g).Exact (RC.Glue.combine A B l r) (s ∘ l)
+'RC.Glue.Pull.optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Glue.Pull.entropy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Glue.Pull.entropy_bind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Glue.Plan.transfer_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Glue.Plan.Preserves.attach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Glue.Plan.Exact.attach' depends on axioms: [propext, Classical.choice, Quot.sound]
