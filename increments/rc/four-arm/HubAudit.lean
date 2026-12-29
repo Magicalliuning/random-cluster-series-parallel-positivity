@@ -1,6 +1,7 @@
 import HubLaws
 import HubGraph
 import HubExpand
+import HubCoreReduction
 import HubDual
 open RC.Hub
 
@@ -61,3 +62,20 @@ open RC.Hub
 #print axioms RC.Hub.all_coefficients
 #print axioms RC.Hub.expand_all
 #print axioms RC.Hub.arm_nonneg
+
+#check RC.Hub.star_identity
+#check RC.Hub.four_star
+#check RC.Hub.many_stars
+#check RC.Hub.core_witness
+#check RC.Hub.core_iff
+#print axioms RC.Hub.collapse
+#print axioms RC.Hub.star_sum
+#print axioms RC.Hub.eligible_graph
+#print axioms RC.Hub.star_identity
+#print axioms RC.Hub.star_extension
+#print axioms RC.Hub.star_between
+#print axioms RC.Hub.four_star
+#print axioms RC.Hub.restores
+#print axioms RC.Hub.many_stars
+#print axioms RC.Hub.core_witness
+#print axioms RC.Hub.core_iff
