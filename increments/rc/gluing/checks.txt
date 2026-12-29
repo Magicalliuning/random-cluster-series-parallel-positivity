@@ -1,0 +1,40 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03  mathlib/lake-manifest.json
+RC.GridStar.shape :
+  (∀ (t u : Bool), Disjoint (left t) (right u)) ∧
+    (∀ (k t : Bool), config k t = observe k t 0 ∪ observe k t 1) ∧
+      (∀ (k t : Bool), config k t ⊆ join true true) ∧ Finset.card (join true true) = 4
+RC.GridStar.marginals (f : RC.Cfg V → ℝ) (i : Fin 2) :
+  (avg fun t => f (observe true t i)) = avg fun t => f (observe false t i)
+RC.GridStar.recoverable (k : Bool) : Function.Injective (observe k)
+RC.GridStar.charge_eq (p : Bool → ℝ) (i : Fin 2) :
+  OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Protocol.charge p (observe true) i =
+    OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Protocol.charge p (observe false) i
+RC.GridStar.edge_means (e : Sym2 V) : (avg fun t => RC.inc (config true t) e) = avg fun t => RC.inc (config false t) e
+RC.GridStar.component_means (k : Bool) :
+  (avg fun t => ↑(OMA.S_random_cluster_connectivity_positive_correlation.componentCount (config k t))) = 2
+RC.GridStar.opposite_signs : cov false = 1 / 4 ∧ cov true = -1 / 4
+RC.GridStar.pair_marginals (f : RC.Cfg V × RC.Cfg V → ℝ) (i : Fin 2) :
+  (avg fun t => f (paired true t i)) = avg fun t => f (paired false t i)
+RC.GridStar.pair_component (k t : Bool) :
+  OMA.S_random_cluster_connectivity_positive_correlation.componentCount (config k t) +
+      OMA.S_random_cluster_connectivity_positive_correlation.componentCount (config k !t) =
+    4
+RC.GridStar.pair_usage (e : Sym2 V) (t : Bool) :
+  RC.inc (config true t) e + RC.inc (config true !t) e = RC.inc (config false t) e + RC.inc (config false !t) e
+RC.GridStar.pair_defect (t : Bool) : defect false t = 1 ∧ defect true t = -1
+RC.GridStar.pair_charge_eq (p : Bool → ℝ) (i : Fin 2) :
+  OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Protocol.charge p (paired true) i =
+    OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Protocol.charge p (paired false) i
+'RC.GridStar.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.GridStar.marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.GridStar.recoverable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.GridStar.charge_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.GridStar.edge_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.GridStar.component_means' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.GridStar.opposite_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.GridStar.pair_marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.GridStar.pair_component' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.GridStar.pair_usage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.GridStar.pair_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.GridStar.pair_charge_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
