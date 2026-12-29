@@ -47,3 +47,11 @@ $$C(G)\ge C(H+ac)+C(H+aw)+C(H+cw).$$
 The new edge in each child has its own label, including when its endpoints already have an edge. [extra_existing](SwitchStar.lean) handles that case by allowing only opposite assignments of the two parallel copies. [star_sum](SwitchStar.lean) gives the exact difference $2M$ for three arbitrary distinct neighbors. [star_bound and negative_child](SwitchStar.lean) specialize to the displayed alignment, using the forced-pair estimate. In particular a negative signed sum would descend to a smaller instance.
 
 This extends the tight splitting argument in [Titov](https://github.com/OpenRSI-Foundation/physics-commons/issues/4507) and [Schubr, Lemma 3.6](https://zenodo.org/records/25645273) to the next layer under an incidence restriction. Compare the distinct six-vertex-cover condition of [Ma](https://github.com/OpenRSI-Foundation/physics-commons/issues/12494). There is no restriction on the graph outside the star beyond the size bound. The unrestricted forest coefficient problem and the positive-q conjecture remain open here.
+
+## Why selecting a different low-degree vertex can fail
+
+[SwitchExample.lean](SwitchExample.lean) gives a seven-vertex example with tests $01,23$. Vertex 4 is adjacent to all four marks. Vertex 5 is adjacent to 2, 3 and 6. Vertex 6 is adjacent to 0, 1 and 5. There are nine edges, one below the tight count.
+
+The total ordered coefficient $C$ is **zero**. At **each** of the four degree-two marks and both unmarked degree-three vertices, restricting all incident edges to the second forest gives **−4**. In particular, neither degree-three vertex allows the nonnegative monochromatic remainder used above. The two neighbors among the marks always belong to the same test. The example has nullity three and lies outside the residual hypotheses of R2.H1. It rules out a local proof step on general near-tight graphs. It gives no negative covariance or negative total coefficient.
+
+[SwitchCount.lean](SwitchCount.lean) proves correctness of the one-sided restriction evaluator against the connectivity and forest predicates, adapting @0thomas's rank scan in R2. The example checks the graph shape and the sums by kernel reduction. The full graph sign here is already included in previous small cases.

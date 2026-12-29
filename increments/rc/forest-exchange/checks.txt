@@ -56,3 +56,20 @@ RC.Switch.negative_child.{u_1} {V : Type u_1} [Finite V] (H : Edges V) (a b c d 
 'RC.Switch.extra_existing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RC.Switch.star_fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RC.Switch.negative_child' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Switch.restricted_eq {n : ℕ} (es : List (Port (Fin n))) (hn : (List.map edge es).Nodup) (x y : Port (Fin n))
+  (allow : Sym2 (Fin n) → Bool) : restricted (List.map edge es).toFinset x y allow = countList es x y allow
+RC.Switch.Example.shape :
+  Finset.card Example.H = 2 * Nat.card (Fin 7) - 5 ∧
+    s(0, 1) ∉ Example.H ∧
+      s(2, 3) ∉ Example.H ∧
+        (∀ (u v : Fin 7), s(u, v) ∈ Example.H → u ≠ v) ∧
+          ∀ (v : Fin 7), {e ∈ Example.H | v ∈ e}.card = if ↑v < 4 then 2 else if v = 4 then 4 else 3
+RC.Switch.Example.total : coeff Example.H (0, 1) (2, 3) = 0
+RC.Switch.Example.every_split (v : Fin 7) (hv : v ≠ 4) :
+  ∑ F ∈ Finset.powerset Example.H with ∀ e ∈ F, v ∉ e, raw (0, 1) (2, 3) F (Example.H \ F) = -4
+'RC.Switch.scan_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Switch.restricted_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Switch.coeff_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Switch.Example.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Switch.Example.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Switch.Example.every_split' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,4 +1,4 @@
-import SwitchStar
+import SwitchExample
 open RC.Switch
 #check RC.Switch.vol_square
 #check RC.Switch.exchange_identity
@@ -28,3 +28,14 @@ open RC.Switch
 #print axioms RC.Switch.extra_existing
 #print axioms RC.Switch.star_fresh
 #print axioms RC.Switch.negative_child
+
+#check RC.Switch.restricted_eq
+#check RC.Switch.Example.shape
+#check RC.Switch.Example.total
+#check RC.Switch.Example.every_split
+#print axioms RC.Switch.scan_correct
+#print axioms RC.Switch.restricted_eq
+#print axioms RC.Switch.coeff_count
+#print axioms RC.Switch.Example.shape
+#print axioms RC.Switch.Example.total
+#print axioms RC.Switch.Example.every_split
