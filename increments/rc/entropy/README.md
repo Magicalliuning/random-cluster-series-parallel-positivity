@@ -76,3 +76,9 @@ Arrange $3n$ bits in three rows with two additional guard bits. Let $H,K,D$ mean
 All sources have the first row full, second empty, last arbitrary, and guards $(1,0)$. They have weight one. Each target is supported within one row and every such subset is allowed. The two whole first or second rows give distinct opposite-direction repairs for $n>0$. The entire third row covers every directed difference of source sets at full input weight. Removing any bit from a target multiplies its weight by $q$.
 
 The total input weight is $2^n$. The total output weight is at most $3(1+q)^n$. [RC.Barrier.obstruction](Loss.lean) shows that for $q>0$, $r\ge1$ and $(1+q)^r<2$, **every** fixed input factor $k>0$ fails at some $n$ in the power comparison with $k$ replacing the factor $q$. Thus the threshold for simultaneous control cannot be reduced from these abstract assumptions alone, even with full-weight covers and opposite repairs. The missing structure is compatibility of the tests and the weights on a single graph.
+
+## The obstruction cannot be realized by single-edge exchanges
+
+[RC.Barrier.no_realization](Pivotal.lean) rules out a simultaneous realization for $n\ge2$ and $0<q<1$, even for the first test alone. Allow arbitrary maps into pairs of edge sets on a common finite vertex set. Require that deleting each set bit removes one edge from the first configuration and inserts that same edge in the second, and that $X$ is a connection in the first. Then the abstract weights cannot be any common positive multiple of $q^K$.
+
+Indeed, breaking a connection increases the first component count by at least one. Insertion lowers the second count by at most one. The abstract instance has a deletion breaking $X$ that increases weight from $q$ to $1$. The result concerns this specific exchange rule. It does not address arbitrary encodings by gadgets.

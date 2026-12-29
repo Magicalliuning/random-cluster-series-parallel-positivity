@@ -1,5 +1,5 @@
 import Mass
-import Loss
+import Pivotal
 
 open OMA.S_random_cluster_connectivity_positive_correlation
 universe u
@@ -56,3 +56,9 @@ example : Target.{u} = (
 #print axioms RC.Barrier.opposite_repairs
 #print axioms RC.Barrier.strip_drop
 #print axioms RC.Barrier.obstruction
+
+#check RC.Barrier.no_realization
+#print axioms RC.break_count
+#print axioms RC.break_weight
+#print axioms RC.Barrier.bad_exchange
+#print axioms RC.Barrier.no_realization
