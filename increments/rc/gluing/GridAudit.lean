@@ -1,4 +1,5 @@
 import GluePlan
+import GlueCriterion
 import GridStar
 open RC.GridStar
 #check RC.GridStar.shape
@@ -38,3 +39,34 @@ open RC.GridStar
 #print axioms RC.Glue.Plan.transfer_iff
 #print axioms RC.Glue.Plan.Preserves.attach
 #print axioms RC.Glue.Plan.Exact.attach
+
+#check RC.Glue.table_ok
+#check RC.Glue.table_entropy
+#check RC.Glue.table_uses
+#check RC.Glue.table_gain
+#check RC.Glue.table_exact
+#check RC.Glue.boundary_formula
+#check RC.Glue.correction_exact
+#check RC.Glue.Cut.frame
+#check RC.Glue.Cut.exact_plan
+#check RC.Glue.Plan.parallel_ok
+#check RC.Glue.Plan.parallel_ent
+#check RC.Glue.Cut.pair_exact
+#check RC.Glue.Cut.marked_iff
+#check RC.Glue.Cut.adverse
+#check RC.Glue.balanced_iff
+#print axioms RC.Glue.table_ok
+#print axioms RC.Glue.table_entropy
+#print axioms RC.Glue.table_uses
+#print axioms RC.Glue.table_gain
+#print axioms RC.Glue.table_exact
+#print axioms RC.Glue.boundary_formula
+#print axioms RC.Glue.correction_exact
+#print axioms RC.Glue.Cut.frame
+#print axioms RC.Glue.Cut.exact_plan
+#print axioms RC.Glue.Plan.parallel_ok
+#print axioms RC.Glue.Plan.parallel_ent
+#print axioms RC.Glue.Cut.pair_exact
+#print axioms RC.Glue.Cut.marked_iff
+#print axioms RC.Glue.Cut.adverse
+#print axioms RC.Glue.balanced_iff

@@ -36,3 +36,29 @@ $$H(u)+H(v)-H(m).$$
 * `Plan.transfer_iff` gives equivalence to the original family transfer at the outermost level. There the output boundary distribution can change.
 
 The construction keeps the full distribution on the separator, even if the two subproblems use different internal state spaces. These abstract results by themselves do not supply the desired transfer on a general graph.
+
+## An equivalent criterion on a graph cut
+
+Fix any partition of the edge set into two disjoint parts. Take a left and a right vertex set supporting them. Include the four marks in both sets. Let $D$ be their intersection. All component counts below are on the original vertex set, including isolated vertices.
+
+For each local edge set keep its partition of $D$ by reachability. Represent it by the set of connected pairs in $D$. For left and right configurations $A,B$ write these pair sets as $U,W$. [boundary_formula](GlueBoundary.lean) proves that connectivity on $D$ after gluing is precisely reachability in $U\cup W$. Also
+
+$$-k(A\cup B)=-k(A)-k(B)+k(U)+k(W)-k(U\cup W).$$
+
+The component argument adapts the exterior-replacement lemma of [@0thomas, R2](https://github.com/lefttosolve2/open-math-agents/blob/0d6b8b3a04986ddcd470e84d5a2814847bc513d3/reductions/random-cluster-connectivity-positive-correlation.R2.lean#L6125).
+
+For a cell $10,01,11$ or $00$ of the two tested connections take just three distributions.
+
+1. A law $u$ on subsets of the left edges.
+2. A law $v$ on subsets of the right edges.
+3. A joint law $m$ on pairs $(U,W)$ yielding the required cell. Its two marginals must be exactly those induced by $u$ and $v$.
+
+The use vector adds the two local edge-use means. The gain adds the two mean negative component counts and the expected boundary correction in the display. The entropy to use is
+
+$$H(u)+H(v)+H(m)-H(m_U)-H(m_W).$$
+
+This accounts for the mutual information of the two boundary states. [table_exact](GlueTable.lean) and [Cut.exact_plan](GlueGraph.lean) give both directions. Every law on a cell yields such data with at least its entropy. Every admissible triple lifts to a law with precisely those resources and entropy. For the two separate replicas one can add the two entropies, by the product case of the gluing theorem.
+
+[Cut.marked_iff](GlueCriterion.lean) proves that the correlation inequality on the given graph and marks at **all** allowed parameters is equivalent to the following comparison of triples. For every choice of triples for $10$ and $01$, there must be triples for $11$ and $00$ preserving the summed use vector, with both summed gain and summed entropy at least as large. No boundary marginal is required to be identical from input to output. The matching conditions apply inside each triple. Failure of this universal comparison implies a negative instance on that very graph by `Cut.adverse`.
+
+Finally `balanced_iff` proves equivalence to the original conjecture when just one cut of sizes $\lfloor |E|/2\rfloor,\lceil |E|/2\rceil$ is sought for each marked graph. The local distributions range over half-size edge sets. The joint table ranges over attainable boundary partitions, which can still be large. The comparison of triples itself remains open.

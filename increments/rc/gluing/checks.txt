@@ -74,3 +74,103 @@ RC.Glue.Plan.Exact.attach.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9} {I : Typ
 'RC.Glue.Plan.transfer_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RC.Glue.Plan.Preserves.attach' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RC.Glue.Plan.Exact.attach' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Glue.table_ok.{u_2, u_3, u_4, u_5, u_6} {X : Type u_2} {Y : Type u_3} {S : Type u_4} {T : Type u_5} {E : Type u_6}
+  {ok : S → T → Prop} [Fintype X] [Fintype Y] [Fintype S] [Fintype T] (L : RC.Family X E) (R : RC.Family Y E)
+  (C : RC.Family (RC.Glue.Cells ok) E) (s : X → S) (t : Y → T) (u : X → ℝ) (v : Y → ℝ) (m : RC.Glue.Cells ok → ℝ) :
+  (RC.Glue.table s t ok L R C).ok ((m, u), v) ↔
+    m ∈ stdSimplex ℝ (RC.Glue.Cells ok) ∧
+      u ∈ stdSimplex ℝ X ∧
+        v ∈ stdSimplex ℝ Y ∧
+          RC.Glue.push RC.Glue.first m = RC.Glue.push s u ∧ RC.Glue.push RC.Glue.second m = RC.Glue.push t v
+RC.Glue.table_entropy.{u_2, u_3, u_4, u_5, u_6} {X : Type u_2} {Y : Type u_3} {S : Type u_4} {T : Type u_5}
+  {E : Type u_6} {ok : S → T → Prop} [Fintype X] [Fintype Y] [Fintype S] [Fintype T] (L : RC.Family X E)
+  (R : RC.Family Y E) (C : RC.Family (RC.Glue.Cells ok) E) (s : X → S) (t : Y → T) (u : X → ℝ) (v : Y → ℝ)
+  (m : RC.Glue.Cells ok → ℝ) :
+  (RC.Glue.table s t ok L R C).ent ((m, u), v) =
+    RC.entropy u + RC.entropy v + RC.entropy m - RC.entropy (RC.Glue.push RC.Glue.first m) -
+      RC.entropy (RC.Glue.push RC.Glue.second m)
+RC.Glue.table_uses.{u_2, u_3, u_4, u_5, u_6} {X : Type u_2} {Y : Type u_3} {S : Type u_4} {T : Type u_5} {E : Type u_6}
+  {ok : S → T → Prop} [Fintype X] [Fintype Y] [Fintype S] [Fintype T] (L : RC.Family X E) (R : RC.Family Y E)
+  (C : RC.Family (RC.Glue.Cells ok) E) (s : X → S) (t : Y → T) (u : X → ℝ) (v : Y → ℝ) (m : RC.Glue.Cells ok → ℝ) :
+  (RC.Glue.table s t ok L R C).uses ((m, u), v) = C.useMean m + L.useMean u + R.useMean v
+RC.Glue.table_gain.{u_2, u_3, u_4, u_5, u_6} {X : Type u_2} {Y : Type u_3} {S : Type u_4} {T : Type u_5} {E : Type u_6}
+  {ok : S → T → Prop} [Fintype X] [Fintype Y] [Fintype S] [Fintype T] (L : RC.Family X E) (R : RC.Family Y E)
+  (C : RC.Family (RC.Glue.Cells ok) E) (s : X → S) (t : Y → T) (u : X → ℝ) (v : Y → ℝ) (m : RC.Glue.Cells ok → ℝ) :
+  (RC.Glue.table s t ok L R C).gain ((m, u), v) = C.gainMean m + L.gainMean u + R.gainMean v
+RC.Glue.table_exact.{u_1, u_2, u_3, u_4, u_5, u_6} {W : Type u_1} {X : Type u_2} {Y : Type u_3} {S : Type u_4}
+  {T : Type u_5} {E : Type u_6} {l : W → X} {r : W → Y} {s : X → S} {t : Y → T} {ok : S → T → Prop} [Fintype X]
+  [Fintype Y] [Fintype S] [Fintype T] [Fintype W] (D : RC.Glue.Frame l r s t ok) (L : RC.Family X E) (R : RC.Family Y E)
+  (C : RC.Family (RC.Glue.Cells ok) E) : (RC.Glue.table s t ok L R C).Exact (RC.Glue.tableFamily D L R C) D.root
+RC.Glue.boundary_formula.{u_1} {V : Type u_1} [Fintype V] {L R : Finset V} {A B : RC.Cfg V} (ha : RC.Glue.Inside L A)
+  (hb : RC.Glue.Inside R B) :
+  have D := L ∩ R;
+  have U := RC.Glue.clip D A;
+  have W := RC.Glue.clip D B;
+  OMA.S_random_cluster_connectivity_positive_correlation.componentCount (A ∪ B) +
+          OMA.S_random_cluster_connectivity_positive_correlation.componentCount U +
+        OMA.S_random_cluster_connectivity_positive_correlation.componentCount W =
+      OMA.S_random_cluster_connectivity_positive_correlation.componentCount (U ∪ W) +
+          OMA.S_random_cluster_connectivity_positive_correlation.componentCount A +
+        OMA.S_random_cluster_connectivity_positive_correlation.componentCount B ∧
+    ∀ x ∈ D,
+      ∀ y ∈ D,
+        OMA.S_random_cluster_connectivity_positive_correlation.connectivityEvent x y (A ∪ B) ↔
+          OMA.S_random_cluster_connectivity_positive_correlation.connectivityEvent x y (U ∪ W)
+RC.Glue.correction_exact.{u_1} {V : Type u_1} [Fintype V] {L R : Finset V} {A B : RC.Cfg V} (ha : RC.Glue.Inside L A)
+  (hb : RC.Glue.Inside R B) :
+  -↑(OMA.S_random_cluster_connectivity_positive_correlation.componentCount (A ∪ B)) =
+    RC.Glue.correction (RC.Glue.clip (L ∩ R) A) (RC.Glue.clip (L ∩ R) B) +
+        -↑(OMA.S_random_cluster_connectivity_positive_correlation.componentCount A) +
+      -↑(OMA.S_random_cluster_connectivity_positive_correlation.componentCount B)
+RC.Glue.Cut.frame.{u_1} {V : Type u_1} [Fintype V] {G : SimpleGraph V} (C : RC.Glue.Cut G) (F : RC.Test V)
+  (hf : RC.Glue.Visible C.D F) :
+  RC.Glue.Frame (C.leftPart F) (C.rightPart F) (RC.Glue.state C.D C.P) (RC.Glue.state C.D C.Q) (C.pass F)
+RC.Glue.Cut.exact_plan.{u_1} {V : Type u_1} [Fintype V] {G : SimpleGraph V} (C : RC.Glue.Cut G) (F : RC.Test V)
+  (hf : RC.Glue.Visible C.D F) : (C.plan F).Exact (RC.Glue.wholePiece G F) ⋯.root
+RC.Glue.Plan.parallel_ok.{u_2, u_3, u_4, u_5, u_6, u_7, u_8} {I : Type u_2} {J : Type u_3} {S : Type u_4} {T : Type u_5}
+  {E : Type u_6} {X : Type u_7} {Y : Type u_8} [Fintype X] [Fintype Y] [Fintype S] [Fintype T] {P : RC.Glue.Plan I S E}
+  {Q : RC.Glue.Plan J T E} {A : RC.Family X E} {B : RC.Family Y E} {s : X → S} {t : Y → T} (hP : P.Exact A s)
+  (hQ : Q.Exact B t) (i : I) (j : J) : (RC.Glue.parallel P Q).ok (i, j) ↔ P.ok i ∧ Q.ok j
+RC.Glue.Plan.parallel_ent.{u_2, u_3, u_4, u_5, u_6, u_7} {I : Type u_2} {J : Type u_3} {S : Type u_4} {T : Type u_5}
+  {E : Type u_6} {X : Type u_7} [Fintype X] [Fintype S] [Fintype T] {P : RC.Glue.Plan I S E} {Q : RC.Glue.Plan J T E}
+  {A : RC.Family X E} {s : X → S} (hP : P.Exact A s) (i : I) (hi : P.ok i) (j : J) :
+  (RC.Glue.parallel P Q).ent (i, j) = P.ent i + Q.ent j
+RC.Glue.Cut.pair_exact.{u_1} {V : Type u_1} [Fintype V] {G : SimpleGraph V} (C : RC.Glue.Cut G) {P Q : RC.Test V}
+  (hp : RC.Glue.Visible C.D P) (hq : RC.Glue.Visible C.D Q) : (C.pairPlan P Q).Exact (RC.pair G P Q) (⋯.root ∘ Prod.fst)
+RC.Glue.Cut.marked_iff.{u_1} {V : Type u_1} [Fintype V] {G : SimpleGraph V} (C : RC.Glue.Cut G) {a b c d : V}
+  (ha : a ∈ C.D) (hb : b ∈ C.D) (hc : c ∈ C.D) (hd : d ∈ C.D) :
+  C.criterion (OMA.S_random_cluster_connectivity_positive_correlation.connectivityEvent a b)
+      (OMA.S_random_cluster_connectivity_positive_correlation.connectivityEvent c d) ↔
+    ∀ (q : ℝ),
+      0 < q →
+        q < 1 →
+          ∀ (z : Sym2 V → ℝ),
+            (∀ e ∈ G.edgeSet, 0 < z e) →
+              OMA.S_random_cluster_connectivity_positive_correlation.CorrelationInequality G q z a b c d
+RC.Glue.Cut.adverse.{u_1} {V : Type u_1} [Fintype V] {G : SimpleGraph V} (C : RC.Glue.Cut G) {a b c d : V}
+  (ha : a ∈ C.D) (hb : b ∈ C.D) (hc : c ∈ C.D) (hd : d ∈ C.D)
+  (h :
+    ¬C.criterion (OMA.S_random_cluster_connectivity_positive_correlation.connectivityEvent a b)
+        (OMA.S_random_cluster_connectivity_positive_correlation.connectivityEvent c d)) :
+  ∃ q,
+    0 < q ∧
+      q < 1 ∧
+        ∃ z,
+          (∀ e ∈ G.edgeSet, 0 < z e) ∧
+            ¬OMA.S_random_cluster_connectivity_positive_correlation.CorrelationInequality G q z a b c d
+RC.Glue.balanced_iff.{u} : OMA.S_random_cluster_connectivity_positive_correlation.Target ↔ RC.Glue.BalancedTest
+'RC.Glue.table_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Glue.table_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Glue.table_uses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Glue.table_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Glue.table_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Glue.boundary_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Glue.correction_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Glue.Cut.frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Glue.Cut.exact_plan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Glue.Plan.parallel_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Glue.Plan.parallel_ent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Glue.Cut.pair_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Glue.Cut.marked_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Glue.Cut.adverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Glue.balanced_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
