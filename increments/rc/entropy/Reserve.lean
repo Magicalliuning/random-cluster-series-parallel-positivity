@@ -71,12 +71,12 @@ lemma protected_repair (hp : P ⊆ B) (hpin : A ∩ B ⊆ P) (hp0 : ¬ connectiv
 
 variable {G : SimpleGraph V} {a b : V}
 
-lemma reserve_target (x x' : Src G a b c d)
+lemma reserve_target_sub (x x' : Src G a b c d)
     (hinc : (src G a b c d).useEdge x = (src G a b c d).useEdge x') :
     ∃ y : Dst G a b c d,
       (src G a b c d).useEdge x = (dst G a b c d).useEdge y ∧
       x.1.val \ x'.1.val ⊆ y.2.val \ y.1.val ∧
-      (src G a b c d).gain x - 1 ≤ (dst G a b c d).gain y := by
+      y.2.val ⊆ x.1.val ∧ (src G a b c d).gain x - 1 ≤ (dst G a b c d).gain y := by
   let A := x.1.val
   let B := x.2.val
   let C := x'.1.val
@@ -106,7 +106,7 @@ lemma reserve_target (x x' : Src G a b c d)
   let y : Dst G a b c d :=
     (⟨R,mem_filter.mpr ⟨mem_powerset.mpr hrG,hx,inc_conn hbr hy⟩⟩,
      ⟨S,mem_filter.mpr ⟨mem_powerset.mpr (hs.trans (mem_powerset.mp hA)),hnx,fun h => hny (inc_conn hs h)⟩⟩)
-  refine ⟨y,?_,?_,?_⟩
+  refine ⟨y,?_,?_,hs,?_⟩
   · change inc A + inc B = inc R + inc S
     rwa [add_comm (inc A)]
   · change A \ C ⊆ S \ R
@@ -123,5 +123,14 @@ lemma reserve_target (x x' : Src G a b c d)
     have hkn : (componentCount R : ℝ) + componentCount S ≤
         componentCount B + (componentCount A : ℝ) + 1 := by exact_mod_cast hk
     linarith
+
+lemma reserve_target (x x' : Src G a b c d)
+    (hinc : (src G a b c d).useEdge x = (src G a b c d).useEdge x') :
+    ∃ y : Dst G a b c d,
+      (src G a b c d).useEdge x = (dst G a b c d).useEdge y ∧
+      x.1.val \ x'.1.val ⊆ y.2.val \ y.1.val ∧
+      (src G a b c d).gain x - 1 ≤ (dst G a b c d).gain y := by
+  obtain ⟨y,hy,hp,_,hk⟩ := reserve_target_sub x x' hinc
+  exact ⟨y,hy,hp,hk⟩
 
 end RC

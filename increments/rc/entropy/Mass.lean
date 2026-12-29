@@ -96,14 +96,19 @@ lemma blue_unique {A B C D : Cfg V} (h : inc A + inc B = inc C + inc D)
       _ = D := by ext; simp; tauto
   exact ⟨inc_unique (by rw [add_comm (inc B),add_comm (inc D)]; exact h) he,he⟩
 
-theorem fiber_power (G : SimpleGraph V) (a b c d : V) (m : Sym2 V → ℝ)
+theorem fiber_power_with (G : SimpleGraph V) (a b c d : V) (m : Sym2 V → ℝ)
+    (Q : Test V)
+    (hdown : ∀ {A B}, A ⊆ B → Q B → Q A)
+    (hmiss : ∀ {A}, Q A → neither (connectivityEvent a b) (connectivityEvent c d) A)
+    (hkeep : ∀ {S A}, S ⊆ A → connectivityEvent a b A → ¬ connectivityEvent c d A →
+      ¬ connectivityEvent a b S → Q S)
     {q r : ℝ} (hq : 0 < q) (hq' : q < 1) (hr : 1 ≤ r) (hqr : 2 ≤ (1+q)^r) :
     let A := src G a b c d
-    let D := dst G a b c d
+    let D := pair G (both (connectivityEvent a b) (connectivityEvent c d)) Q
     (∑ x ∈ fiber A.useEdge m, (q * exp (-log q * A.gain x))^r) ≤
       (∑ y ∈ fiber D.useEdge m, exp (-log q * D.gain y))^r := by
   let A := src G a b c d
-  let D := dst G a b c d
+  let D := pair G (both (connectivityEvent a b) (connectivityEvent c d)) Q
   let S := fiber A.useEdge m
   let T := fiber D.useEdge m
   let L := fun x : ↥S => x.val.1.val
@@ -125,10 +130,16 @@ theorem fiber_power (G : SimpleGraph V) (a b c d : V) (m : Sym2 V → ℝ)
   have hb := (neg_pos.mpr (log_neg hq hq')).le
   have hdrop : ∀ y : ↥T, ∀ e ∈ R y, ∃ z : ↥T, R z = (R y).erase e ∧ q * v y ≤ v z := by
     intro y e he'
-    obtain ⟨z,h₁,h₂,h₃,h₄⟩ := move_subset y.val {e} (singleton_subset_iff.mpr he')
+    obtain ⟨hT,hqY⟩ := mem_filter.mp y.val.2.property
+    let w₀ : Dst G a b c d := (y.val.1,⟨y.val.2.val,mem_filter.mpr ⟨hT,hmiss hqY⟩⟩)
+    obtain ⟨w₁,h₁,h₂,h₃,h₄⟩ := move_subset w₀ {e} (singleton_subset_iff.mpr he')
+    have hsub : w₁.2.val ⊆ y.val.2.val := h₂.symm ▸ sdiff_subset
+    let z := (w₁.1, (⟨w₁.2.val,mem_filter.mpr
+      ⟨(mem_filter.mp w₁.2.property).1,hdown hsub hqY⟩⟩ : ↥(keep G Q)))
     let z' : ↥T := ⟨z,in_fiber.mpr (h₃.trans (hf y))⟩
     refine ⟨z',?_,?_⟩
     · change z.2.val \ z.1.val = (y.val.2.val \ y.val.1.val).erase e
+      change w₁.2.val \ w₁.1.val = (w₀.2.val \ w₀.1.val).erase e
       rw [h₁,h₂]
       ext i; simp; tauto
     · change q * exp (-log q * D.gain y.val) ≤ exp (-log q * D.gain z)
@@ -139,7 +150,10 @@ theorem fiber_power (G : SimpleGraph V) (a b c d : V) (m : Sym2 V → ℝ)
       linarith only [mul_le_mul_of_nonneg_left h₄ hb]
   have hcover : ∀ x x' : ↥S, ∃ y : ↥T, L x \ L x' ⊆ R y ∧ q * w x ≤ v y := by
     intro x x'
-    obtain ⟨y,hy,hi,hg⟩ := reserve_target x.val x'.val ((he x).trans (he x').symm)
+    obtain ⟨w₀,hy,hi,hs,hg⟩ := reserve_target_sub x.val x'.val ((he x).trans (he x').symm)
+    obtain ⟨_,ha,hb'⟩ := mem_filter.mp x.val.1.property
+    obtain ⟨hw₀,hn,_⟩ := mem_filter.mp w₀.2.property
+    let y := (w₀.1,(⟨w₀.2.val,mem_filter.mpr ⟨hw₀,hkeep hs ha hb' hn⟩⟩ : ↥(keep G Q)))
     refine ⟨⟨y,in_fiber.mpr (hy.symm.trans (he x))⟩,hi,?_⟩
     change q * exp (-log q * A.gain x.val) ≤ exp (-log q * D.gain y)
     conv_lhs => lhs; rw [← exp_log hq]
@@ -152,4 +166,15 @@ theorem fiber_power (G : SimpleGraph V) (a b c d : V) (m : Sym2 V → ℝ)
     (fun x => mem_powerset.mp (mem_filter.mp x.val.1.property).1)
     (fun y => sdiff_subset.trans (mem_powerset.mp (mem_filter.mp y.val.2.property).1))
     hL hR w v (fun _ => (exp_pos _).le) (fun _ => (exp_pos _).le) hcover hdrop
+theorem fiber_power (G : SimpleGraph V) (a b c d : V) (m : Sym2 V → ℝ)
+    {q r : ℝ} (hq : 0 < q) (hq' : q < 1) (hr : 1 ≤ r) (hqr : 2 ≤ (1+q)^r) :
+    let A := src G a b c d
+    let D := dst G a b c d
+    (∑ x ∈ fiber A.useEdge m, (q * exp (-log q * A.gain x))^r) ≤
+      (∑ y ∈ fiber D.useEdge m, exp (-log q * D.gain y))^r := by
+  apply fiber_power_with G a b c d m (neither (connectivityEvent a b) (connectivityEvent c d)) _ _ _ hq hq' hr hqr
+  · exact fun h k => ⟨fun x => k.1 (Rank.inc_conn h x),fun y => k.2 (Rank.inc_conn h y)⟩
+  · exact fun h => h
+  · exact fun h _ k hx => ⟨hx,fun y => k (Rank.inc_conn h y)⟩
+
 end RC
