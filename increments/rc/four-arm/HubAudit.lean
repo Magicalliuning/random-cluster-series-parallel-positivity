@@ -1,5 +1,6 @@
 import HubLaws
 import HubGraph
+import HubExpand
 import HubDual
 open RC.Hub
 
@@ -49,3 +50,14 @@ open RC.Hub
 #print axioms RC.Hub.old_sign
 #print axioms RC.Hub.graphCoeff_eq
 #print axioms RC.Hub.graphCoeff_nonneg
+
+#check RC.Hub.Law.mixed
+#check RC.Hub.all_coefficients
+#check RC.Hub.expand_all
+#check RC.Hub.arm_nonneg
+#print axioms RC.Hub.Law.mixed
+#print axioms RC.Hub.faces
+#print axioms RC.Hub.costs
+#print axioms RC.Hub.all_coefficients
+#print axioms RC.Hub.expand_all
+#print axioms RC.Hub.arm_nonneg

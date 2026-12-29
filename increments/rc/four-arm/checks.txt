@@ -68,3 +68,17 @@ RC.Hub.graphCoeff_nonneg.{u_1} {V : Type u_1} [Fintype V] (G : SimpleGraph V) (z
 'RC.Hub.old_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RC.Hub.graphCoeff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RC.Hub.graphCoeff_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Hub.Law.mixed {a b c d : Law} (ha : 0 < a.Z) (hb : 0 < b.Z) (hc : 0 < c.Z) (hd : 0 < d.Z) (ca : 0 ≤ a.cov)
+  (cb : 0 ≤ b.cov) (cc : 0 ≤ c.cov) (cd : d.cov = 0) (hab : 0 ≤ a.dx b) (hac : 0 ≤ a.dx c) (hbd : 0 ≤ b.dx d)
+  (hcd : 0 ≤ c.dx d) (hd' : d.Y = d.Z) (u : ℝ) (hu : -(a.Z - a.Y) ≤ u) (hv : u ≤ a.Z - a.Y) (he : b.dy c = u * d.Z) :
+  0 ≤ phi b c + phi a d
+RC.Hub.all_coefficients {q : ℝ} {z : ℕ → ℝ} (H : Eligible q z) (a : Term) : a ∈ coefficients (book q z) → 0 ≤ a.2
+RC.Hub.expand_all (B : ℕ → Law) (y : Quad ℝ) : numerator B y = (List.map (monomial y) (coefficients B)).sum
+RC.Hub.arm_nonneg {q : ℝ} {z : ℕ → ℝ} (H : Eligible q z) (y : Quad ℝ) (hy : ∀ (i : Fin 4), 0 ≤ y i) :
+  0 ≤ numerator (book q z) y
+'RC.Hub.Law.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.costs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.all_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.expand_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.arm_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
