@@ -1,0 +1,13 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03  mathlib/lake-manifest.json
+RC.Switch.vol_square.{u_1} {V : Type u_1} {k : ℕ} [Finite V] (F : Edges V) (P Z : Ports V k) :
+  vol F P Z ^ 2 = if Completes F P ∧ Completes F Z then 1 else 0
+RC.Switch.exchange_identity.{u_1} {V : Type u_1} {k l : ℕ} [Finite V] (H : Edges V) (P : Ports V k)
+  (Z : Ports V (k + 1)) (Q : Ports V l) (W : Ports V (l + 1)) :
+  ∑ i, (-1) ^ ↑i * pairing H P (rest Z i) (Fin.cons (Z i) Q) W =
+    ∑ j, (-1) ^ ↑j * pairing H (Fin.cons (W j) P) Z Q (rest W j)
+'RC.Switch.Completes.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Switch.vol_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Switch.vol_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Switch.edge_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Switch.exchange_identity' depends on axioms: [propext, Classical.choice, Quot.sound]

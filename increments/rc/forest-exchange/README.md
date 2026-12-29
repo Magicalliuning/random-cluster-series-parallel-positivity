@@ -1,0 +1,21 @@
+# Signed exchange identities for complementary forests
+
+Liuning Peng (@Magicalliuning), with OpenAI Codex (GPT-6) for research, formalization and verification. December 2026. Apache-2.0. See [NOTICE](NOTICE).
+
+**Partial result for [R2.H1](https://github.com/lefttosolve2/open-math-agents/blob/e946a4587be4a685e99c2964dcbcabd6320a69cb/reductions/random-cluster-connectivity-positive-correlation.R2.lean).** This directory concerns complementary forest coefficients. It does not establish the general random-cluster sign. The upstream reduction is [@0thomas, #351913](https://github.com/lefttosolve2/open-math-agents/pull/351913). Its result for the tight layer and its single-edge transfer suggested using longer lists of probes. Related determinant methods appear in [Liu's collection](https://zenodo.org/records/25419275). No priority claim is made for the underlying determinant identities.
+
+## The exchange
+
+Let $F$ be a finite edge set on a finite vertex type (isolated vertices count). A list $P$ of $k$ oriented extra edges completes $F$ if $|F|+k+1=|V|$ and inserting them gives one component. This forces a tree with no repeated edges. For another list $R$ of length $k$, define $v_F(P,R)$ as follows. If $P$ does not complete, take zero. Otherwise form the integer matrix whose $(i,j)$ entry is the signed traversal of $P_i$ by the tree path for $R_j$, using the cut at $P_i$. Take its determinant. [SwitchPath.lean](SwitchPath.lean) proves symmetry in $P,R$ and
+
+$$v_F(P,R)^2=1_{P\text{ and }R\text{ both complete }F}.$$
+
+Write $T(P,R;Q,S)=\sum_{F\subseteq H}v_F(P,R)v_{H\setminus F}(Q,S)$. For any $k,l\ge0$, take $P,Z,Q,W$ of lengths $k,k+1,l,l+1$ respectively. [RC.Switch.exchange_identity](SwitchFlow.lean) gives
+
+$$\sum_i(-1)^i T(P,Z_{-i};Z_i::Q,W)=\sum_j(-1)^j T(W_j::P,Z;Q,W_{-j}).$$
+
+Indices start at zero. A subscript $-i$ deletes position $i$, and $::$ prepends an entry. The proof expands along the transferred row, uses the tree potential formula to recover each probe column, and cancels the other rows by alternation. The two sums over transferred edges coincide by reindexing the complementary coloring cube. This is an exact integer identity.
+
+## Reproduction and credit
+
+Use Lean 4.33.1 and its matching built Mathlib. From the Mathlib checkout run `lake env bash /absolute/path/to/forest-exchange/check.sh`. [SwitchAudit.lean](SwitchAudit.lean) prints theorem types and axioms. See [check output](checks.txt). The source includes the definitions of the [original statement](https://github.com/lefttosolve2/open-math-agents/blob/e946a4587be4a685e99c2964dcbcabd6320a69cb/statements/random-cluster-connectivity-positive-correlation.lean) by @rongou after @ajghergich, proposed by @rpinho. [Rank.lean](Rank.lean) and the elementary exchange sum in [SwitchFlow.lean](SwitchFlow.lean) adapt @0thomas's R2, as noted in those files.
