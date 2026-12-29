@@ -19,3 +19,19 @@ Indices start at zero. A subscript $-i$ deletes position $i$, and $::$ prepends 
 ## Reproduction and credit
 
 Use Lean 4.33.1 and its matching built Mathlib. From the Mathlib checkout run `lake env bash /absolute/path/to/forest-exchange/check.sh`. [SwitchAudit.lean](SwitchAudit.lean) prints theorem types and axioms. See [check output](checks.txt). The source includes the definitions of the [original statement](https://github.com/lefttosolve2/open-math-agents/blob/e946a4587be4a685e99c2964dcbcabd6320a69cb/statements/random-cluster-connectivity-positive-correlation.lean) by @rongou after @ajghergich, proposed by @rpinho. [Rank.lean](Rank.lean) and the elementary exchange sum in [SwitchFlow.lean](SwitchFlow.lean) adapt @0thomas's R2, as noted in those files.
+
+## Two extra edges forced to one side
+
+Let $H$ be any edge set on $N$ vertices with $|H|\ge 2N-6$. Partition it into $F$ and $B$. Force two extra edges $u,v$ onto the second side, each counted with its own label. Keep a split only if $F$ and $R=B+u+v$ are forests, so both forced edges must reduce the component count on insertion. Write $M$ for the sum over these splits of
+
+$$(X(F)-X(R))(Y(F)-Y(R)),$$
+
+where $X,Y$ indicate connectivity of the endpoint pairs $x,y$. [RC.Switch.mono_lower](SwitchFork.lean) proves the integer lower bound
+
+$$M\ge\sum_{F\subseteq H} v_F(uv,xy)v_{H\setminus F}(uv,xy).$$
+
+The right side can involve signs. When $x=(a,b)$, $y=(c,d)$, $u=(a,w)$ and $v=(c,w)$, **it counts the splits in which each side is completed to a tree by either probe list**. In particular $M\ge0$ without a vertex-cover or graph-order bound. See `RC.Switch.mono_fork_count`.
+
+Proof outline. Six applications of the exchange identity give [four_identity](SwitchFour.lean). [local_lower](SwitchBound.lean) accounts for its terms. A negative contribution needs two components on each side, and the corresponding pair of one-edge and three-edge completions is forced. Two positive terms count a tree on one side and completion by both tests on the other. In the aligned case, the two-by-two determinant is nonnegative by disjointness of the components containing $a$ and $c$ before inserting the forced edges. This is [fork_sign](SwitchSign.lean).
+
+The application is to the monochromatic part of splitting an unmarked degree-three vertex, one edge below the classical tight count. Compare [Titov](https://github.com/OpenRSI-Foundation/physics-commons/issues/4507) and [Schubr, fifth edition, Lemma 3.6](https://zenodo.org/records/25645273). The statement here is for the forced pair in the exterior. General placements of the spokes require further control of the signed sum.

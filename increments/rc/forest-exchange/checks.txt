@@ -11,3 +11,21 @@ RC.Switch.exchange_identity.{u_1} {V : Type u_1} {k l : ℕ} [Finite V] (H : Edg
 'RC.Switch.vol_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RC.Switch.edge_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RC.Switch.exchange_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Switch.four_identity.{u_1} {V : Type u_1} [Finite V] (H : Edges V) (x y u v : Port V) :
+  pairing H ![] ![] ![x, y, u, v] ![x, y, u, v] + pairing H ![x, y] ![x, y] ![u, v] ![u, v] =
+    pairing H ![x] ![x] ![y, u, v] ![y, u, v] + pairing H ![y] ![y] ![x, u, v] ![x, u, v] -
+          pairing H ![x] ![y] ![x, u, v] ![y, u, v] -
+        pairing H ![y] ![x] ![y, u, v] ![x, u, v] +
+      pairing H ![u, v] ![x, y] ![u, v] ![x, y]
+RC.Switch.mono_lower.{u_1} {V : Type u_1} [Finite V] (H : Edges V) (x y u v : Port V)
+  (hsize : 2 * Nat.card V ≤ Finset.card H + 6) : pairing H ![u, v] ![x, y] ![u, v] ![x, y] ≤ mono H x y u v
+RC.Switch.mono_fork_count.{u_1} {V : Type u_1} [Finite V] (H : Edges V) (a b c d w : V)
+  (hsize : 2 * Nat.card V ≤ Finset.card H + 6) :
+  let ok := fun F => Completes F ![(a, w), (c, w)] ∧ Completes F ![(a, b), (c, d)];
+  ↑{F ∈ Finset.powerset H | ok F ∧ ok (H \ F)}.card ≤ mono H (a, b) (c, d) (a, w) (c, w)
+'RC.Switch.four_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Switch.fork_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Switch.local_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Switch.mono_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Switch.mono_fork' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Switch.mono_fork_count' depends on axioms: [propext, Classical.choice, Quot.sound]
