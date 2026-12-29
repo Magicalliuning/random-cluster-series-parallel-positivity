@@ -1,4 +1,5 @@
 import MirrorReduction
+import MirrorUniform
 open OMA.S_random_cluster_connectivity_positive_correlation
 universe u
 example : Target.{u} = (
@@ -16,3 +17,8 @@ open RC.Mirror
 #print axioms RC.Mirror.Panel.copy_uses
 #print axioms RC.Mirror.Panel.witnesses
 #print axioms RC.Mirror.mirror_iff
+
+#check RC.Mirror.uniform_mirror
+#print axioms RC.Mirror.observe_eq
+#print axioms RC.Mirror.twin_between
+#print axioms RC.Mirror.uniform_mirror

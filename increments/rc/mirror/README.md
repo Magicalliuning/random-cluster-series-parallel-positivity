@@ -29,3 +29,9 @@ The transfer argument builds on the two-port method in [LTS board #2245902](http
 ## Rebuild
 
 From a built Mathlib checkout for Lean 4.33.1 run `lake env bash /absolute/path/to/mirror/check.sh`. The local rebuild compiles these files in order from an empty output directory. [MirrorAudit.lean](MirrorAudit.lean) compares the original statement type by definitional equality, checks theorem types and prints axioms. [Check output](checks.txt) reports only propext, Classical.choice and Quot.sound.
+
+## Uniform activities and the R3.H3 split
+
+[RC.Mirror.uniform_mirror](MirrorUniform.lean) proves the exact H1 proposition in the [proposed R3.H3.R1 reduction](https://github.com/lefttosolve2/open-math-agents/pull/399736/files). It identifies all three adjacency cases for the new simple graph. With physical activity $qt$ on every edge, including both links, it gives the two transfer relations and equality of the outer marginal masses. The H1 declaration has been compared textually against the reduction. This is a standalone proof with no dependence on the conditional main theorem or H2.
+
+In that split the unproved part is a growth bound for repeated cubic bipartite blocks, with a single activity parameter for all blocks and markings. A verified proof of H1 by itself does not settle R3.H3.
