@@ -1,0 +1,29 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03  mathlib/lake-manifest.json
+RC.Hub.index_decode (a b c d : ℕ) (h₁ : a ≤ b) (h₂ : b ≤ c) (h₃ : c ≤ d) (h₄ : d < 15) :
+  decode (slot a + slot b + slot c + slot d) = a + 16 * b + 256 * c + 4096 * d
+RC.Hub.unpack_eval (z : ℕ → ℝ) (a b c d : ℕ) (ha : a < 15) (hb : b < 15) (hc : c < 15) (hd : d < 15) :
+  unpack z (slot a + slot b + slot c + slot d) = z a * z b * z c * z d
+RC.Hub.lane_ok : mask + big true data - big false data &&& mask = mask
+RC.Hub.certificate {t : ℝ} {z : ℕ → ℝ} (ht : 0 ≤ t) (hz : ∀ (i : ℕ), 0 ≤ z i) :
+  total t z false data ≤ total t z true data
+RC.Hub.fourArm_symmetry (q : ℝ) (z : ℕ → ℝ) (p : List ℕ) (hp : p ∈ perms) : fourArm q (permute p z) = fourArm q z
+RC.Hub.fourArm_nonneg {q : ℝ} {z : ℕ → ℝ} (hq : 0 < q) (hq' : q < 1) (hz : ∀ (i : ℕ), 0 ≤ z i) (hd : 0 < z 14)
+  (ha : ∀ p ∈ perms, Admissible q (permute p z)) : 0 ≤ fourArm q z
+'RC.Hub.index_decode' depends on axioms: [propext, Quot.sound]
+'RC.Hub.unpack_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.two_seeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.val_cons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.lane_compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.lane_ok' depends on axioms: [propext]
+'RC.Hub.size_ok' depends on axioms: [propext]
+'RC.Hub.cap_ok' does not depend on any axioms
+'RC.Hub.pair_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.formula0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.hom0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.rest_conditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.mult_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.fourArm_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.fourArm_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
