@@ -1,0 +1,88 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+7339b9464e2f24ad57f222ff7852281fcb99a782b1204ca4c159a0603e0127e9  Original.lean
+4552ef6ca139b8af199cebaa97d65b17d644ef0eec545ac61bc76407ab4dbba0  TopParent.lean
+59d79459470e979d5664a5e9682cfda7f51060d034751228db1ea13cc84e69a0  SparseReduction.lean
+b7d5213ef96807603b907182fec4bf803d1ef64c84a59f7b02b100b2ceb19639  SparseAudit.lean
+OMA.R_random_cluster_connectivity_positive_correlation_R2_H1_R1.dense_reduction.{u_1} {V : Type u_1} [Finite V]
+  [DecidableEq V] (a b c d : V) {P Q : Finset (Sym2 V)} (hd : Disjoint P Q) (hm : 2 ≤ #P) (I : Finset (Sym2 V))
+  (hdense : 2 * componentCount I ≤ #P + 2 * componentCount (I ∪ P) + 1) :
+  have x := fun A => if connectivityEvent a b A then 1 else 0;
+  have y := fun A => if connectivityEvent c d A then 1 else 0;
+  have F := fun A B => (x A - x B) * (y A - y B);
+  have Z := fun K I J =>
+    ∑ R ∈ K.powerset,
+      if #K + componentCount (I ∪ R) + componentCount (J ∪ K \ R) = componentCount I + componentCount J then
+        F (I ∪ R) (J ∪ K \ R)
+      else 0;
+  (∀ (K : Finset (Sym2 V)), #K < #(P ∪ Q) → ∀ (C : Finset (Sym2 V)), 0 ≤ Z K C C) → 0 ≤ Z (P ∪ Q) I I
+OMA.R_random_cluster_connectivity_positive_correlation_R2_H1_R1.sparse_induct
+  (step :
+    ∀ (n : ℕ) (H : Finset (Sym2 (Fin n))) (a b c d : Fin n),
+      (∀ P ⊆ H, 2 ≤ #P → #P + 2 + 2 * componentCount P ≤ 2 * n) →
+        have x := fun A => if connectivityEvent a b A then 1 else 0;
+        have y := fun A => if connectivityEvent c d A then 1 else 0;
+        have F := fun A B => (x A - x B) * (y A - y B);
+        have Z := fun K I J =>
+          ∑ R ∈ K.powerset,
+            if #K + componentCount (I ∪ R) + componentCount (J ∪ K \ R) = componentCount I + componentCount J then
+              F (I ∪ R) (J ∪ K \ R)
+            else 0;
+        (∀ (K : Finset (Sym2 (Fin n))), #K < #H → ∀ (I : Finset (Sym2 (Fin n))), 0 ≤ Z K I I) → 0 ≤ Z H ∅ ∅)
+  (m n : ℕ) (H : Finset (Sym2 (Fin n))) (a b c d : Fin n) :
+  #H = m →
+    have x := fun A => if connectivityEvent a b A then 1 else 0;
+    have y := fun A => if connectivityEvent c d A then 1 else 0;
+    have F := fun A B => (x A - x B) * (y A - y B);
+    have Z := fun K I J =>
+      ∑ R ∈ K.powerset,
+        if #K + componentCount (I ∪ R) + componentCount (J ∪ K \ R) = componentCount I + componentCount J then
+          F (I ∪ R) (J ∪ K \ R)
+        else 0;
+    ∀ (I : Finset (Sym2 (Fin n))), 0 ≤ Z H I I
+OMA.R_random_cluster_connectivity_positive_correlation_R2_H1_R1.steps_iff :
+  R_random_cluster_connectivity_positive_correlation_R2.H1 ↔ H1 ∧ H2
+OMA.R_random_cluster_connectivity_positive_correlation_R2_H1_R1.all_forests_iff :
+  R_random_cluster_connectivity_positive_correlation_R2.H1 ↔
+    ∀ (n : ℕ) (H : Finset (Sym2 (Fin n))) (a b c d : Fin n),
+      have X := fun R => if connectivityEvent a b R then 1 else 0;
+      have Y := fun R => if connectivityEvent c d R then 1 else 0;
+      0 ≤
+        ∑ R ∈ H.powerset with #R + componentCount R = n ∧ #(H \ R) + componentCount (H \ R) = n,
+          (X R - X (H \ R)) * (Y R - Y (H \ R))
+OMA.R_random_cluster_connectivity_positive_correlation_R2_H1_R1.main :
+  H1 → H2 → R_random_cluster_connectivity_positive_correlation_R2.H1
+OMA.R_random_cluster_connectivity_positive_correlation_R2_H1_R1.conditional_original.{u_1} :
+  H1 → H2 → R_random_cluster_connectivity_positive_correlation_R2.H2 → Target
+'OMA.R_random_cluster_connectivity_positive_correlation_R2_H1_R1.dense_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_random_cluster_connectivity_positive_correlation_R2_H1_R1.sparse_induct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_random_cluster_connectivity_positive_correlation_R2_H1_R1.sparse_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_random_cluster_connectivity_positive_correlation_R2_H1_R1.blocks_rel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_random_cluster_connectivity_positive_correlation_R2_H1_R1.interfaces_rel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_random_cluster_connectivity_positive_correlation_R2_H1_R1.basics_rel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_random_cluster_connectivity_positive_correlation_R2_H1_R1.sparse_steps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_random_cluster_connectivity_positive_correlation_R2_H1_R1.steps_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_random_cluster_connectivity_positive_correlation_R2_H1_R1.all_forests_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_random_cluster_connectivity_positive_correlation_R2_H1_R1.main' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_random_cluster_connectivity_positive_correlation_R2_H1_R1.conditional_original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
