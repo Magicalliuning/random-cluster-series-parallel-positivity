@@ -1,0 +1,108 @@
+# Clean replay: WarmReduction + WarmAudit (2026-12-29T05:55 UTC)
+2026-12-29T05:55:32+00:00
+k3s-compute
+/home/jizuo/数学笔记/2026-12-29-随机簇正相关归约/01a2bee6
+load 9.96
+25352976 KiB
+37978588 KiB
+cpu=11
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03  /home/jizuo/build/oma-math/mathlib/lake-manifest.json
+/home/jizuo/数学笔记/2026-12-29-随机簇正相关归约/01a2bee6/build.MgjTve
+7339b9464e2f24ad57f222ff7852281fcb99a782b1204ca4c159a0603e0127e9  Original.lean
+f8fda233eae883c996c03d7a4dd64a2333233acd22d5c511003a46694d23b99a  WarmOuter.lean
+29c833c661ed3e5edb6491e8f737a4014e2c2dfc5331d47e01e91f34fd6ef7ab  WarmParent.lean
+730d11c80cb69e18c24245830c762b8615ec3b8b91d713659e89507a6f3edd96  WarmReduction.lean
+86772934d8af11006ca5f795e33ed0f4495a8a95ffd41ad071e3daf2bede7039  WarmAudit.lean
+OMA.R_random_cluster_connectivity_positive_correlation_R4_H2_R1_H1_R1.main :
+  H1 → H2 → OMA.R_random_cluster_connectivity_positive_correlation_R4_H2_R1.H1
+'OMA.R_random_cluster_connectivity_positive_correlation_R4_H2_R1_H1_R1.joint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_random_cluster_connectivity_positive_correlation_R4_H2_R1_H1_R1.warm_move' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_random_cluster_connectivity_positive_correlation_R4_H2_R1_H1_R1.lift_sign' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_random_cluster_connectivity_positive_correlation_R4_H2_R1_H1_R1.main' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+2026-12-29T05:55:50+00:00
+Replay passed
+
+# Clean replay: WarmApplied (2026-12-29T06:39 UTC)
+2026-12-29T06:37:48+00:00
+k3s-compute
+/home/jizuo/数学笔记/2026-12-29-随机簇正相关归约/01a2bee6
+load 8.01
+26296248 KiB
+37301952 KiB
+cpu=11
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03  /home/jizuo/build/oma-math/mathlib/lake-manifest.json
+/home/jizuo/数学笔记/2026-12-29-随机簇正相关归约/01a2bee6/build.HoZwha
+7339b9464e2f24ad57f222ff7852281fcb99a782b1204ca4c159a0603e0127e9  Original.lean
+933cfa19cc7de84d6d4503f13fd2fa82b9aed1236e90ddc67d8ceed6c435338a  HubCore.lean
+c0e394685f4d76bd9844bb260825c2daa4d474c3b6512c50e0cd89a8624a256c  HubData.lean
+dc1713ea32c982c7e56868272cafce3b00cf9174c5a6413e32c4c482c0459c86  HubRadix.lean
+fe213609e6e8ac1959b7029927b47c0526acae666490b76787a8c572373f9f1e  HubLookup.lean
+d61ff5562a07eac154158743a0e9cc128a9a26803fbbad72c6b013fbeadca0c4  HubDecode.lean
+edf2dcf7788b8b631bf1cc4ac567d6d2babe8f0f98f9a32d14a10459e7957352  HubReflect.lean
+4aae643eff355328874e00063681ac7da454a578d11d0612819faa52f6edcdb1  HubCertificate.lean
+822910bd3e445c4b98909a3908af054bb4ac74f4e6cbcf434e5525ea7bdfaff6  HubForms.lean
+2b67a48407d6d6310bde6c0fd0e1d8f62fff2ca97cf63a45ae30fefd4aef76de  HubMinor.lean
+87230c6241cc90d1762096d31bddf10bae53fb25989a71f2ea1991f91d1490f0  HubMajor.lean
+b5ee31ae241b39fc98bab590a170328c1714aba90294e7d6f728fd81a7793a6a  HubDual.lean
+70d1310c36f9de66b18439fa1dcb9771f6afd4c932338e09c68b6ed1120d9709  HubBackground.lean
+a40e4e9aebdf3efbaccb2e759309ce63b5f6e886d24dae305cad0d5580689f22  HubIncident.lean
+c9e43d79cb5bf3133f073493bd347686f7a4bde3a0ff3879d34a42b1263b20e6  HubLaws.lean
+6dddaa4abc0e92b746d7f6e35bf3135727ef9728e14c8c8b10251b9c5a41e7c8  HubPartition.lean
+32fd77b315daea1b099bbded78f936c9ac725c49dbd694b248d5aa4096d1820a  HubWire.lean
+0ddadf18b9152910dd2e29b27c187a0441fdb0b1a3e5b7b3c560a6b71eeee1fd  HubRows.lean
+d6adba91413986370a1474fd60fbb9539e77f02526e15a399c11034c6c1a85d7  HubGraph.lean
+5cee448a5b978761b433c24b95b27d97b82bae047e18617318fb5204e011ff9c  HubMix.lean
+be4f4d8389a48f9b8e04ad00243f876655871500cf648c3e69342b3d94acdc73  HubFaces.lean
+cfaa2edd37a5507e43cb7cfa9552d5bee62006ddfa8219266d93b5d0129aa77b  HubCopies.lean
+014d702cc70e721cdf5435d99898799666ac077658fc190a2f4ce6801afdbf1e  HubAll.lean
+37f980a8aed812fe3dc10df4140a5e62842afa4d69729320877a5552104a44f2  HubExpand.lean
+a2008da66dc2ef53e704b2aae4cb410926e687a9bdf53ed45c45d27b89da3ad7  HubIsolate.lean
+b62e5cd6f698ade542b9d4cec32bb69ffacdaf93ba9a7ff4b9f48a8a79c0d157  HubStarSum.lean
+c0c67febda351e11861234a887bb3d2867599aed54c3fe909bd3e75f71fdd868  HubExtension.lean
+7d0c3a4c171df90fe5a91927eff15979698e9eb9627e3e0a08508a0579abf76e  HubCoreReduction.lean
+f8fda233eae883c996c03d7a4dd64a2333233acd22d5c511003a46694d23b99a  WarmOuter.lean
+29c833c661ed3e5edb6491e8f737a4014e2c2dfc5331d47e01e91f34fd6ef7ab  WarmParent.lean
+730d11c80cb69e18c24245830c762b8615ec3b8b91d713659e89507a6f3edd96  WarmReduction.lean
+86772934d8af11006ca5f795e33ed0f4495a8a95ffd41ad071e3daf2bede7039  WarmAudit.lean
+OMA.R_random_cluster_connectivity_positive_correlation_R4_H2_R1_H1_R1.main :
+  H1 → H2 → OMA.R_random_cluster_connectivity_positive_correlation_R4_H2_R1.H1
+'OMA.R_random_cluster_connectivity_positive_correlation_R4_H2_R1_H1_R1.joint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_random_cluster_connectivity_positive_correlation_R4_H2_R1_H1_R1.warm_move' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_random_cluster_connectivity_positive_correlation_R4_H2_R1_H1_R1.lift_sign' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_random_cluster_connectivity_positive_correlation_R4_H2_R1_H1_R1.main' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+4402b595b09426e483a46ac2ca9e0dab821d4c3a6cc45c3d914c4a9e2b3b2cc9  WarmApplied.lean
+OMA.R_random_cluster_connectivity_positive_correlation_R4_H2_R1_H1_R1.warm_core_iff :
+  OMA.R_random_cluster_connectivity_positive_correlation_R4_H2_R1.H1 ↔
+    OMA.R_random_cluster_connectivity_positive_correlation_R4_H2_R1_H1_R1.H2
+'OMA.R_random_cluster_connectivity_positive_correlation_R4_H2_R1_H1_R1.star_input' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_random_cluster_connectivity_positive_correlation_R4_H2_R1_H1_R1.warm_core_suffices' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_random_cluster_connectivity_positive_correlation_R4_H2_R1_H1_R1.warm_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.R_random_cluster_connectivity_positive_correlation_R4_H2_R1_H1_R1.warm_core_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+2026-12-29T06:39:40+00:00
+Replay passed
