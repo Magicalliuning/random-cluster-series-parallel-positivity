@@ -1,0 +1,30 @@
+=== CLEAN REPLAY START 2026-12-29T21:01:19Z on DESKTOP-3AICI8F ===
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+f1135c683c3358f1af1de8f5799fa2a8529bf7de31d54954f167ec786f9ba094  /root/build/rc-ultracore-05/HubBarrier.lean
+ELAPSED=1246.80s MAXRSS=2815476KB
+@RC.Hub.masses_disjoint_union_eq_glue4 : ∀ {V : Type u_1} [inst : Fintype V] (E₁ E₂ : RC.Hub.Ed V) (z : Sym2 V → ℝ)
+  (q : ℝ) (a : RC.Hub.Quad V),
+  Function.Injective a →
+    ∀ {S₁ S₂ : Set V},
+      Disjoint E₁ E₂ →
+        Disjoint S₁ S₂ →
+          (∀ x ∈ S₁, ∀ (t : Fin 4), x ≠ a t) →
+            (∀ x ∈ S₂, ∀ (t : Fin 4), x ≠ a t) →
+              (∀ (u v : V), s(u, v) ∈ E₁ → (u ∈ S₁ ∨ u ∈ Set.range a) ∧ (v ∈ S₁ ∨ v ∈ Set.range a)) →
+                (∀ (u v : V), s(u, v) ∈ E₂ → (u ∈ S₂ ∨ u ∈ Set.range a) ∧ (v ∈ S₂ ∨ v ∈ Set.range a)) →
+                  ∀ {k : ℕ},
+                    k < 15 →
+                      q ^ Nat.card V * RC.Hub.masses (E₁ ∪ E₂) z q a k =
+                        RC.Hub.glue4 q (RC.Hub.masses E₁ z q a) (RC.Hub.masses E₂ z q a) k
+RC.Hub.z1Barrier_eligible : RC.Hub.Eligible (1 / 2) RC.Hub.z1Barrier
+RC.Hub.z2Barrier_eligible : RC.Hub.Eligible (1 / 2) RC.Hub.z2Barrier
+RC.Hub.glue4_barrier_cov : (RC.Hub.w00 (1 / 2) (RC.Hub.glue4 (1 / 2) RC.Hub.z1Barrier RC.Hub.z2Barrier)).cov =
+  -1418551051 / 4
+RC.Hub.eligible_not_closed_under_glue4 : ∃ q z₁ z₂,
+  RC.Hub.Eligible q z₁ ∧ RC.Hub.Eligible q z₂ ∧ (RC.Hub.w00 q (RC.Hub.glue4 q z₁ z₂)).cov < 0
+'RC.Hub.masses_disjoint_union_eq_glue4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.z1Barrier_eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.z2Barrier_eligible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.glue4_barrier_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.eligible_not_closed_under_glue4' depends on axioms: [propext, Classical.choice, Quot.sound]
+=== CLEAN REPLAY PASSED 2026-12-29T21:22:21Z ===
