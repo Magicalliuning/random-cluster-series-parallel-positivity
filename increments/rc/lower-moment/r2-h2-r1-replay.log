@@ -1,0 +1,15 @@
+=== VM-203 (k3s-compute) author strict compile + guard + axioms ===
+ELAPSED=4.36s MAXRSS=1912768KB
+---
+no such file or directory (error code: 4294967294)
+  file: /nas/CodexData/agy-math/topic-05/r2-replay/guard_r2h2r1.lean
+
+=== DESKTOP-3AICI8F independent cross-machine clean replay ===
+=== LAPTOP CLEAN REPLAY R2.H2.R1 2026-12-29T14:27:00Z on DESKTOP-3AICI8F ===
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+ELAPSED=54.29s MAXRSS=1981816KB
+=== R2.H2.R1 built in 55s ===
+'OMA.R_random_cluster_connectivity_positive_correlation_R2_H2_R1.main' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+=== LAPTOP CLEAN REPLAY R2.H2.R1 PASSED 2026-12-29T14:28:11Z ===
