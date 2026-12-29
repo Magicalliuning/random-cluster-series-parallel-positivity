@@ -1,0 +1,15 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03  mathlib/lake-manifest.json
+RC.Mirror.mirror_law.{u_1} {V : Type u_1} [Fintype V] (G : SimpleGraph V) (z : Sym2 V → ℝ) (q : ℝ) (a b c d : V) (t : ℝ)
+  (hcd : c ≠ d) :
+  law (twin G c d) (activities G z q t) q (Sum.inl a) (Sum.inl b) (Sum.inr a) (Sum.inr b) =
+    (law G z q a b c d).double q t
+RC.Mirror.Panel.witnesses.{u} (p : Panel) {q t : ℝ} (hq1 : q < 1) (h : ¬p.Good q) (hpos : 0 < q) (ht' : 0 < t) :
+  ∃ K, q * t ∈ K ∧ ∃ r, 1 < r ∧ ∀ (N : ℕ), ∃ w, w.Uses K ∧ N ≤ w.n ∧ (w.copy hpos ht').Beats q r
+RC.Mirror.mirror_iff.{u} : Target ↔ MirrorTest
+'RC.Mirror.mirror_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Panel.copy_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.transfer_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Panel.copy_uses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Panel.witnesses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.mirror_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
