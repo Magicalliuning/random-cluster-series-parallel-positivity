@@ -1,4 +1,5 @@
 import Mass
+import Loss
 
 open OMA.S_random_cluster_connectivity_positive_correlation
 universe u
@@ -45,3 +46,13 @@ example : Target.{u} = (
 #print axioms RC.packing
 #print axioms RC.combined
 #print axioms RC.fiber_power
+
+#check RC.Barrier.obstruction
+#print axioms RC.Barrier.X_mono
+#print axioms RC.Barrier.Y_mono
+#print axioms RC.Barrier.source_mem
+#print axioms RC.Barrier.describe_source
+#print axioms RC.Barrier.cover
+#print axioms RC.Barrier.opposite_repairs
+#print axioms RC.Barrier.strip_drop
+#print axioms RC.Barrier.obstruction

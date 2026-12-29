@@ -75,3 +75,15 @@ RC.fiber_power.{u_4} {V : Type u_4} [Fintype V] (G : SimpleGraph V) (a b c d : V
 'RC.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RC.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RC.fiber_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Barrier.obstruction {q r k : ℝ} (hq : 0 < q) (hr : 1 ≤ r) (hq' : (1 + q) ^ r < 2) (hk : 0 < k) :
+  ∃ n,
+    0 < n ∧
+      (∑ B ∈ RC.Barrier.targets n, RC.Barrier.cost q B) ^ r < ∑ A ∈ RC.Barrier.sources n, (k * RC.Barrier.cost q A) ^ r
+'RC.Barrier.X_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Barrier.Y_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Barrier.source_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Barrier.describe_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Barrier.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Barrier.opposite_repairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Barrier.strip_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Barrier.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
