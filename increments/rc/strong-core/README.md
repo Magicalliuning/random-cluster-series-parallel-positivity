@@ -23,4 +23,6 @@ The full four-point conjecture (`Target`) remains **OPEN**. This package is a cl
 
 See [`checks.txt`](checks.txt) (Lean 4.33.1, Mathlib manifest SHA-256 `1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03`, `-DwarningAsError=true`, clean rebuild). All audited declarations depend only on `[propext, Classical.choice, Quot.sound]`.
 
+An independent cross-machine clean replay on `DESKTOP-3AICI8F` (Windows WSL, `cpu-22.lock`, Lean 4.33.1 commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`, `REPLAY_EXIT=0`, 7/7 audited declarations depending only on `[propext, Classical.choice, Quot.sound]`) is archived in [`strong-core-windows-replay.log`](strong-core-windows-replay.log).
+
 To reproduce with a matching Lean 4.33.1 + Mathlib environment (`source env.sh` or equivalent), run `bash check.sh`.

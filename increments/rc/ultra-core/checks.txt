@@ -1,0 +1,227 @@
+# Independent cross-machine clean replay summary (VM-203 k3s-compute)
+# Full raw log: ultra-core-vm203-replay.log (SHA-256 9a22ade3f28239134308f715be7fc237a069c1ade081a6d18d6fd097d7b80854)
+# Author build on windows (DESKTOP-3AICI8F, WSL Ubuntu-26.04, cpu-13.lock, 2026-12-29T10:46:41Z..10:50:12Z):
+#   HubUltraCore.lean SHA-256 709da37f39e020920380f711c52c95daa94c28770f3c9c7a1b55b2be34e57e66
+#   HubUltraAudit.lean SHA-256 119e7d257a08ba3ede6d6e54b58059353b7b693ba35824b4557bb9570caad3ed
+#   ultra-core-check.log SHA-256 8237ec6bf1bcbaa8dfc0e12058baf786e6999781e0ac931eaf62f7976e0516c0 (27/27 [propext, Classical.choice, Quot.sound], exit 0)
+
+=== REPLAY START ===
+2026-12-29T10:51:59Z
+HOST: k3s-compute
+UPTIME:  10:51:59 up 11 days,  5:56, 10 users,  load average: 8.07, 8.68, 8.99
+               total        used        free      shared  buff/cache   available
+Mem:            31Gi       5.9Gi         9Gi       339Mi        16Gi        25Gi
+Swap:             0B          0B          0B
+TEMP_DIR: /tmp/rc-ultra-replay-XIcZaN
+LOAD1: 8.07
+=== COPIED SHA256 ===
+709da37f39e020920380f711c52c95daa94c28770f3c9c7a1b55b2be34e57e66  /tmp/rc-ultra-replay-XIcZaN/HubUltraCore.lean
+119e7d257a08ba3ede6d6e54b58059353b7b693ba35824b4557bb9570caad3ed  /tmp/rc-ultra-replay-XIcZaN/HubUltraAudit.lean
+d25be1da6517c21039f2d3fae9d1e3ccfaff88c8fa28bed0abe8b56182cd6ce9  /tmp/rc-ultra-replay-XIcZaN/public-work/increments/rc/strong-core/HubStrongCore.lean
+de772d32d7b9b70d4c1d4c52474dc8e80401cde8ad9f9e3ad265e251e6c8500e  /tmp/rc-ultra-replay-XIcZaN/public-work/increments/rc/strong-core/HubStrongAudit.lean
+=== ENV & TOOLCHAIN ===
+LEAN_NUM_THREADS=1
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+LAKE_MANIFEST_SHA256:
+1009a101f52a9d5d8ca57666f0256bae91abdb693e0f27b5a4622cffcc38cf03  /home/jizuo/build/oma-math/mathlib/lake-manifest.json
+ACQUIRED_LOCK: /home/jizuo/数学笔记/2026-12-28-Codex分层研究/新流程/执行/locks/cpu-3.lock
+=== COMPILE FOUR-ARM DEPS (28 modules) ===
+[OK] Original.lean (1s)
+[OK] HubCore.lean (1s)
+[OK] HubData.lean (15s)
+[OK] HubRadix.lean (1s)
+[OK] HubLookup.lean (3s)
+[OK] HubDecode.lean (2s)
+[OK] HubReflect.lean (1s)
+[OK] HubCertificate.lean (1s)
+[OK] HubForms.lean (1s)
+[OK] HubMinor.lean (5s)
+[OK] HubMajor.lean (3s)
+[OK] HubDual.lean (6s)
+[OK] HubBackground.lean (6s)
+[OK] HubIncident.lean (1s)
+[OK] HubLaws.lean (3s)
+[OK] HubPartition.lean (3s)
+[OK] HubWire.lean (1s)
+[OK] HubRows.lean (10s)
+[OK] HubGraph.lean (2s)
+[OK] HubMix.lean (1s)
+[OK] HubFaces.lean (4s)
+[OK] HubCopies.lean (2s)
+[OK] HubAll.lean (8s)
+[OK] HubExpand.lean (4s)
+[OK] HubIsolate.lean (1s)
+[OK] HubStarSum.lean (6s)
+[OK] HubExtension.lean (1s)
+[OK] HubCoreReduction.lean (2s)
+=== COMPILE STRONG-CORE (warningAsError=true) ===
+[OK] HubStrongCore.lean (5s)
+=== COMPILE ULTRA-CORE & AUDIT (warningAsError=true) ===
+[OK] HubUltraCore.lean (10s)
+RC.Hub.three_point_cov_nonneg.{u_1} {V : Type u_1} [Finite V] (E : RC.Hub.Ed V) (z : Sym2 V → ℝ) (q : ℝ) (v x y : V)
+  (hq : 0 < q) (hq' : q < 1) (hz : ∀ e ∈ E, 0 ≤ z e) :
+  RC.Hub.μ E z q ∅ (OMA.S_random_cluster_connectivity_positive_correlation.connectivityEvent v x) *
+      RC.Hub.μ E z q ∅ (OMA.S_random_cluster_connectivity_positive_correlation.connectivityEvent v y) ≤
+    (RC.Hub.μ E z q ∅ fun A =>
+        OMA.S_random_cluster_connectivity_positive_correlation.connectivityEvent v x A ∧
+          OMA.S_random_cluster_connectivity_positive_correlation.connectivityEvent v y A) *
+      RC.Hub.Z E z q ∅
+RC.Hub.cov_zero_of_unreach_01.{u_1} {V : Type u_1} [Finite V] (E : RC.Hub.Ed V) (z : Sym2 V → ℝ) (q : ℝ)
+  (a : RC.Hub.Quad V) (h : ¬OMA.S_random_cluster_connectivity_positive_correlation.connectivityEvent (a 0) (a 1) E) :
+  (RC.Hub.baseLaw E z q a).cov = 0
+RC.Hub.cov_zero_of_unreach_23.{u_1} {V : Type u_1} [Finite V] (E : RC.Hub.Ed V) (z : Sym2 V → ℝ) (q : ℝ)
+  (a : RC.Hub.Quad V) (h : ¬OMA.S_random_cluster_connectivity_positive_correlation.connectivityEvent (a 2) (a 3) E) :
+  (RC.Hub.baseLaw E z q a).cov = 0
+RC.Hub.cov_zero_of_zero_sep_pairs.{u_1} {V : Type u_1} [Fintype V] (E E₁ E₂ : RC.Hub.Ed V) (z : Sym2 V → ℝ) (q : ℝ)
+  (a : RC.Hub.Quad V) (S T : Finset V) (hU : S ∪ T = Finset.univ) (hdST : Disjoint S T) (hE : E₁ ∪ E₂ = E)
+  (hdE : Disjoint E₁ E₂) (h1 : ∀ (x y : V), s(x, y) ∈ E₁ → x ∈ S ∧ y ∈ S)
+  (h2 : ∀ (x y : V), s(x, y) ∈ E₂ → x ∈ T ∧ y ∈ T) (ha0 : a 0 ∈ S) (ha1 : a 1 ∈ S) (ha2 : a 2 ∈ T) (ha3 : a 3 ∈ T)
+  (hq : 0 < q) : (RC.Hub.baseLaw E z q a).cov = 0
+RC.Hub.cov_zero_of_sep_pairs.{u_1} {V : Type u_1} [Fintype V] (E : RC.Hub.Ed V) (z : Sym2 V → ℝ) (q : ℝ)
+  (a : RC.Hub.Quad V) (h02 : ¬OMA.S_random_cluster_connectivity_positive_correlation.connectivityEvent (a 0) (a 2) E)
+  (h03 : ¬OMA.S_random_cluster_connectivity_positive_correlation.connectivityEvent (a 0) (a 3) E)
+  (h12 : ¬OMA.S_random_cluster_connectivity_positive_correlation.connectivityEvent (a 1) (a 2) E)
+  (h13 : ¬OMA.S_random_cluster_connectivity_positive_correlation.connectivityEvent (a 1) (a 3) E) (hq : 0 < q) :
+  (RC.Hub.baseLaw E z q a).cov = 0
+RC.Hub.drop_zero_sep_cov.{u_1} {V : Type u_1} [Fintype V] (E E₁ E₂ : RC.Hub.Ed V) (z : Sym2 V → ℝ) (q : ℝ)
+  (a : RC.Hub.Quad V) (S T : Finset V) (hU : S ∪ T = Finset.univ) (hdST : Disjoint S T) (hE : E₁ ∪ E₂ = E)
+  (hdE : Disjoint E₁ E₂) (h1 : ∀ (x y : V), s(x, y) ∈ E₁ → x ∈ S ∧ y ∈ S)
+  (h2 : ∀ (x y : V), s(x, y) ∈ E₂ → x ∈ T ∧ y ∈ T) (ha : ∀ (i : Fin 4), a i ∈ S) (hq : 0 < q)
+  (h : 0 ≤ (RC.Hub.baseLaw E₁ z q a).cov) : 0 ≤ (RC.Hub.baseLaw E z q a).cov
+RC.Hub.drop_irrelevant_comp.{u_1} {V : Type u_1} [Fintype V] (E : RC.Hub.Ed V) (z : Sym2 V → ℝ) (q : ℝ)
+  (a : RC.Hub.Quad V) (hq : 0 < q) :
+  have S := {x | OMA.S_random_cluster_connectivity_positive_correlation.connectivityEvent (a 0) x E};
+  have E₁ := {e ∈ E | ∀ x ∈ e, x ∈ S};
+  (∀ (i : Fin 4), a i ∈ S) → 0 ≤ (RC.Hub.baseLaw E₁ z q a).cov → 0 ≤ (RC.Hub.baseLaw E z q a).cov
+RC.Hub.count_one_sep.{u_1} {V : Type u_1} [Fintype V] {v : V} {S T : Finset V} (hU : S ∪ T = Finset.univ)
+  (hI : S ∩ T = {v}) {A₁ A₂ : RC.Hub.Ed V} (ha : ∀ (x y : V), s(x, y) ∈ A₁ → x ∈ S ∧ y ∈ S)
+  (hb : ∀ (x y : V), s(x, y) ∈ A₂ → x ∈ T ∧ y ∈ T) :
+  OMA.S_random_cluster_connectivity_positive_correlation.componentCount (A₁ ∪ A₂) + Nat.card V =
+    OMA.S_random_cluster_connectivity_positive_correlation.componentCount A₁ +
+      OMA.S_random_cluster_connectivity_positive_correlation.componentCount A₂
+RC.Hub.one_sep_drop_cov.{u_1} {V : Type u_1} [Fintype V] {E : RC.Hub.Ed V} {v : V} {S T : Finset V}
+  {E₁ E₂ : RC.Hub.Ed V} (h : RC.Hub.OneSep E v S T E₁ E₂) (z : Sym2 V → ℝ) (q : ℝ) (a : RC.Hub.Quad V)
+  (ha : ∀ (i : Fin 4), a i ∈ S) (hq : 0 < q) (hc : 0 ≤ (RC.Hub.baseLaw E₁ z q a).cov) : 0 ≤ (RC.Hub.baseLaw E z q a).cov
+RC.Hub.one_sep_zero_cov.{u_1} {V : Type u_1} [Fintype V] {E : RC.Hub.Ed V} {v : V} {S T : Finset V}
+  {E₁ E₂ : RC.Hub.Ed V} (h : RC.Hub.OneSep E v S T E₁ E₂) (z : Sym2 V → ℝ) (q : ℝ) (a : RC.Hub.Quad V) (ha0 : a 0 ∈ S)
+  (ha1 : a 1 ∈ S) (ha2 : a 2 ∈ T) (ha3 : a 3 ∈ T) (hq : 0 < q) : (RC.Hub.baseLaw E z q a).cov = 0
+RC.Hub.one_sep_cross_cov.{u_1} {V : Type u_1} [Fintype V] {E : RC.Hub.Ed V} {v : V} {S T : Finset V}
+  {E₁ E₂ : RC.Hub.Ed V} (h : RC.Hub.OneSep E v S T E₁ E₂) (z : Sym2 V → ℝ) (q : ℝ) (a : RC.Hub.Quad V) (ha0 : a 0 ∈ S)
+  (ha2 : a 2 ∈ S) (ha1 : a 1 ∈ T) (ha3 : a 3 ∈ T) (hq : 0 < q) (hq' : q < 1) (hz : ∀ e ∈ E, 0 ≤ z e) :
+  0 ≤ (RC.Hub.baseLaw E z q a).cov
+RC.Hub.one_sep_move_3_eq.{u_1} {V : Type u_1} [Fintype V] {E : RC.Hub.Ed V} {v : V} {S T : Finset V}
+  {E₁ E₂ : RC.Hub.Ed V} (h : RC.Hub.OneSep E v S T E₁ E₂) (z : Sym2 V → ℝ) (q : ℝ) (a : RC.Hub.Quad V) (ha0 : a 0 ∈ S)
+  (ha1 : a 1 ∈ S) (ha2 : a 2 ∈ S) (ha3 : a 3 ∈ T) :
+  (q ^ Nat.card V) ^ 2 * (RC.Hub.baseLaw E z q a).cov =
+    RC.Hub.μ E₂ z q ∅ (OMA.S_random_cluster_connectivity_positive_correlation.connectivityEvent v (a 3)) *
+        RC.Hub.Z E₂ z q ∅ *
+      (RC.Hub.baseLaw E₁ z q ![a 0, a 1, a 2, v]).cov
+RC.Hub.one_sep_move_3_cov.{u_1} {V : Type u_1} [Fintype V] {E : RC.Hub.Ed V} {v : V} {S T : Finset V}
+  {E₁ E₂ : RC.Hub.Ed V} (h : RC.Hub.OneSep E v S T E₁ E₂) (z : Sym2 V → ℝ) (q : ℝ) (a : RC.Hub.Quad V) (ha0 : a 0 ∈ S)
+  (ha1 : a 1 ∈ S) (ha2 : a 2 ∈ S) (ha3 : a 3 ∈ T) (hq : 0 < q) (hz : ∀ e ∈ E, 0 ≤ z e)
+  (hc : 0 ≤ (RC.Hub.baseLaw E₁ z q ![a 0, a 1, a 2, v]).cov) : 0 ≤ (RC.Hub.baseLaw E z q a).cov
+RC.Hub.one_sep_reduce.{u_1} {V : Type u_1} [Fintype V] {E : RC.Hub.Ed V} {v : V} {S T : Finset V} {E₁ E₂ : RC.Hub.Ed V}
+  (h : RC.Hub.OneSep E v S T E₁ E₂) (z : Sym2 V → ℝ) (q : ℝ) (a : RC.Hub.Quad V) (ha : Function.Injective a)
+  (h1ne : Finset.Nonempty E₁) (h2ne : Finset.Nonempty E₂) (hq : 0 < q) (hq' : q < 1) (hz : ∀ e ∈ E, 0 ≤ z e)
+  (hb : ¬0 ≤ (RC.Hub.baseLaw E z q a).cov) :
+  ∃ K a', Finset.card K < Finset.card E ∧ K ⊆ E ∧ Function.Injective a' ∧ ¬0 ≤ (RC.Hub.baseLaw K z q a').cov
+RC.Hub.count_two_sep_false.{u_1} {V : Type u_1} [Fintype V] {u v : V} {S T : Finset V} (hU : S ∪ T = Finset.univ)
+  (hI : S ∩ T = {u, v}) {A₁ A₂ : RC.Hub.Ed V} (ha : ∀ (x y : V), s(x, y) ∈ A₁ → x ∈ S ∧ y ∈ S)
+  (hb : ∀ (x y : V), s(x, y) ∈ A₂ → x ∈ T ∧ y ∈ T)
+  (hnuv : ¬OMA.S_random_cluster_connectivity_positive_correlation.connectivityEvent u v A₂) :
+  OMA.S_random_cluster_connectivity_positive_correlation.componentCount (A₁ ∪ A₂) + Sᶜ.card =
+    OMA.S_random_cluster_connectivity_positive_correlation.componentCount A₁ + RC.Hub.intComps T u v A₂
+RC.Hub.count_two_sep_true.{u_1} {V : Type u_1} [Fintype V] {u v : V} {S T : Finset V} (hU : S ∪ T = Finset.univ)
+  (hI : S ∩ T = {u, v}) {A₁ A₂ : RC.Hub.Ed V} (ha : ∀ (x y : V), s(x, y) ∈ A₁ → x ∈ S ∧ y ∈ S)
+  (hb : ∀ (x y : V), s(x, y) ∈ A₂ → x ∈ T ∧ y ∈ T)
+  (huv : OMA.S_random_cluster_connectivity_positive_correlation.connectivityEvent u v A₂) :
+  OMA.S_random_cluster_connectivity_positive_correlation.componentCount (A₁ ∪ A₂) + Sᶜ.card =
+    OMA.S_random_cluster_connectivity_positive_correlation.componentCount (insert s(u, v) A₁) + RC.Hub.intComps T u v A₂
+RC.Hub.μ_two_sep_expand.{u_1} {V : Type u_1} [Fintype V] {E : RC.Hub.Ed V} {u v : V} {S T : Finset V}
+  {E₁ E₂ : RC.Hub.Ed V} (h : RC.Hub.TwoSep E u v S T E₁ E₂) (z : Sym2 V → ℝ) (q : ℝ) (a : RC.Hub.Quad V)
+  (ha : ∀ (i : Fin 4), a i ∈ S) (X : RC.Hub.Event V) (hX : RC.Hub.Watches a X) :
+  q ^ Sᶜ.card * RC.Hub.μ E z q ∅ X =
+    RC.Hub.twoSepM0 T u v E₂ z q * RC.Hub.μ E₁ z q ∅ X +
+      RC.Hub.twoSepM1 T u v E₂ z q * RC.Hub.μ E₁ z q (insert s(u, v) ∅) X
+RC.Hub.two_sep_reduce_zero.{u_1} {V : Type u_1} [Fintype V] {E : RC.Hub.Ed V} {u v : V} {S T : Finset V}
+  {E₁ E₂ : RC.Hub.Ed V} (h : RC.Hub.TwoSep E u v S T E₁ E₂) (z : Sym2 V → ℝ) (q : ℝ) (a : RC.Hub.Quad V)
+  (ha : ∀ (i : Fin 4), a i ∈ S) (hq : 0 < q) (hm1 : RC.Hub.twoSepM1 T u v E₂ z q = 0)
+  (hc : 0 ≤ (RC.Hub.baseLaw E₁ z q a).cov) : 0 ≤ (RC.Hub.baseLaw E z q a).cov
+RC.Hub.two_sep_reduce_edge.{u_1} {V : Type u_1} [Fintype V] {E : RC.Hub.Ed V} {u v : V} {S T : Finset V}
+  {E₁ E₂ : RC.Hub.Ed V} (h : RC.Hub.TwoSep E u v S T E₁ E₂) (z : Sym2 V → ℝ) (q : ℝ) (a : RC.Hub.Quad V)
+  (ha : ∀ (i : Fin 4), a i ∈ S) (hq : 0 < q) :
+  have M₀ := RC.Hub.twoSepM0 T u v E₂ z q;
+  have M₁ := RC.Hub.twoSepM1 T u v E₂ z q;
+  have ze := M₁ / M₀;
+  have z'' := fun e => if e = s(u, v) then if s(u, v) ∈ E₁ then z e + ze + z e * ze else ze else z e;
+  0 < M₀ → 0 < M₁ → 0 ≤ (RC.Hub.baseLaw (insert s(u, v) E₁) z'' q a).cov → 0 ≤ (RC.Hub.baseLaw E z q a).cov
+RC.Hub.two_sep_reduce.{u_1} {V : Type u_1} [Fintype V] {E : RC.Hub.Ed V} {u v : V} {S T : Finset V}
+  {E₁ E₂ : RC.Hub.Ed V} (h : RC.Hub.TwoSep E u v S T E₁ E₂) (z : Sym2 V → ℝ) (q : ℝ) (a : RC.Hub.Quad V)
+  (ha : ∀ (i : Fin 4), a i ∈ S) (hbig : Finset.Nonempty E₂ ∧ E₂ ≠ {s(u, v)}) (hl : ∀ (x : V), s(x, x) ∉ E) (hq : 0 < q)
+  (hz : ∀ e ∈ E, 0 < z e) (hb : ¬0 ≤ (RC.Hub.baseLaw E z q a).cov) :
+  ∃ K z',
+    Finset.card K < Finset.card E ∧ (∀ (x : V), s(x, x) ∉ K) ∧ (∀ e ∈ K, 0 < z' e) ∧ ¬0 ≤ (RC.Hub.baseLaw K z' q a).cov
+RC.Hub.ultra_core_unmarked_deg3.{u_1} {V : Type u_1} [Fintype V] {E : RC.Hub.Ed V} {a : RC.Hub.Quad V}
+  (ha : Function.Injective a) (hl : ∀ (x : V), s(x, x) ∉ E) (hu : RC.Hub.UltraCore E a) : RC.Hub.UnmarkedDeg3 E a
+RC.Hub.ultra_core_strong_core.{u_1} {V : Type u_1} [Fintype V] {E : RC.Hub.Ed V} {a : RC.Hub.Quad V}
+  (ha : Function.Injective a) (hl : ∀ (x : V), s(x, x) ∉ E) (hu : RC.Hub.UltraCore E a) : RC.Hub.StrongCore E a
+RC.Hub.ultra_core_marks_deg2.{u_1} {V : Type u_1} [Fintype V] {E : RC.Hub.Ed V} {a : RC.Hub.Quad V}
+  (ha : Function.Injective a) (hl : ∀ (x : V), s(x, x) ∉ E) (hu : RC.Hub.UltraCore E a) (i : Fin 4) :
+  ∃ u₁ u₂, u₁ ≠ u₂ ∧ s(a i, u₁) ∈ E ∧ s(a i, u₂) ∈ E
+RC.Hub.ultra_descend.{u_1} {V : Type u_1} [Fintype V] (q : ℝ) (hq : 0 < q) (hq' : q < 1) (m : ℕ) (K : RC.Hub.Ed V)
+  (z : Sym2 V → ℝ) (a : RC.Hub.Quad V) :
+  Finset.card K = m →
+    Function.Injective a →
+      (∀ (x : V), s(x, x) ∉ K) →
+        (∀ e ∈ K, 0 < z e) →
+          ¬0 ≤ (RC.Hub.baseLaw K z q a).cov →
+            ∃ L z' a',
+              Finset.card L ≤ Finset.card K ∧
+                Function.Injective a' ∧
+                  (∀ (x : V), s(x, x) ∉ L) ∧
+                    (∀ e ∈ L, 0 < z' e) ∧ RC.Hub.UltraCore L a' ∧ ¬0 ≤ (RC.Hub.baseLaw L z' q a').cov
+RC.Hub.ultra_core_witness.{u_1} {V : Type u_1} [Fintype V] (G : SimpleGraph V) (q : ℝ) (z : Sym2 V → ℝ)
+  (a : RC.Hub.Quad V) (ha : Function.Injective a) (hq : 0 < q) (hq' : q < 1) (hz : ∀ e ∈ G.edgeSet, 0 < z e)
+  (h : ¬OMA.S_random_cluster_connectivity_positive_correlation.CorrelationInequality G q z (a 0) (a 1) (a 2) (a 3)) :
+  ∃ H z' a',
+    H.edgeFinset.card ≤ G.edgeFinset.card ∧
+      (∀ e ∈ H.edgeSet, 0 < z' e) ∧
+        Function.Injective a' ∧
+          RC.Hub.UltraCore H.edgeFinset a' ∧
+            RC.Hub.StrongCore H.edgeFinset a' ∧
+              (∀ (i : Fin 4), ∃ u₁ u₂, u₁ ≠ u₂ ∧ s(a' i, u₁) ∈ H.edgeFinset ∧ s(a' i, u₂) ∈ H.edgeFinset) ∧
+                ¬OMA.S_random_cluster_connectivity_positive_correlation.CorrelationInequality H q z' (a' 0) (a' 1)
+                    (a' 2) (a' 3)
+RC.Hub.ultra_core_iff.{u} : OMA.S_random_cluster_connectivity_positive_correlation.Target ↔ RC.Hub.UltraCoreTarget
+RC.Hub.strong_core_iff_ultra_core.{u} : RC.Hub.StrongCoreTarget ↔ RC.Hub.UltraCoreTarget
+'RC.Hub.three_point_cov_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.cov_zero_of_unreach_01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.cov_zero_of_unreach_23' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.cov_zero_of_zero_sep_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.cov_zero_of_sep_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.drop_zero_sep_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.drop_irrelevant_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.count_one_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.one_sep_drop_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.one_sep_zero_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.one_sep_cross_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.one_sep_move_3_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.one_sep_move_3_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.one_sep_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.count_two_sep_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.count_two_sep_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.μ_two_sep_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.two_sep_reduce_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.two_sep_reduce_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.two_sep_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.ultra_core_unmarked_deg3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.ultra_core_strong_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.ultra_core_marks_deg2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.ultra_descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.ultra_core_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.ultra_core_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.strong_core_iff_ultra_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+[OK] HubUltraAudit.lean (1s)
+=== ALL COMPILED SUCCESSFULLY in 114s ===
+2026-12-29T10:53:53Z
+CLEANUP_OK: removed /tmp/rc-ultra-replay-XIcZaN (exists=no)

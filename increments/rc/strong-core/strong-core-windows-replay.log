@@ -1,0 +1,47 @@
+DESKTOP-3AICI8F
+2026-12-29T09:43:44Z
+26.95 14.42 6.04 26/683 9908
+LOCK_FILE=/root/数学笔记/2026-12-28-Codex分层研究/新流程/执行/locks/cpu-22.lock
+d25be1da6517c21039f2d3fae9d1e3ccfaff88c8fa28bed0abe8b56182cd6ce9  /root/build/rc-verify-05/strong-core/HubStrongCore.lean
+de772d32d7b9b70d4c1d4c52474dc8e80401cde8ad9f9e3ad265e251e6c8500e  /root/build/rc-verify-05/strong-core/HubStrongAudit.lean
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+RC.Hub.mark_edge_same_01.{u_1} {V : Type u_1} [Finite V] (E : RC.Hub.Ed V) (z : Sym2 V → ℝ) (q : ℝ) (a : RC.Hub.Quad V)
+  (hq : 0 < q) (hz : ∀ e ∈ insert s(a 0, a 1) E, 0 ≤ z e) (he : s(a 0, a 1) ∉ E)
+  (h : 0 ≤ (RC.Hub.baseLaw E z q a).cov) : 0 ≤ (RC.Hub.baseLaw (insert s(a 0, a 1) E) z q a).cov
+RC.Hub.mark_edge_cross_02.{u_1} {V : Type u_1} [Finite V] (E : RC.Hub.Ed V) (z : Sym2 V → ℝ) (q : ℝ) (a : RC.Hub.Quad V)
+  (ha : Function.Injective a) (hq : 0 < q) (hq' : q < 1) (hz : ∀ e ∈ insert s(a 0, a 2) E, 0 ≤ z e)
+  (he : s(a 0, a 2) ∉ E) (h : 0 ≤ (RC.Hub.baseLaw E z q a).cov) : 0 ≤ (RC.Hub.baseLaw (insert s(a 0, a 2) E) z q a).cov
+RC.Hub.mark_edge_any.{u_1} {V : Type u_1} [Finite V] (E : RC.Hub.Ed V) (z : Sym2 V → ℝ) (q : ℝ) (a : RC.Hub.Quad V)
+  (ha : Function.Injective a) (hq : 0 < q) (hq' : q < 1) (i j : Fin 4) (hij : i ≠ j)
+  (hz : ∀ e ∈ insert s(a i, a j) E, 0 ≤ z e) (he : s(a i, a j) ∉ E) (h : 0 ≤ (RC.Hub.baseLaw E z q a).cov) :
+  0 ≤ (RC.Hub.baseLaw (insert s(a i, a j) E) z q a).cov
+RC.Hub.deg1_cov.{u_1} {V : Type u_1} [Finite V] (E : RC.Hub.Ed V) (z : Sym2 V → ℝ) (q : ℝ) (v u : V) (a : RC.Hub.Quad V)
+  (hv : ∀ (x : V), s(v, x) ∉ E) (hvu : v ≠ u) (ha : RC.Hub.Unmarked a v) (hq : 0 < q)
+  (h : 0 ≤ (RC.Hub.baseLaw E z q a).cov) : 0 ≤ (RC.Hub.baseLaw (insert s(v, u) E) z q a).cov
+RC.Hub.series_between.{u_1} {V : Type u_1} [Finite V] (E : RC.Hub.Ed V) (z : Sym2 V → ℝ) (q : ℝ) (v u w : V)
+  (a : RC.Hub.Quad V) (hv : ∀ (x : V), s(v, x) ∉ E) (hvu : v ≠ u) (hvw : v ≠ w) (huw : u ≠ w) (ha : RC.Hub.Unmarked a v)
+  (hq : 0 < q) (hz₁ : 0 ≤ z s(v, u)) (hz₂ : 0 ≤ z s(v, w)) :
+  have z₁ := z s(v, u);
+  have z₂ := z s(v, w);
+  have z' := z₁ * z₂ / (q + z₁ + z₂);
+  have z'' := fun e => if e = s(u, w) then if s(u, w) ∈ E then z e + z' + z e * z' else z' else z e;
+  0 ≤ (RC.Hub.baseLaw (insert s(u, w) E) z'' q a).cov →
+    0 ≤ (RC.Hub.baseLaw (insert s(v, u) (insert s(v, w) E)) z q a).cov
+RC.Hub.strong_core_witness.{u_1} {V : Type u_1} [Fintype V] (G : SimpleGraph V) (q : ℝ) (z : Sym2 V → ℝ)
+  (a : RC.Hub.Quad V) (ha : Function.Injective a) (hq : 0 < q) (hq' : q < 1) (hz : ∀ e ∈ G.edgeSet, 0 < z e)
+  (h : ¬OMA.S_random_cluster_connectivity_positive_correlation.CorrelationInequality G q z (a 0) (a 1) (a 2) (a 3)) :
+  ∃ H z',
+    H.edgeFinset.card ≤ G.edgeFinset.card ∧
+      (∀ e ∈ H.edgeSet, 0 < z' e) ∧
+        RC.Hub.StrongCore H.edgeFinset a ∧
+          ¬OMA.S_random_cluster_connectivity_positive_correlation.CorrelationInequality H q z' (a 0) (a 1) (a 2) (a 3)
+RC.Hub.strong_core_iff.{u} : OMA.S_random_cluster_connectivity_positive_correlation.Target ↔ RC.Hub.StrongCoreTarget
+'RC.Hub.mark_edge_same_01' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.mark_edge_cross_02' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.mark_edge_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.deg1_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.series_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.strong_core_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.strong_core_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+REPLAY_EXIT=0
+2026-12-29T10:22:49Z
