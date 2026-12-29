@@ -35,3 +35,15 @@ The right side can involve signs. When $x=(a,b)$, $y=(c,d)$, $u=(a,w)$ and $v=(c
 Proof outline. Six applications of the exchange identity give [four_identity](SwitchFour.lean). [local_lower](SwitchBound.lean) accounts for its terms. A negative contribution needs two components on each side, and the corresponding pair of one-edge and three-edge completions is forced. Two positive terms count a tree on one side and completion by both tests on the other. In the aligned case, the two-by-two determinant is nonnegative by disjointness of the components containing $a$ and $c$ before inserting the forced edges. This is [fork_sign](SwitchSign.lean).
 
 The application is to the monochromatic part of splitting an unmarked degree-three vertex, one edge below the classical tight count. Compare [Titov](https://github.com/OpenRSI-Foundation/physics-commons/issues/4507) and [Schubr, fifth edition, Lemma 3.6](https://zenodo.org/records/25645273). The statement here is for the forced pair in the exterior. General placements of the spokes require further control of the signed sum.
+
+## Splitting a degree-three vertex one edge below the tight layer
+
+Add a new unmarked vertex to $H$ and join it to the three distinct vertices $a,c,w$, where $a$ and $c$ belong to different tested pairs $ab,cd$. Write $G$ for this star extension on $n=N+1$ vertices. Let $C$ denote the signed sum over **ordered** complementary forest pairs in [R2.H1](https://github.com/lefttosolve2/open-math-agents/blob/e946a4587be4a685e99c2964dcbcabd6320a69cb/reductions/random-cluster-connectivity-positive-correlation.R2.lean), equivalently twice the squarefree coefficient of the forest covariance numerator. The equality to the ordered finite sum is [coeff_eq](SwitchStar.lean).
+
+For $|E(G)|\ge 2n-5$,
+
+$$C(G)\ge C(H+ac)+C(H+aw)+C(H+cw).$$
+
+The new edge in each child has its own label, including when its endpoints already have an edge. [extra_existing](SwitchStar.lean) handles that case by allowing only opposite assignments of the two parallel copies. [star_sum](SwitchStar.lean) gives the exact difference $2M$ for three arbitrary distinct neighbors. [star_bound and negative_child](SwitchStar.lean) specialize to the displayed alignment, using the forced-pair estimate. In particular a negative signed sum would descend to a smaller instance.
+
+This extends the tight splitting argument in [Titov](https://github.com/OpenRSI-Foundation/physics-commons/issues/4507) and [Schubr, Lemma 3.6](https://zenodo.org/records/25645273) to the next layer under an incidence restriction. Compare the distinct six-vertex-cover condition of [Ma](https://github.com/OpenRSI-Foundation/physics-commons/issues/12494). There is no restriction on the graph outside the star beyond the size bound. The unrestricted forest coefficient problem and the positive-q conjecture remain open here.

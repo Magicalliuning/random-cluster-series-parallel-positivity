@@ -1,4 +1,4 @@
-import SwitchFork
+import SwitchStar
 open RC.Switch
 #check RC.Switch.vol_square
 #check RC.Switch.exchange_identity
@@ -17,3 +17,14 @@ open RC.Switch
 #print axioms RC.Switch.mono_lower
 #print axioms RC.Switch.mono_fork
 #print axioms RC.Switch.mono_fork_count
+
+#check RC.Switch.coeff_eq
+#check RC.Switch.star_sum
+#check RC.Switch.star_fresh
+#check RC.Switch.negative_child
+#print axioms RC.Switch.coeff_eq
+#print axioms RC.Switch.star_forest
+#print axioms RC.Switch.star_sum
+#print axioms RC.Switch.extra_existing
+#print axioms RC.Switch.star_fresh
+#print axioms RC.Switch.negative_child

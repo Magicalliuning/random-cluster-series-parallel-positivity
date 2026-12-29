@@ -29,3 +29,30 @@ RC.Switch.mono_fork_count.{u_1} {V : Type u_1} [Finite V] (H : Edges V) (a b c d
 'RC.Switch.mono_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RC.Switch.mono_fork' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RC.Switch.mono_fork_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Switch.coeff_eq.{u_1} {V : Type u_1} [Finite V] [DecidableEq V] (H : Edges V) (a b c d : V) :
+  coeff H (a, b) (c, d) =
+    have x := fun A => if OMA.S_random_cluster_connectivity_positive_correlation.connectivityEvent a b A then 1 else 0;
+    have y := fun A => if OMA.S_random_cluster_connectivity_positive_correlation.connectivityEvent c d A then 1 else 0;
+    ∑ R ∈ Finset.powerset H with
+      R.card + OMA.S_random_cluster_connectivity_positive_correlation.componentCount R = Nat.card V ∧
+        Finset.card (H \ R) + OMA.S_random_cluster_connectivity_positive_correlation.componentCount (H \ R) =
+          Nat.card V,
+      (x R - x (H \ R)) * (y R - y (H \ R))
+RC.Switch.star_sum.{u_1} {V : Type u_1} [Finite V] (H : Edges V) (x y : Port V) {u v w : V} (huv : u ≠ v) (huw : u ≠ w)
+  (hvw : v ≠ w) :
+  coeff (RC.Switch.star H u v w) (up x) (up y) =
+    extra H x y (u, v) + extra H x y (u, w) + extra H x y (v, w) + 2 * mono H x y (u, w) (v, w)
+RC.Switch.star_fresh.{u_1} {V : Type u_1} [Finite V] (H : Edges V) (a b c d w : V) (hac : a ≠ c) (haw : a ≠ w)
+  (hcw : c ≠ w) (hsize : 2 * Nat.card V ≤ Finset.card H + 6) (h₁ : s(a, c) ∉ H) (h₂ : s(a, w) ∉ H) (h₃ : s(c, w) ∉ H) :
+  coeff (add H (a, c)) (a, b) (c, d) + coeff (add H (a, w)) (a, b) (c, d) + coeff (add H (c, w)) (a, b) (c, d) ≤
+    coeff (RC.Switch.star H a c w) (up (a, b)) (up (c, d))
+RC.Switch.negative_child.{u_1} {V : Type u_1} [Finite V] (H : Edges V) (a b c d w : V) (hac : a ≠ c) (haw : a ≠ w)
+  (hcw : c ≠ w) (hsize : 2 * Nat.card V ≤ Finset.card H + 6)
+  (h : coeff (RC.Switch.star H a c w) (up (a, b)) (up (c, d)) < 0) :
+  extra H (a, b) (c, d) (a, c) < 0 ∨ extra H (a, b) (c, d) (a, w) < 0 ∨ extra H (a, b) (c, d) (c, w) < 0
+'RC.Switch.coeff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Switch.star_forest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Switch.star_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Switch.extra_existing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Switch.star_fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Switch.negative_child' depends on axioms: [propext, Classical.choice, Quot.sound]
