@@ -1,3 +1,4 @@
+import HubLaws
 import HubDual
 open RC.Hub
 
@@ -24,3 +25,11 @@ open RC.Hub
 #print axioms mult_pos
 #print axioms fourArm_symmetry
 #print axioms fourArm_nonneg
+
+#check RC.Hub.split_root
+#check RC.Hub.incident_bounds
+#print axioms RC.Hub.split_root
+#print axioms RC.Hub.wire_hit
+#print axioms RC.Hub.upper_identity
+#print axioms RC.Hub.lower_identity
+#print axioms RC.Hub.incident_bounds

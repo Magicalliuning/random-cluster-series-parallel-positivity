@@ -6,6 +6,6 @@ out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 export LEAN_PATH="$out${LEAN_PATH:+:$LEAN_PATH}"
 lean --version
-for f in HubCore HubData HubRadix HubLookup HubDecode HubReflect HubCertificate HubForms HubMinor HubMajor HubDual HubAudit; do
+for f in Original HubCore HubData HubRadix HubLookup HubDecode HubReflect HubCertificate HubForms HubMinor HubMajor HubDual HubBackground HubIncident HubLaws HubAudit; do
   lean -j1 -t0 -M6144 -DwarningAsError=true -R "$src" -o "$out/$f.olean" "$src/$f.lean"
 done
