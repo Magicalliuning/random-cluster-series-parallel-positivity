@@ -44,3 +44,27 @@ RC.Hub.incident_bounds.{u_1} {V : Type u_1} [Finite V] [DecidableEq V] (E : Ed V
 'RC.Hub.upper_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RC.Hub.lower_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RC.Hub.incident_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Hub.profile_law.{u_1} {V : Type u_1} [DecidableEq V] [Finite V] (E : Ed V) (z : Sym2 V → ℝ) (q : ℝ) (a : Quad V)
+  (L : Wires) (i j k l : Fin 4) :
+  Law.scale (q ^ List.length L) (readLaw E z q (pins a L) (a i) (a j) (a k) (a l)) =
+    profile q (masses E z q a) L i j k l
+RC.Hub.graph_admissible.{u_1} {V : Type u_1} [Finite V] (E : Ed V) (z : Sym2 V → ℝ) (q : ℝ) (hq : 0 < q) (hq' : q < 1)
+  (hz : ∀ e ∈ E, 0 ≤ z e) (a : Quad V) (h : 0 ≤ (w00 q (masses E z q a)).cov) (p : List ℕ) :
+  p ∈ perms → Admissible q (permute p (masses E z q a))
+RC.Hub.old_sign.{u_1} {V : Type u_1} [Fintype V] (G : SimpleGraph V) (z : Sym2 V → ℝ) (q : ℝ) (a : Quad V) :
+  OMA.S_random_cluster_connectivity_positive_correlation.CorrelationInequality G q z (a 0) (a 1) (a 2) (a 3) ↔
+    0 ≤ (w00 q (masses G.edgeFinset z q a)).cov
+RC.Hub.graphCoeff_nonneg.{u_1} {V : Type u_1} [Fintype V] (G : SimpleGraph V) (z : Sym2 V → ℝ) (q : ℝ) (a : Quad V)
+  (ha : Function.Injective a) (hq : 0 < q) (hq' : q < 1) (hz : ∀ e ∈ G.edgeSet, 0 < z e)
+  (h : OMA.S_random_cluster_connectivity_positive_correlation.CorrelationInequality G q z (a 0) (a 1) (a 2) (a 3)) :
+  0 ≤ graphCoeff G z q a
+'RC.Hub.links' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.masses_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.sep_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.route_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.profile_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.adjacent_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.graph_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.old_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.graphCoeff_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.graphCoeff_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]

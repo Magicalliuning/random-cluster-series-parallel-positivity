@@ -1,4 +1,5 @@
 import HubLaws
+import HubGraph
 import HubDual
 open RC.Hub
 
@@ -33,3 +34,18 @@ open RC.Hub
 #print axioms RC.Hub.upper_identity
 #print axioms RC.Hub.lower_identity
 #print axioms RC.Hub.incident_bounds
+
+#check RC.Hub.profile_law
+#check RC.Hub.graph_admissible
+#check RC.Hub.old_sign
+#check RC.Hub.graphCoeff_nonneg
+#print axioms RC.Hub.links
+#print axioms RC.Hub.masses_rotate
+#print axioms RC.Hub.sep_positive
+#print axioms RC.Hub.route_ok
+#print axioms RC.Hub.profile_law
+#print axioms RC.Hub.adjacent_profile
+#print axioms RC.Hub.graph_admissible
+#print axioms RC.Hub.old_sign
+#print axioms RC.Hub.graphCoeff_eq
+#print axioms RC.Hub.graphCoeff_nonneg
