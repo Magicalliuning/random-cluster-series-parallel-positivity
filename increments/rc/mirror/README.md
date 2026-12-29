@@ -35,3 +35,27 @@ From a built Mathlib checkout for Lean 4.33.1 run `lake env bash /absolute/path/
 [RC.Mirror.uniform_mirror](MirrorUniform.lean) proves the exact H1 proposition in the [proposed R3.H3.R1 reduction](https://github.com/lefttosolve2/open-math-agents/pull/399736/files). It identifies all three adjacency cases for the new simple graph. With physical activity $qt$ on every edge, including both links, it gives the two transfer relations and equality of the outer marginal masses. The H1 declaration has been compared textually against the reduction. This is a standalone proof with no dependence on the conditional main theorem or H2.
 
 In that split the unproved part is a growth bound for repeated cubic bipartite blocks, with a single activity parameter for all blocks and markings. A verified proof of H1 by itself does not settle R3.H3.
+
+## A test on one graph for every depth of finite-link mirrors
+
+The endpoint quartic below also occurs in [our earlier two-port notes](https://gist.github.com/Magicalliuning/2412fa142b27e27f355875c6e261ff3c) and [Lijia Liu's two-port report, equation (2)](https://zenodo.org/records/25149280/files/report_two_port.md). No claim of priority for that polynomial or for the general amplification idea is intended. Here the link activity has a prescribed finite cap. All masses are unnormalized as above.
+
+Fix a marked graph, its activities and $0<q<1$. Let $h=1-q$, $s=t^2/(1+t)^2$ for $t>0$. Compute on the **starting graph** alone
+
+$$Q_s=2JZC-hC^2-sJ^2\left[P^2+S^2+s(2JL-hL^2)\right].$$
+
+[MirrorCriterion.lean](MirrorCriterion.lean) proves the following three conditions equivalent.
+
+* $Q_s\ge0$.
+* Every graph obtained by any number of mirror doublings with both new links of weight $qt$ has nonnegative covariance. This includes depth zero.
+* The same conclusion holds when each stage chooses any common weight in $(0,qt]$ for its two links.
+
+See `Panel.tower_iff` and `Panel.bounded_iff`. Dropping the cap altogether corresponds to $Q_1\ge0$ by `Panel.all_links_iff`. The limiting step uses a polynomial and continuity. Every graph used in the proof has finitely many edges and finite activities.
+
+**A quantitative conversion.** Define $E_s=sJL-C$. After one doubling at the cap, $E'_s=-(1+t)^2t^2Q_s$ and $P'=S'$. If $Q_s<0$ let $\delta=E'_s/(1+J'Z')>0$. At every further stage a strict bound $E_s>\delta JZ$ propagates with $\delta$ multiplied by
+
+$$b=1+\sqrt{1-(1-q)s}>1.$$
+
+Consequently **any** $k$ with $b^k\delta\ge1$ gives negative covariance after $k+1$ doublings. This also covers zero crossing mass. [MirrorQuartic.lean](MirrorQuartic.lean) contains the inequality and [MirrorTower.lean](MirrorTower.lean) the finite construction. The proof uses $Q_s=-E_s[2J(Z+sJ)-h(C+sJL)]$ when $P=S$.
+
+For a fixed finite palette containing $qt$, the sign on all graphs using that palette is equivalent to the quartic test on that same class (`palette_iff`). Thus even for a single allowed activity one can search the stronger quartic first. The universal validity of the test is still open.

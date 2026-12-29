@@ -1,5 +1,6 @@
 import MirrorReduction
 import MirrorUniform
+import MirrorCriterion
 open OMA.S_random_cluster_connectivity_positive_correlation
 universe u
 example : Target.{u} = (
@@ -22,3 +23,22 @@ open RC.Mirror
 #print axioms RC.Mirror.observe_eq
 #print axioms RC.Mirror.twin_between
 #print axioms RC.Mirror.uniform_mirror
+
+#check RC.Mirror.Panel.negative_after
+#check RC.Mirror.Panel.tower_iff
+#check RC.Mirror.Panel.bounded_iff
+#check RC.Mirror.Panel.all_links_iff
+#check RC.Mirror.palette_iff
+#check RC.Mirror.unbounded_iff
+#print axioms RC.Mirror.Law.double_excess
+#print axioms RC.Mirror.Law.amplify
+#print axioms RC.Mirror.Panel.tower_order
+#print axioms RC.Mirror.Panel.negative_after
+#print axioms RC.Mirror.Panel.initial_gap
+#print axioms RC.Mirror.Panel.quartic_counterexample
+#print axioms RC.Mirror.Panel.tower_iff
+#print axioms RC.Mirror.Panel.bounded_iff
+#print axioms RC.Mirror.Panel.all_links_iff
+#print axioms RC.Mirror.palette_iff
+#print axioms RC.Mirror.fixed_iff
+#print axioms RC.Mirror.unbounded_iff
