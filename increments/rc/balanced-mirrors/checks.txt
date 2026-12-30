@@ -1,0 +1,76 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+checking HubSingleGraph
+c882be130380d1c7d8458c6b9787040178e64ff261c9a27b84406af362498fb9  HubSingleGraph.lean
+checking HubSingleTest
+8717b46cbc6558d8917f6410d86417dedb1c9261ddf0b904ce079b3ce5054667  HubSingleTest.lean
+checking HubSingleAudit
+010239d58ab8d1a694d67f02f007984b0f22ccca88063bdd61ed23b7f283bd7a  HubSingleAudit.lean
+@CorrelationInequality : {V : Type u_1} → [Fintype V] → SimpleGraph V → ℝ → (Sym2 V → ℝ) → V → V → V → V → Prop
+'OMA.S_random_cluster_connectivity_positive_correlation.CorrelationInequality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RC.Hub.Single.twin_one : ∀ {V : Type u_1} {E : RC.Hub.Ed V} {a : RC.Hub.Quad V},
+  RC.Hub.Single.Ready E a → RC.Hub.Single.OnePart (RC.Hub.Single.twinEdges E a) (RC.Hub.Single.twinMarks a)
+'RC.Hub.Single.twin_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Single.twin_ready : ∀ {V : Type u_1} {E : RC.Hub.Ed V} {a : RC.Hub.Quad V},
+  RC.Hub.Single.Ready E a → RC.Hub.Single.Ready (RC.Hub.Single.twinEdges E a) (RC.Hub.Single.twinMarks a)
+'RC.Hub.Single.twin_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Single.one_active : ∀ {V : Type u_1} {E : RC.Hub.Ed V} {a : RC.Hub.Quad V},
+  RC.Hub.Single.OnePart E a →
+    ∀ {x y u v : V},
+      RC.Hub.Unmarked a x →
+        RC.Hub.Unmarked a y → s(x, u) ∈ E → s(y, v) ∈ E → connectivityEvent x y (RC.Hub.Single.interior E a)
+'RC.Hub.Single.one_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Hub.Single.copy_restricted : ∀ (p : RC.Mirror.Panel) {q t : ℝ} (hq : 0 < q) (ht : 0 < t),
+  RC.Hub.Single.BaseCase p → RC.Hub.Single.Restricted (p.copy hq ht) q
+'RC.Hub.Single.copy_restricted' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Hub.Single.initial : ∀ (p : RC.Mirror.Panel) {q : ℝ},
+  0 < q →
+    q < 1 →
+      ¬p.Good q →
+        ∃ H ≤ p.G,
+          RC.Hub.Single.Ready H.edgeFinset (RC.Hub.Single.marks p) ∧ ¬CorrelationInequality H q p.z p.a p.b p.c p.d
+'RC.Hub.Single.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Hub.Single.balanced_growth : ∀ (p : RC.Mirror.Panel) {q t : ℝ},
+  0 < q →
+    q < 1 →
+      0 < t →
+        ¬p.Good q →
+          ∀ {K : Finset ℝ},
+            p.Uses K →
+              q * t ∈ K → ∃ r, 1 < r ∧ ∀ (N : ℕ), ∃ w, w.Uses K ∧ N ≤ w.n ∧ RC.Hub.Single.Restricted w q ∧ w.Beats q r
+'RC.Hub.Single.balanced_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Hub.Single.original_of_growth : RC.Hub.Single.SingleGrowth → Target
+'RC.Hub.Single.original_of_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Hub.Single.growth_iff : Target ↔ RC.Hub.Single.SingleGrowth
+'RC.Hub.Single.growth_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Hub.Single.cap_iff : Target ↔ RC.Hub.Single.SingleCap
+'RC.Hub.Single.cap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking HubMirrorContact
+0714c711951a9721fa0ef05604735748c310b5c8c4486762d0941167c6b94846  HubMirrorContact.lean
+checking HubMarginMirrorAudit
+8e6121e8e3d0c7163014f554dcbf6b2823cd2501974be76be45f20618ba50bf7  HubMarginMirrorAudit.lean
+@CorrelationInequality : {V : Type u_1} → [Fintype V] → SimpleGraph V → ℝ → (Sym2 V → ℝ) → V → V → V → V → Prop
+'OMA.S_random_cluster_connectivity_positive_correlation.CorrelationInequality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RC.Hub.Triple.tables_match : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (z : Sym2 V → ℝ) (q : ℝ)
+  (a : RC.Hub.Quad V),
+  have T := RC.Hub.baseLaw G.edgeFinset z q a;
+  have M := RC.Mirror.law G z q (a 0) (a 1) (a 2) (a 3);
+  T.Z = M.Z ∧ T.J = M.J ∧ T.cov = M.cov
+'RC.Hub.Triple.tables_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Triple.transfer_iff : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (z : Sym2 V → ℝ) (q b : ℝ)
+  (a : RC.Hub.Quad V),
+  q < 1 →
+    have M := RC.Mirror.law G z q (a 0) (a 1) (a 2) (a 3);
+    M.transfer q ≤ b * (M.J * M.Z) ↔ RC.Hub.Triple.AllowedLoss (RC.Hub.baseLaw G.edgeFinset z q a) ((b - 1) / (1 - q))
+'RC.Hub.Triple.transfer_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Hub.Triple.growth_for_panel : RC.Hub.Triple.ContactGrowth →
+  ∀ {q : ℝ},
+    0 < q → q < 1 → ∀ (K : Finset ℝ) (r : ℝ), 1 < r → ∃ N, ∀ (p : RC.Mirror.Panel), p.Uses K → N ≤ p.n → ¬p.Beats q r
+'RC.Hub.Triple.growth_for_panel' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Hub.Triple.growth_iff : Target ↔ RC.Hub.Triple.ContactGrowth
+'RC.Hub.Triple.growth_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Hub.Triple.cap_iff : Target ↔ RC.Hub.Triple.PaletteCap
+'RC.Hub.Triple.cap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
