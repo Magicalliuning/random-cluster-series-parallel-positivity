@@ -1,0 +1,175 @@
+2026-12-30T09:54:22+00:00
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+1ba0b8fc42eba2e4bed289cf3989f043a05422c7e56d28462e0f4c5fcf6df466  Original.lean
+RSS=1811800 wall=0.93 cpu=101%
+PASS Original
+c7272c35309a11cde9fdc8058b0bf167ef568431a2fb63cbfb2260754cd377ac  Rank.lean
+RSS=1864768 wall=1.10 cpu=109%
+PASS Rank
+aef4991cc1a98fc2a9f3eb7d19e18b545a51d1bdef6f8dd0805d1f49ee81bdaf  MirrorCut.lean
+RSS=1866152 wall=1.10 cpu=112%
+PASS MirrorCut
+2083e76bcaf117bfea3c4ab3fcdfb845f21ea2da1f676e37a1124c910810e874  MirrorState.lean
+RSS=1899604 wall=1.95 cpu=107%
+PASS MirrorState
+3d69efd8796b8fb3dcdde6d7c1115ce179b739712f7c142094960730b63bb42a  MirrorGraph.lean
+RSS=1884836 wall=1.27 cpu=109%
+PASS MirrorGraph
+1830437c9a24e5d44d3e6f401aa6a00230f15e679f43e8653fef4159929038f5  MirrorLaw.lean
+RSS=1928176 wall=1.77 cpu=113%
+PASS MirrorLaw
+ece86a27ada0812a46e49c88927586a1af9da3d8d40f03387984d248aa29d275  MirrorReduction.lean
+RSS=2129028 wall=1.41 cpu=117%
+PASS MirrorReduction
+3a649faab4367dbe0d049b7d465c0ea0715b58f17ff04ea1c3012ff20ab953a5  MirrorQuartic.lean
+RSS=2194400 wall=1.99 cpu=140%
+PASS MirrorQuartic
+df0463a91e0d89acca095135e0d04de4326bd5a8cdf1f2edcbb21f5ecb3a3cb9  MirrorTower.lean
+RSS=2155448 wall=1.29 cpu=112%
+PASS MirrorTower
+486ee9b124d52214c9255e97f32d3b2ffb54be37c3dedb157dabd091a1f0deac  MirrorCriterion.lean
+RSS=2175572 wall=1.56 cpu=120%
+PASS MirrorCriterion
+319ae24e6ffbc49bb5edf9b60b65b672c7b72467b256a4eb205356b9fde6270b  HubBridgeCut.lean
+RSS=1868372 wall=1.12 cpu=111%
+PASS HubBridgeCut
+4b0c7103d947255def7bb26895b8a752f00cc29f4e4d038af8e62e965820a325  HubBridgeState.lean
+RSS=1883880 wall=1.44 cpu=131%
+PASS HubBridgeState
+f36388ee32384d16b161f4681546e9bf2db577e0db4877e4adc44cc6a4898316  HubBridgeGraph.lean
+PASS HubBridgeGraph
+RSS=1879612 wall=1.20 cpu=117%
+56b655de03d169c74f47c9d8febba4156c051dc32dea497dfe4b84168405da10  HubBridgeLaw.lean
+RSS=2147996 wall=1.86 cpu=117%
+PASS HubBridgeLaw
+bc11f287663731ee8c086e22ad3469cf6167b79102d5f15397d3cb1526e5e344  PortForm.lean
+RSS=2186208 wall=1.51 cpu=120%
+PASS PortForm
+c6c5d30d718b6cb07648f1296c5819de4d248f9fcf582c6547b09985e424b2aa  PortJoin.lean
+RSS=2175368 wall=1.43 cpu=116%
+PASS PortJoin
+7b414c64be6ecddf5d6d8ab7865c3e5a17a7ec466593c74edd595699336a9ec6  PortMass.lean
+RSS=2175176 wall=1.88 cpu=108%
+PASS PortMass
+0a04d3ccf42e6d2057bbbf58017056cd2a1b22e98dff81e612aeefffd8095835  PortTree.lean
+RSS=2155908 wall=1.29 cpu=101%
+PASS PortTree
+eee4cc7b7e8acaa94799c4015c6e5b41625881eb8c37ca16ac968deef660a563  PortNetwork.lean
+RSS=2173128 wall=1.42 cpu=110%
+PASS PortNetwork
+1f043bf22044d09e4ab2b0954174fd6a377481225ba86987cd2a303f54a89388  PortUnbounded.lean
+RSS=2141932 wall=1.15 cpu=103%
+PASS PortUnbounded
+7d35c08654bbba9b257241115dfe73dfed5a6a29bd80bb3471eb947f98f5389b  PortCore.lean
+RSS=2170132 wall=1.32 cpu=113%
+PASS PortCore
+55215c0d1d9a81c13e56ee45ca4b65fd8adceed0bbe58c747ea83de5d6619e96  PortAudit.lean
+@graded_connect : ∀ {q l b c r x y : ℝ} (p z : Panel) (hq : 0 < q),
+  q < 1 →
+    ∀ (hx : 0 < x) (hy : 0 < y),
+      0 < l →
+        0 < b →
+          0 < c →
+            0 < r →
+              l ≤ 1 →
+                c ≤ 1 →
+                  l * b < 1 →
+                    c * r < 1 →
+                      coupling x y ^ 2 ≤ b * c →
+                        0 ≤ quad (p.read q) q l b →
+                          0 ≤ quad (z.read q) q r c → 0 ≤ quad ((RC.Bridge.connect p z hq hx hy).read q) q l r
+@network_iff : ∀ {q t : ℝ} (family : Panel → Prop) (hq : 0 < q),
+  q < 1 →
+    0 < t →
+      ((∀ (z : Panel), Network family hq (strength t) z → z.Good q) ↔
+        ∀ (p : Panel), family p → 0 ≤ (p.read q).quartic q (strength t))
+@network_mirrors_iff : ∀ {q t : ℝ} (family : Panel → Prop) (hq : 0 < q),
+  q < 1 →
+    ∀ (ht : 0 < t),
+      (∀ (z : Panel), Network family hq (strength t) z → z.Good q) ↔
+        ∀ (p : Panel), family p → ∀ (k : ℕ), (p.tower hq ht k).Good q
+@unbounded_network_iff : ∀ {q : ℝ} (family : Panel → Prop) (hq : 0 < q),
+  q < 1 → ((∀ (z : Panel), Network family hq 1 z → z.Good q) ↔ ∀ (p : Panel), family p → 0 ≤ (p.read q).quartic q 1)
+@catalogue_iff : ∀ {q : ℝ} {ι : Type u_2} (f : ι → Panel) (hq : 0 < q),
+  q < 1 →
+    ((∀ (z : Panel), Network (fun z => ∃ i, f i = z) hq 1 z → z.Good q) ↔ ∀ (i : ι), 0 ≤ ((f i).read q).quartic q 1)
+@negative_leaf : ∀ {q t : ℝ} {family : Panel → Prop} {p : Panel} {hq : 0 < q},
+  q < 1 → ∀ (ht : 0 < t), Network family hq (strength t) p → ¬p.Good q → ∃ z, family z ∧ ∃ k, ¬(z.tower hq ht k).Good q
+target_iff_atomic : Target ↔ ∀ (q : ℝ), 0 < q → q < 1 → ∀ (p : Panel), Atomic q p → 0 ≤ (p.read q).quartic q 1
+@not_atomic_connect : ∀ {q : ℝ} (p z : Panel) {x y : ℝ} (hq : 0 < q) (hx : 0 < x) (hy : 0 < y),
+  ¬Atomic q (RC.Bridge.connect p z hq hx hy)
+'RC.Mirror.Port.safe_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.scaled_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.preserve_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.Atomic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.smaller_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.reduce_panel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.target_iff_atomic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.n_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.not_atomic_connect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.den' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.Safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.lead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.determinant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.det_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.of_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.to_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.lead_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.jump_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.panel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.rev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.rev_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.scale_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.mirror_as_splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.mul_den' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.mul_num' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.glue_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.hetero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.two_panels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.Physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.Physical.bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.Physical.regular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.Physical.reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.Physical.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.Physical.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.coupling_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.coupling_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.coupling_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.as_splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.graded_connect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.Network' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.read_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.mirror_realized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.network_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.network_mirrors_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.negative_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.splice_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.Built' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.tower_in' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.family_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.extract_tower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.panel_family_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.relax' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.finite_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.any_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.unbounded_network_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Mirror.Port.catalogue_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RSS=2136120 wall=1.13 cpu=103%
+PASS PortAudit
