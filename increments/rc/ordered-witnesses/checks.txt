@@ -1,0 +1,161 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+checking HubOrdered
+c2e4a95bd57690e6f0c4f1665bec5d090918a96c452a92e4243e4730678f6493  HubOrdered.lean
+checking HubOrderedJoin
+814e0cf6d0195759f2cf61dde426a6f80580b54354b73946a19ae70c658d28f3  HubOrderedJoin.lean
+checking HubOrderedMass
+39428f012ee920dc18a67cfb61f28b9e294ab1e50433c302c897e12898a1feeb  HubOrderedMass.lean
+checking HubOrderedBound
+796927eacb6ee0e88b90454bb1bac497c79d0a8e2c75f596da3ee438af673a6b  HubOrderedBound.lean
+checking HubOrderedGrowth
+500c484eae9a13bd755e5dcbc58887d61f9940372c16fc17434364ef42647544  HubOrderedGrowth.lean
+checking HubOrderedTest
+844efd7514d8dbc39a98a1c55740cf5ddbcfc3a86f2670fbfada901bb7ed729e  HubOrderedTest.lean
+checking HubOrderedAudit
+d707e4ee14ae203431dfe7c8f2cf5b93a83849795c2f52d8ffb01ce06a71793d  HubOrderedAudit.lean
+@CorrelationInequality : {V : Type u_1} → [Fintype V] → SimpleGraph V → ℝ → (Sym2 V → ℝ) → V → V → V → V → Prop
+'OMA.S_random_cluster_connectivity_positive_correlation.CorrelationInequality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def RC.Ordered.Route.{u} : {V : Type u} → RC.Mirror.Conf V → V → V → (V → Prop) → Prop :=
+fun {V} A a b R => R a ∧ R b ∧ ∃ F ⊆ A, connectivityEvent a b F ∧ RC.Ordered.Inside F R
+def RC.Ordered.Earlier.{u} : {V : Type u} → RC.Ordered.Order V → V → V → V → V → RC.Mirror.Conf V → Prop :=
+fun {V} r a b c d A => ∃ R S, RC.Ordered.Route A a b R ∧ RC.Ordered.Route A c d S ∧ ∀ (x y : V), R x → S y → r.lt x y
+def RC.Ordered.Clash.{u} : {V : Type u} → RC.Ordered.Order V → V → V → V → V → RC.Mirror.Conf V → Prop :=
+fun {V} r a b c d A => connectivityEvent a b A ∧ connectivityEvent c d A ∧ ¬RC.Ordered.Earlier r a b c d A
+def RC.Ordered.OrderedBK.{u} : ℝ → Prop :=
+fun q =>
+  ∀ (p : RC.Mirror.Panel),
+    RC.Adverse.Equal p q →
+      ∀ (r : RC.Ordered.Order p.V), RC.Ordered.orderedMass p r q * (p.read q).Z ≤ (p.read q).P * (p.read q).S
+def RC.Ordered.Bound.{u} : ℝ → Prop :=
+fun q =>
+  ∀ (K : Finset ℝ),
+    ∃ C,
+      0 < C ∧
+        ∀ (p : RC.Mirror.Panel),
+          p.Uses K → RC.Adverse.Equal p q → ∀ (r : RC.Ordered.Order p.V), (p.read q).cov ≤ C * RC.Ordered.bill p r q
+def RC.Ordered.bill.{u} : (p : RC.Mirror.Panel) → RC.Ordered.Order p.V → ℝ → ℝ :=
+fun p r q => ((p.read q).J + RC.Ordered.loss p r q) * (p.read q).Z
+def RC.Ordered.orderedMass.{u} : (p : RC.Mirror.Panel) → RC.Ordered.Order p.V → ℝ → ℝ :=
+fun p r q => partitionSum p.G q p.z (RC.Ordered.Earlier r p.a p.b p.c p.d)
+@RC.Ordered.Earlier.conn : ∀ {V : Type u_1} {r : RC.Ordered.Order V} {a b c d : V} {A : RC.Mirror.Conf V},
+  RC.Ordered.Earlier r a b c d A → connectivityEvent a b A ∧ connectivityEvent c d A
+'RC.Ordered.Earlier.conn' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Ordered.local_both : ∀ {V W : Type u_1} {A : RC.Mirror.Conf V} {B : RC.Mirror.Conf W} {a b : V} {i j : W}
+  (r : RC.Ordered.Order V) (s : RC.Ordered.Order W) (c d : V × W) (m : RC.Mirror.Mode),
+  connectivityEvent a b A →
+    connectivityEvent i j B →
+      RC.Ordered.Earlier (RC.Ordered.lay r s) (Sum.inl a) (Sum.inl b) (Sum.inr i) (Sum.inr j) (RC.Bridge.join m A B c d)
+'RC.Ordered.local_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Ordered.earlier_l : ∀ {V W : Type u_1} {A : RC.Mirror.Conf V} {B : RC.Mirror.Conf W} [Fintype V] [Fintype W]
+  {a b : V} {i j : W} {c d : V × W} {r : RC.Ordered.Order V} {s : RC.Ordered.Order W},
+  RC.Ordered.Earlier r a b c.1 d.1 A →
+    RC.Mirror.jump i j c.2 d.2 B = 1 →
+      RC.Ordered.Earlier (RC.Ordered.lay r s) (Sum.inl a) (Sum.inl b) (Sum.inr i) (Sum.inr j) (RC.Bridge.full A B c d)
+'RC.Ordered.earlier_l' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Ordered.earlier_r : ∀ {V W : Type u_1} {A : RC.Mirror.Conf V} {B : RC.Mirror.Conf W} [Fintype V] [Fintype W]
+  {a b : V} {i j : W} {c d : V × W} {r : RC.Ordered.Order V} {s : RC.Ordered.Order W},
+  RC.Mirror.jump a b c.1 d.1 A = 1 →
+    RC.Ordered.Earlier s i j c.2 d.2 B →
+      RC.Ordered.Earlier (RC.Ordered.lay r s) (Sum.inl a) (Sum.inl b) (Sum.inr i) (Sum.inr j) (RC.Bridge.full A B c d)
+'RC.Ordered.earlier_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Ordered.obstruction : ∀ {V W : Type u_1} {A : RC.Mirror.Conf V} {B : RC.Mirror.Conf W} [Fintype V] [Fintype W]
+  {a b : V} {i j : W} {c d : V × W} {r : RC.Ordered.Order V} {s : RC.Ordered.Order W} {m : RC.Mirror.Mode},
+  RC.Ordered.Clash (RC.Ordered.lay r s) (Sum.inl a) (Sum.inl b) (Sum.inr i) (Sum.inr j) (RC.Bridge.join m A B c d) →
+    m = RC.Mirror.Mode.both ∧
+      (RC.Ordered.Clash r a b c.1 d.1 A ∧ RC.Mirror.jump i j c.2 d.2 B = 1 ∨
+        RC.Mirror.jump a b c.1 d.1 A = 1 ∧ RC.Ordered.Clash s i j c.2 d.2 B)
+'RC.Ordered.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Ordered.state_bound : ∀ {V W : Type u_1} [Fintype V] [Fintype W] (q : ℝ) (r : RC.Ordered.Order V)
+  (s : RC.Ordered.Order W) (a b : V) (i j : W) (c d : V × W) (A : RC.Mirror.Conf V) (B : RC.Mirror.Conf W)
+  (m : RC.Mirror.Mode),
+  (1 - (1 - q) * RC.Mirror.active m * RC.Mirror.hit c.1 d.1 A * RC.Mirror.hit c.2 d.2 B) *
+      RC.Ordered.flag (RC.Ordered.lay r s) (Sum.inl a) (Sum.inl b) (Sum.inr i) (Sum.inr j) (RC.Bridge.join m A B c d) ≤
+    RC.Mirror.active m *
+      (RC.Ordered.flag r a b c.1 d.1 A * RC.Mirror.jump i j c.2 d.2 B +
+        RC.Mirror.jump a b c.1 d.1 A * RC.Ordered.flag s i j c.2 d.2 B)
+'RC.Ordered.state_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Ordered.missing_network : ∀ {V W : Type u_1} [inst : Fintype V] [inst_1 : Fintype W] (G : SimpleGraph V)
+  (H : SimpleGraph W) (z : Sym2 V → ℝ) (w : Sym2 W → ℝ) (q : ℝ) (r : RC.Ordered.Order V) (s : RC.Ordered.Order W)
+  (a b : V) (i j : W) (c d : V × W),
+  c ≠ d →
+    (∀ e ∈ G.edgeSet, 0 < z e) →
+      (∀ e ∈ H.edgeSet, 0 < w e) →
+        0 < q →
+          RC.Ordered.missing (RC.Bridge.network G H c d) (RC.Bridge.activity G H z w q 1 1 c) q (RC.Ordered.lay r s)
+              (Sum.inl a) (Sum.inl b) (Sum.inr i) (Sum.inr j) ≤
+            RC.Ordered.missing G z q r a b c.1 d.1 * (RC.Mirror.law H w q i j c.2 d.2).J +
+              (RC.Mirror.law G z q a b c.1 d.1).J * RC.Ordered.missing H w q s i j c.2 d.2
+'RC.Ordered.missing_network' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Ordered.loss_nonneg : ∀ {q : ℝ} (p : RC.Mirror.Panel) (r : RC.Ordered.Order p.V), 0 < q → 0 ≤ RC.Ordered.loss p r q
+'RC.Ordered.loss_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Ordered.pivot_le : ∀ {q : ℝ} (p : RC.Mirror.Panel) (r : RC.Ordered.Order p.V),
+  0 < q → RC.Adverse.pivot p q ≤ RC.Ordered.bill p r q
+'RC.Ordered.pivot_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Ordered.pair_loss : ∀ {q : ℝ} (p v : RC.Mirror.Panel) (r : RC.Ordered.Order p.V) (s : RC.Ordered.Order v.V)
+  (hq : 0 < q),
+  RC.Ordered.loss (RC.Adverse.pair p v hq) (RC.Ordered.lay r s) q ≤
+    RC.Ordered.loss p r q * (v.read q).J + (p.read q).J * RC.Ordered.loss v s q
+'RC.Ordered.pair_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Ordered.pair_bill : ∀ (p v : RC.Mirror.Panel) (r : RC.Ordered.Order p.V) (s : RC.Ordered.Order v.V) {q : ℝ}
+  (hq : 0 < q),
+  q < 1 →
+    RC.Ordered.bill (RC.Adverse.pair p v hq) (RC.Ordered.lay r s) q ≤
+      4 * (RC.Ordered.bill p r q * RC.Adverse.pivot v q + RC.Adverse.pivot p q * RC.Ordered.bill v s q)
+'RC.Ordered.pair_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Ordered.mirror_bill : ∀ (p : RC.Mirror.Panel) (r : RC.Ordered.Order p.V) {q : ℝ} (hq : 0 < q),
+  q < 1 →
+    RC.Ordered.bill (RC.Adverse.pair p p hq) (RC.Ordered.lay r r) q ≤ 8 * RC.Adverse.pivot p q * RC.Ordered.bill p r q
+'RC.Ordered.mirror_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Ordered.flank_bill : ∀ (p v : RC.Mirror.Panel) (r : RC.Ordered.Order p.V) (s : RC.Ordered.Order v.V) {q : ℝ}
+  (hq : 0 < q),
+  q < 1 →
+    RC.Ordered.bill (RC.Adverse.flank p v hq) (RC.Ordered.lay (RC.Ordered.lay r s) r) q ≤
+      48 * (RC.Adverse.pivot p q * RC.Ordered.bill p r q) * RC.Ordered.bill v s q
+'RC.Ordered.flank_bill' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Ordered.square_growth : ∀ {A M H a m h k : ℝ},
+  0 ≤ m →
+    0 ≤ h →
+      0 < A →
+        0 ≤ k →
+          2 * M < A →
+            0 ≤ M →
+              0 ≤ H →
+                k * (M * H) < A ^ 2 →
+                  a = 4 * A * A → m ≤ 4 * M * M → h ≤ 8 * M * H → 2 * m < a ∧ 2 * k * (m * h) < a ^ 2
+'RC.Ordered.square_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Ordered.initial : ∀ {q : ℝ},
+  0 < q →
+    q < 1 →
+      ∀ (p : RC.Mirror.Panel), ¬p.Good q → ∃ K, q ∈ K ∧ ∃ w, w.Uses K ∧ 2 * RC.Adverse.pivot w q < RC.Adverse.flow w q
+'RC.Ordered.initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Ordered.large_squared : ∀ {q : ℝ},
+  0 < q →
+    q < 1 →
+      ∀ (p : RC.Mirror.Panel),
+        ¬p.Good q →
+          ∃ K,
+            q ∈ K ∧
+              ∀ (C : ℝ), ∃ w s, w.Uses K ∧ C * (RC.Adverse.pivot w q * RC.Ordered.bill w s q) < RC.Adverse.flow w q ^ 2
+'RC.Ordered.large_squared' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Ordered.ordered_excess : ∀ {q : ℝ},
+  0 < q →
+    q < 1 →
+      ∀ (p : RC.Mirror.Panel),
+        ¬p.Good q →
+          ∃ K, ∀ (C : ℝ), 0 < C → ∃ w s, w.Uses K ∧ RC.Adverse.Equal w q ∧ C * RC.Ordered.bill w s q < (w.read q).cov
+'RC.Ordered.ordered_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Ordered.split : ∀ (p : RC.Mirror.Panel) (r : RC.Ordered.Order p.V) (q : ℝ),
+  (p.read q).L = RC.Ordered.orderedMass p r q + RC.Ordered.loss p r q
+'RC.Ordered.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Ordered.fixed_iff : ∀ {q : ℝ}, 0 < q → q < 1 → (RC.Adverse.Exact q ↔ RC.Ordered.Bound q)
+'RC.Ordered.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Ordered.bound_of_ordered : ∀ {q : ℝ}, 0 < q → RC.Ordered.OrderedBK q → RC.Ordered.Bound q
+'RC.Ordered.bound_of_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Ordered.sufficient : ∀ {q : ℝ}, 0 < q → q < 1 → RC.Ordered.OrderedBK q → RC.Adverse.Exact q
+'RC.Ordered.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Ordered.original_iff : Target ↔ ∀ (q : ℝ), 0 < q → q < 1 → RC.Ordered.Bound q
+'RC.Ordered.original_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Ordered.original_of_ordered : (∀ (q : ℝ), 0 < q → q < 1 → RC.Ordered.OrderedBK q) → Target
+'RC.Ordered.original_of_ordered' depends on axioms: [propext, Classical.choice, Quot.sound]
