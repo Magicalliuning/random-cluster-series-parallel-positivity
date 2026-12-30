@@ -2,6 +2,8 @@
 
 Liuning Peng [@Magicalliuning](https://github.com/Magicalliuning), with OpenAI Codex (GPT-6) assisting research, Lean formalization and verification. December 2026. Apache-2.0.
 
+**Prior work.** [Liuning Peng's 12 December note, Corollary 2](https://gist.github.com/Magicalliuning/c77dc85412d5c822276663fd6b92236f) treats the case where every unmarked component misses a mark, with a stronger bound and attribution to earlier desk work. [@0thomas in R2](https://github.com/lefttosolve2/open-math-agents/blob/6b7e216c9d265b6ce3ea7f5725f55e6253f9546e/reductions/random-cluster-connectivity-positive-correlation.R2.lean#L6682-L6702) already formalized the sign-preserving attachment in Lean. The first class here also permits components of order one or two that hit all four marks. The proof uses the existing dumbbell extension for those components.
+
 ## Theorems
 
 All statements concern finite simple graphs, arbitrary positive activities on the actual edges, four distinct marks, and $0<q<1$. The events are $a\leftrightarrow b$ and $c\leftrightarrow d$.

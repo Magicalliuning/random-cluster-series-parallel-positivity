@@ -2,6 +2,8 @@
 
 Liuning Peng [@Magicalliuning](https://github.com/Magicalliuning), December 2026. OpenAI Codex (GPT-6) assisted with research, formalization and verification. Apache-2.0.
 
+**Prior work, clarified 30 December 2026.** The sign-preserving three-mark attachment is already formalized by @0thomas in [R2, `piece_sign` and `correlation_three_piece`](https://github.com/lefttosolve2/open-math-agents/blob/6b7e216c9d265b6ce3ea7f5725f55e6253f9546e/reductions/random-cluster-connectivity-positive-correlation.R2.lean#L6622-L6702), merged in [#351913](https://github.com/lefttosolve2/open-math-agents/pull/351913) on 24 December. The same source uses the [two-product bounds for the boundary masses](https://github.com/lefttosolve2/open-math-agents/blob/6b7e216c9d265b6ce3ea7f5725f55e6253f9546e/reductions/random-cluster-connectivity-positive-correlation.R2.lean#L5687-L5713). See also [Liuning Peng's notes of 12 December](https://gist.github.com/Magicalliuning/c77dc85412d5c822276663fd6b92236f), which give written proofs for stronger margins and credit earlier desk work. This directory gives a separate proof using a joint estimate for three polarized coefficients. No priority is claimed for the attachment theorem or its first Lean verification.
+
 ## Result
 
 Let $a,b,c,d$ be distinct vertices of a finite simple graph. Put activity $z_e>0$ on each edge and fix $0<q<1$. Write $E$ for an old edge set and $F$ for a disjoint set of added edges. Assume that any vertex incident with edges of both sets is a mark, and at least one of the four marks is incident with **no** edge in $F$.

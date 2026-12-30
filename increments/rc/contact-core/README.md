@@ -2,6 +2,8 @@
 
 Liuning Peng [@Magicalliuning](https://github.com/Magicalliuning), with OpenAI Codex (GPT-6) assisting with research, Lean formalization and verification. December 2026. Apache-2.0.
 
+**Prior work.** The underlying sign-preserving attachment theorem was already proved in Lean by [@0thomas in R2](https://github.com/lefttosolve2/open-math-agents/blob/6b7e216c9d265b6ce3ea7f5725f55e6253f9546e/reductions/random-cluster-connectivity-positive-correlation.R2.lean#L6622-L6702). [Liuning Peng's 12 December note](https://gist.github.com/Magicalliuning/c77dc85412d5c822276663fd6b92236f) discusses the simultaneous deletion principle for strengthened margins. The present formalization gives an idempotent subgraph operation, its fixed-activity witness theorem and the combination with the ultra-dumbbell restrictions.
+
 ## What can be deleted
 
 Fix a finite simple graph with four distinct marks, positive edge activities and $0<q<1$. Ignore the marks while finding the components of the remaining induced graph. For each such component, count the distinct marks adjacent to its vertices in the original graph. Delete every edge incident to a component that touches **fewer than four marks**. Leave the vertices in place as isolates and keep all edges between marks.
