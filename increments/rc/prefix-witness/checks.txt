@@ -1,0 +1,54 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+checking HubPrefix
+01f6379f31f2e8d2e4d24b69e8b70582373f9b47c47e4d2a985755bd0553d1a3  HubPrefix.lean
+checking HubPrefixAudit
+55888ea60936d8218cd8eb7714169598b4d97263d02e5d7364368dfc32706231  HubPrefixAudit.lean
+@CorrelationInequality : {V : Type u_1} → [Fintype V] → SimpleGraph V → ℝ → (Sym2 V → ℝ) → V → V → V → V → Prop
+'OMA.S_random_cluster_connectivity_positive_correlation.CorrelationInequality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RC.Hub.Seven.prefix_bound : ∀ (q : ℝ),
+  0 ≤ q →
+    q ≤ 1 →
+      ∀ (f : ℕ → ℤ) (m : ℕ),
+        (∀ t ≤ m, 0 ≤ ∑ k ∈ Finset.range t, f k) → q ^ m * ↑(∑ k ∈ Finset.range m, f k) ≤ RC.Hub.Seven.evalGraded q m f
+'RC.Hub.Seven.prefix_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Hub.Seven.negative_prefix : ∀ (q : ℝ),
+  0 ≤ q →
+    q ≤ 1 →
+      ∀ (f : ℕ → ℤ) (m : ℕ), RC.Hub.Seven.evalGraded q m f < 0 → ∃ t, 0 < t ∧ t ≤ m ∧ ∑ k ∈ Finset.range t, f k < 0
+'RC.Hub.Seven.negative_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Seven.prefix_counts : ∀ {n : ℕ} (a b c d : Fin n) (I T : RC.Hub.Ed (Fin n)) (t : ℕ),
+  ∑ k ∈ Finset.range t, RC.Hub.Seven.C_acc a b c d k (List.map RC.Hub.Seven.sym2Pair (Finset.toList T)) I I =
+    ∑ A ∈ Finset.powerset T,
+      if componentCount (A ∪ I) + componentCount (T \ A ∪ I) < t then RC.Hub.Seven.splitSign a b c d (A ∪ I) (T \ A ∪ I)
+      else 0
+'RC.Hub.Seven.prefix_counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Seven.common_quotient : ∀ {n : ℕ} (I : RC.Hub.Ed (Fin n)),
+  ∃ p,
+    Function.Surjective p ∧
+      (∀ (x y : Fin n), p x = p y ↔ connectivityEvent x y I) ∧
+        ∀ (a b c d : Fin n) (es : List (Fin n × Fin n)) (k : ℕ),
+          RC.Hub.Seven.C_acc a b c d k es I I =
+            RC.Hub.Seven.C_list (p a) (p b) (p c) (p d) (List.map (Prod.map p p) es) k
+'RC.Hub.Seven.common_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Seven.negative_fiber : ∀ {n : ℕ} (E : RC.Hub.Ed (Fin n)) (z : Sym2 (Fin n) → ℝ) (q : ℝ) (a b c d : Fin n),
+  (∀ e ∈ E, 0 ≤ z e) →
+    (RC.Hub.Seven.gradedLaw E z q ![a, b, c, d]).cov < 0 →
+      ∃ I ⊆ E, ∃ T ⊆ E \ I, RC.Hub.Seven.evalGraded q (2 * n + 1) (RC.Hub.Seven.fiber a b c d I T) < 0
+'RC.Hub.Seven.negative_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Seven.bad_quotient : ∀ {n : ℕ} (G : SimpleGraph (Fin n)) (z : Sym2 (Fin n) → ℝ) (q : ℝ) (a b c d : Fin n),
+  (∀ e ∈ G.edgeSet, 0 < z e) →
+    0 ≤ q →
+      q ≤ 1 →
+        ¬CorrelationInequality G q z a b c d →
+          ∃ I ⊆ G.edgeFinset,
+            ∃ T ⊆ G.edgeFinset \ I,
+              ∃ p,
+                Function.Surjective p ∧
+                  (∀ (x y : Fin n), p x = p y ↔ connectivityEvent x y I) ∧
+                    have L := List.map (Prod.map p p) (List.map RC.Hub.Seven.sym2Pair T.toList);
+                    have f := RC.Hub.Seven.C_list (p a) (p b) (p c) (p d) L;
+                    RC.Hub.Seven.evalGraded q (2 * n + 1) f < 0 ∧
+                      ∃ t, 0 < t ∧ t ≤ 2 * n + 1 ∧ ∑ k ∈ Finset.range t, f k < 0
+'RC.Hub.Seven.bad_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
