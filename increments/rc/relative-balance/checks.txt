@@ -1,0 +1,184 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+checking HubRatioLocal
+6489ff200c96007f4049d1696e6497aaa3ae98a6da41b2fc0235e3c1a01e3832  HubRatioLocal.lean
+checking HubRatioMass
+0d1437937029903cbcbae93e79673a9ffc33636ed05c0dbadce317b15cba837f  HubRatioMass.lean
+checking HubRatioField
+dea6ec296d2b0273001635118937b472c5ad4dedd1ca2043e544ffbf0b85d347  HubRatioField.lean
+checking HubRatioTop
+0d5ad5e791ca637e674cb8053d0610692f1b21d8d5f7f2b5985fff1b1e403abf  HubRatioTop.lean
+checking HubRatioReserve
+51378b1cb4db2be0dd0428f38e822d82b3ae962b880e399af13c1a46e6eee416  HubRatioReserve.lean
+checking HubRatioBox
+583cd325560afb4b9cfd864a4d1444d0559b27726b88b3a6bbee88b0a9756646  HubRatioBox.lean
+checking HubRatioPins
+3d411fdc623b392fa5c4c6db4d4f822cd7a9fa5baf4231c18e30a1e2bff1bb2f  HubRatioPins.lean
+checking HubRatioCriterion
+c32e17dccba490c7db0fbb48289e003026d744323cbce426c98ed2ac83cc20eb  HubRatioCriterion.lean
+checking HubRatioAudit
+3d989e389616cd38bbabe71cf62119c26e7e10ad9b96de91af385e977d76084d  HubRatioAudit.lean
+@CorrelationInequality : {V : Type u_1} → [Fintype V] → SimpleGraph V → ℝ → (Sym2 V → ℝ) → V → V → V → V → Prop
+'OMA.S_random_cluster_connectivity_positive_correlation.CorrelationInequality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RC.Relative.rare_bound : ∀ {r a b c d : ℝ},
+  a ≤ 1 →
+    0 ≤ b →
+      b < 1 →
+        0 ≤ c → 0 ≤ d → (1 - c) * (1 - d) ≤ r * (1 - a) * (1 - b) → c + d ≤ a + b → (1 - r) * (1 - a) ≤ b / (1 - b)
+'RC.Relative.rare_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Relative.response_product : ∀ {r a b c d : ℝ},
+  r < 1 →
+    0 < a →
+      0 < b →
+        a + b = c + d →
+          (1 - c) * (1 - d) ≤ r * (1 - a) * (1 - b) →
+            c * d ≤ r * a * b → (c - b) * (d - b) < 0 ∧ (1 - r) * max (a * b) ((1 - a) * (1 - b)) ≤ -(c - b) * (d - b)
+'RC.Relative.response_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Relative.forcing_bound : ∀ {V : Type u_1} [inst : Fintype V] {E I : RC.Hub.Ed V} {X Y : RC.Hub.Event V} {q : ℝ}
+  {z : Sym2 V → ℝ} {e : Sym2 V},
+  0 < q →
+    (∀ i ∈ E, 0 < z i) →
+      RC.Relative.both X Y (I ∪ E) →
+        e ∈ E →
+          RC.Relative.good (Finset.erase E e) (insert e I) X Y q z →
+            RC.Relative.rate E I q z X e * RC.Relative.rate E I q z Y e ≤
+              RC.Relative.relative E I X Y q z * RC.Relative.rate E I q z (RC.Relative.both X Y) e *
+                RC.Relative.rate E I q z RC.Relative.allEvent e
+'RC.Relative.forcing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Relative.deletion_bound : ∀ {V : Type u_1} [inst : Fintype V] {E I : RC.Hub.Ed V} {X Y : RC.Hub.Event V} {q : ℝ}
+  {z : Sym2 V → ℝ} {e : Sym2 V},
+  0 < q →
+    (∀ i ∈ E, 0 < z i) →
+      RC.Relative.both X Y (I ∪ E) →
+        e ∈ E →
+          RC.Relative.good (Finset.erase E e) I X Y q z →
+            (1 - RC.Relative.rate E I q z X e) * (1 - RC.Relative.rate E I q z Y e) ≤
+              RC.Relative.relative E I X Y q z * (1 - RC.Relative.rate E I q z (RC.Relative.both X Y) e) *
+                (1 - RC.Relative.rate E I q z RC.Relative.allEvent e)
+'RC.Relative.deletion_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Relative.compare_at_min : ∀ {V : Type u_1} [inst : Fintype V] {E I : RC.Hub.Ed V} {X Y : RC.Hub.Event V} {q : ℝ}
+  {z : Sym2 V → ℝ} {e : Sym2 V},
+  0 < q →
+    (∀ i ∈ E, 0 < z i) →
+      RC.Relative.both X Y (I ∪ E) →
+        e ∈ E →
+          ∀ {t : ℝ},
+            (∀ i ∈ E, 0 < RC.Relative.changed z e t i) →
+              RC.Relative.relative E I X Y q z ≤ RC.Relative.relative E I X Y q (RC.Relative.changed z e t) →
+                0 ≤
+                  RC.Relative.comparison (RC.Relative.rate E I q z (RC.Relative.both X Y) e)
+                    (RC.Relative.rate E I q z RC.Relative.allEvent e) (RC.Relative.rate E I q z X e)
+                    (RC.Relative.rate E I q z Y e) t
+'RC.Relative.compare_at_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Relative.nonessential : ∀ {V : Type u_1} [inst : Fintype V] {E I : RC.Hub.Ed V} {q : ℝ} {z : Sym2 V → ℝ}
+  {a b c d : V},
+  0 < q →
+    (∀ e ∈ E, 0 < z e) →
+      ¬RC.Relative.good E I (connectivityEvent a b) (connectivityEvent c d) q z →
+        ∀ {e : Sym2 V},
+          e ∈ E →
+            RC.Relative.good (Finset.erase E e) (insert e I) (connectivityEvent a b) (connectivityEvent c d) q z →
+              RC.Relative.both (connectivityEvent a b) (connectivityEvent c d) (I ∪ Finset.erase E e)
+'RC.Relative.nonessential' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Relative.activity_floor : ∀ {V : Type u_1} [inst : Fintype V] {E I : RC.Hub.Ed V} {q : ℝ} {z : Sym2 V → ℝ}
+  {X Y : RC.Hub.Event V} {e : Sym2 V} {δ : ℝ},
+  0 < q →
+    q < 1 →
+      (∀ j ∈ E, 0 < z j) →
+        RC.Relative.both X Y (I ∪ E) →
+          (∀ e ∈ E, RC.Relative.good (Finset.erase E e) I X Y q z) →
+            (∀ e ∈ E, RC.Relative.Slope E I X Y q z e) →
+              0 < δ →
+                δ ≤ 1 - RC.Relative.relative E I X Y q z →
+                  e ∈ E → RC.Relative.both X Y (I ∪ Finset.erase E e) → RC.Relative.floorWeight E q δ ≤ z e
+'RC.Relative.activity_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Relative.activity_ceiling : ∀ {V : Type u_1} [inst : Fintype V] {E I : RC.Hub.Ed V} {q : ℝ} {z : Sym2 V → ℝ}
+  {X Y : RC.Hub.Event V} {e : Sym2 V} {δ : ℝ},
+  0 < q →
+    q < 1 →
+      (∀ j ∈ E, 0 < z j) →
+        RC.Relative.Up X →
+          RC.Relative.Up Y →
+            RC.Relative.both X Y (I ∪ E) →
+              e ∈ E →
+                RC.Relative.good (Finset.erase E e) (insert e I) X Y q z →
+                  0 < δ → δ ≤ 1 - RC.Relative.relative E I X Y q z → z e ≤ 2 / δ
+'RC.Relative.activity_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Relative.bounded_balance : ∀ {V : Type u_1} [inst : Fintype V] {E I : RC.Hub.Ed V} {q : ℝ} {z : Sym2 V → ℝ}
+  {X Y : RC.Hub.Event V} {δ : ℝ},
+  0 < q →
+    q < 1 →
+      (∀ e ∈ E, 0 < z e) →
+        RC.Relative.Up X →
+          RC.Relative.Up Y →
+            RC.Relative.both X Y (I ∪ E) →
+              (∀ e ∈ E, RC.Relative.both X Y (I ∪ Finset.erase E e)) →
+                RC.Relative.Proper E I X Y q →
+                  0 < δ →
+                    δ ≤ 1 - RC.Relative.relative E I X Y q z →
+                      ∃ w,
+                        (∀ e ∈ E, 0 < w e) ∧
+                          RC.Relative.relative E I X Y q w ≤ RC.Relative.relative E I X Y q z ∧
+                            (∀ e ∈ E, RC.Relative.floorWeight E q δ ≤ w e ∧ w e ≤ 2 / δ) ∧
+                              RC.Relative.Balanced E I X Y q w
+'RC.Relative.bounded_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Relative.force_pins : ∀ {V : Type u_1} [inst : Fintype V] {E I : RC.Hub.Ed V} {q : ℝ} {X Y : RC.Hub.Event V},
+  Disjoint E I → RC.Relative.Legal (E ∪ I) ∅ X Y q → RC.Relative.Legal E I X Y q
+'RC.Relative.force_pins' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Relative.return_pins : ∀ {V : Type u_1} [inst : Fintype V] {E I : RC.Hub.Ed V} {q : ℝ} {z : Sym2 V → ℝ}
+  (G : SimpleGraph V) (a b c d : V),
+  Disjoint E I →
+    E ∪ I ⊆ G.edgeFinset →
+      (∀ j ∈ E, 0 < z j) →
+        ¬RC.Relative.good E I (connectivityEvent a b) (connectivityEvent c d) q z →
+          ∃ H w, H.edgeFinset = E ∪ I ∧ H ≤ G ∧ (∀ j ∈ H.edgeSet, 0 < w j) ∧ ¬CorrelationInequality H q w a b c d
+'RC.Relative.return_pins' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Relative.descend : ∀ {V : Type u_1} [inst : Fintype V] {E I : RC.Hub.Ed V} {q : ℝ} {z : Sym2 V → ℝ}
+  {X Y : RC.Hub.Event V},
+  Disjoint E I →
+    (∀ e ∈ E, 0 < z e) →
+      ¬RC.Relative.good E I X Y q z →
+        ∃ K J w,
+          Disjoint K J ∧
+            K ∪ J ⊆ E ∪ I ∧ (∀ e ∈ K, 0 < w e) ∧ RC.Relative.Proper K J X Y q ∧ ¬RC.Relative.good K J X Y q w
+'RC.Relative.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Relative.select : ∀ {V : Type u_1} [inst : Fintype V] {E I : RC.Hub.Ed V} {q : ℝ} {z : Sym2 V → ℝ},
+  0 < q →
+    q < 1 →
+      (∀ e ∈ E, 0 < z e) →
+        ∀ (a b c d : V),
+          ¬RC.Relative.good E I (connectivityEvent a b) (connectivityEvent c d) q z →
+            RC.Relative.Proper E I (connectivityEvent a b) (connectivityEvent c d) q →
+              ∃ w,
+                (∀ e ∈ E, 0 < w e) ∧
+                  RC.Relative.relative E I (connectivityEvent a b) (connectivityEvent c d) q w ≤
+                      RC.Relative.relative E I (connectivityEvent a b) (connectivityEvent c d) q z ∧
+                    RC.Relative.Candidate E I (connectivityEvent a b) (connectivityEvent c d) q w ∧
+                      ¬RC.Relative.good E I (connectivityEvent a b) (connectivityEvent c d) q w
+'RC.Relative.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Relative.fixed_iff : ∀ {V : Type u_1} [inst : Fintype V] {q : ℝ} (G : SimpleGraph V) (a b c d : V),
+  0 < q →
+    q < 1 →
+      ((∀ H ≤ G, ∀ (z : Sym2 V → ℝ), (∀ e ∈ H.edgeSet, 0 < z e) → CorrelationInequality H q z a b c d) ↔
+        ∀ (K J : RC.Hub.Ed V) (w : Sym2 V → ℝ),
+          Disjoint K J →
+            K ∪ J ⊆ G.edgeFinset →
+              (∀ e ∈ K, 0 < w e) →
+                RC.Relative.Candidate K J (connectivityEvent a b) (connectivityEvent c d) q w →
+                  RC.Relative.good K J (connectivityEvent a b) (connectivityEvent c d) q w)
+'RC.Relative.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Relative.witness : ∀ {V : Type u_1} [inst : Fintype V] {q : ℝ} {z : Sym2 V → ℝ} (G : SimpleGraph V) (a b c d : V),
+  0 < q →
+    q < 1 →
+      (∀ e ∈ G.edgeSet, 0 < z e) →
+        ¬CorrelationInequality G q z a b c d →
+          ∃ K J w,
+            Disjoint K J ∧
+              K ∪ J ⊆ G.edgeFinset ∧
+                (∀ e ∈ K, 0 < w e) ∧
+                  RC.Relative.Candidate K J (connectivityEvent a b) (connectivityEvent c d) q w ∧
+                    ¬RC.Relative.good K J (connectivityEvent a b) (connectivityEvent c d) q w
+'RC.Relative.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Relative.original_iff : Target ↔ RC.Relative.Test
+'RC.Relative.original_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
