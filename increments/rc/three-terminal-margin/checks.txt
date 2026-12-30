@@ -1,0 +1,186 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+checking HubMargin
+bd6a2e94dcb8a450a5db8efdb7e717ddba7947e41fc82470041c5e8212d8ebdf  HubMargin.lean
+checking HubMarginGraph
+a3a2e9797aa2324fe079e4c3b54eb4c0f79de243879a1f681a785f2cc502b79f  HubMarginGraph.lean
+checking HubAllowance
+05e67310a6df20fec485276307517d34ccbaf5eca45cc82ee49ee01b2a9e7ab1  HubAllowance.lean
+checking HubLossCore
+e28017025967b919857899ae668688af9882b256478c075ad360be9763ef5a0b  HubLossCore.lean
+checking HubMarginAudit
+c9dd8ace34580604e70eb220e63b05e425053191d3508645cf67b291fa364613  HubMarginAudit.lean
+@CorrelationInequality : {V : Type u_1} → [Fintype V] → SimpleGraph V → ℝ → (Sym2 V → ℝ) → V → V → V → V → Prop
+'OMA.S_random_cluster_connectivity_positive_correlation.CorrelationInequality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RC.Hub.Triple.adjusted_pair : ∀ (q r : ℝ) (A B : RC.Hub.Law),
+  RC.Hub.phi B (RC.Hub.Triple.closed q A) + RC.Hub.Triple.adjusted r A (RC.Hub.Triple.closed q B) =
+    q * RC.Hub.Triple.adjusted r A B + RC.Hub.Triple.miss B * (A.J - (1 - q) * r) + RC.Hub.Triple.miss A * B.J
+'RC.Hub.Triple.adjusted_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Triple.adjusted_mixed : ∀ {r : ℝ} {A B C T : RC.Hub.Law},
+  0 < A.Z →
+    0 < B.Z →
+      0 < C.Z →
+        0 < T.Z →
+          r * A.Z ≤ A.cov →
+            0 ≤ B.cov →
+              0 ≤ C.cov →
+                T.cov = 0 →
+                  0 ≤ A.dx B →
+                    0 ≤ A.dx C →
+                      0 ≤ B.dx T →
+                        0 ≤ C.dx T →
+                          T.Y = T.Z →
+                            ∀ (u : ℝ),
+                              -(A.Z - A.Y) ≤ u →
+                                u ≤ A.Z - A.Y → B.dy C = u * T.Z → 0 ≤ RC.Hub.phi B C + RC.Hub.Triple.adjusted r A T
+'RC.Hub.Triple.adjusted_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Triple.adjusted_three : ∀ {r : ℝ} {A B C K T : RC.Hub.Law},
+  0 < B.Z →
+    0 < C.Z →
+      0 ≤ B.cov →
+        0 ≤ C.cov →
+          0 ≤ B.dx T →
+            0 ≤ C.dx T →
+              ∀ (u : ℝ),
+                -RC.Hub.Triple.miss A ≤ u →
+                  u ≤ RC.Hub.Triple.miss A →
+                    B.dy C = u * T.Z →
+                      RC.Hub.Triple.miss A * B.dx T ≤ (RC.Hub.phi B K + RC.Hub.Triple.adjusted r A T) * B.Z →
+                        RC.Hub.Triple.miss A * C.dx T ≤ (RC.Hub.phi C K + RC.Hub.Triple.adjusted r A T) * C.Z →
+                          0 ≤ RC.Hub.phi B C + RC.Hub.phi B K + RC.Hub.phi C K + 2 * RC.Hub.Triple.adjusted r A T
+'RC.Hub.Triple.adjusted_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Triple.margin_abstract : ∀ {q r n x y k t : ℝ} {A B C K T : RC.Hub.Law},
+  RC.Hub.Triple.Boundary n x y k t →
+    0 < q →
+      q < 1 →
+        K = RC.Hub.Triple.closed q A →
+          T = RC.Hub.Triple.closed q B →
+            T = RC.Hub.Triple.closed q C →
+              0 < A.Z →
+                0 < B.Z →
+                  0 < C.Z →
+                    0 < T.Z →
+                      0 ≤ RC.Hub.Triple.miss A →
+                        0 ≤ RC.Hub.Triple.miss B →
+                          0 ≤ RC.Hub.Triple.miss C →
+                            r * A.Z ≤ A.cov →
+                              (1 - q) * r ≤ A.J →
+                                0 ≤ B.cov →
+                                  0 ≤ C.cov →
+                                    0 ≤ A.dx B →
+                                      0 ≤ A.dx C →
+                                        0 ≤ A.dy B →
+                                          0 ≤ A.dy C →
+                                            0 ≤ B.dx T →
+                                              0 ≤ C.dx T →
+                                                ∀ (u : ℝ),
+                                                  -RC.Hub.Triple.miss A ≤ u →
+                                                    u ≤ RC.Hub.Triple.miss A →
+                                                      B.dy C = u * T.Z →
+                                                        have L := RC.Hub.Triple.combine n x y k t A B C K T;
+                                                        n * r * L.Z ≤ L.cov
+'RC.Hub.Triple.margin_abstract' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Triple.data_graph : ∀ {V : Type u_1} [inst : Fintype V] (E : RC.Hub.Ed V) (z : Sym2 V → ℝ) (q : ℝ)
+  (a : RC.Hub.Quad V),
+  Function.Injective a → 0 < q → q < 1 → (∀ e ∈ E, 0 ≤ z e) → RC.Hub.Triple.IncidentData q (RC.Hub.masses E z q a)
+'RC.Hub.Triple.data_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Triple.margin_form : ∀ {q r n x y k t : ℝ} {z : ℕ → ℝ},
+  0 < q →
+    q < 1 →
+      RC.Hub.Triple.IncidentData q z →
+        RC.Hub.Triple.Boundary n x y k t →
+          r * (RC.Hub.w00 q z).Z ≤ (RC.Hub.w00 q z).cov →
+            (1 - q) * r ≤ (RC.Hub.w00 q z).J →
+              have L :=
+                RC.Hub.Triple.combine n x y k t (RC.Hub.w00 q z) (RC.Hub.w05 q z) (RC.Hub.w09 q z) (RC.Hub.w12 q z)
+                  (RC.Hub.w13 q z);
+              n * r * L.Z ≤ L.cov
+'RC.Hub.Triple.margin_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Triple.margin_graph : ∀ {V : Type u_1} [inst : Fintype V] (E F : RC.Hub.Ed V) (z : Sym2 V → ℝ) (q r : ℝ)
+  (a : RC.Hub.Quad V),
+  Function.Injective a →
+    Disjoint E F →
+      RC.Hub.Triple.MeetsAtMarks E F a →
+        (∀ (x : V), s(a 1, x) ∉ F) →
+          0 < q →
+            q < 1 →
+              (∀ e ∈ E ∪ F, 0 ≤ z e) →
+                r * (RC.Hub.baseLaw E z q a).Z ≤ (RC.Hub.baseLaw E z q a).cov →
+                  (1 - q) * r ≤ (RC.Hub.baseLaw E z q a).J →
+                    RC.Hub.masses F z q a 14 * r * (RC.Hub.baseLaw (E ∪ F) z q a).Z ≤
+                      q ^ Nat.card V * (RC.Hub.baseLaw (E ∪ F) z q a).cov
+'RC.Hub.Triple.margin_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Triple.jump_graph : ∀ {V : Type u_1} [inst : Fintype V] (E F : RC.Hub.Ed V) (z : Sym2 V → ℝ) (q : ℝ)
+  (a : RC.Hub.Quad V),
+  Function.Injective a →
+    Disjoint E F →
+      RC.Hub.Triple.MeetsAtMarks E F a →
+        (∀ (x : V), s(a 1, x) ∉ F) →
+          0 < q →
+            (∀ e ∈ E ∪ F, 0 ≤ z e) →
+              RC.Hub.masses F z q a 14 * (RC.Hub.baseLaw E z q a).J ≤ q ^ Nat.card V * (RC.Hub.baseLaw (E ∪ F) z q a).J
+'RC.Hub.Triple.jump_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Triple.allowance₁ : ∀ {V : Type u_1} [inst : Fintype V] (E F : RC.Hub.Ed V) (z : Sym2 V → ℝ) (q s : ℝ)
+  (a : RC.Hub.Quad V),
+  Function.Injective a →
+    Disjoint E F →
+      RC.Hub.Triple.MeetsAtMarks E F a →
+        (∀ (x : V), s(a 1, x) ∉ F) →
+          0 < q →
+            q < 1 →
+              0 ≤ s →
+                (∀ e ∈ E ∪ F, 0 ≤ z e) →
+                  RC.Hub.Triple.AllowedLoss (RC.Hub.baseLaw E z q a) s →
+                    RC.Hub.Triple.AllowedLoss (RC.Hub.baseLaw (E ∪ F) z q a) s
+'RC.Hub.Triple.allowance₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Triple.allowance : ∀ {V : Type u_1} [inst : Fintype V] (E F : RC.Hub.Ed V) (z : Sym2 V → ℝ) (q s : ℝ)
+  (a : RC.Hub.Quad V),
+  Function.Injective a →
+    Disjoint E F →
+      RC.Hub.Triple.MeetsAtMarks E F a →
+        (∃ i, ∀ (x : V), s(a i, x) ∉ F) →
+          0 < q →
+            q < 1 →
+              0 ≤ s →
+                (∀ e ∈ E ∪ F, 0 ≤ z e) →
+                  RC.Hub.Triple.AllowedLoss (RC.Hub.baseLaw E z q a) s →
+                    RC.Hub.Triple.AllowedLoss (RC.Hub.baseLaw (E ∪ F) z q a) s
+'RC.Hub.Triple.allowance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Triple.single_direct : ∀ {V : Type u_1} [inst : Fintype V] (E : RC.Hub.Ed V) (z : Sym2 V → ℝ) (q s : ℝ)
+  (a : RC.Hub.Quad V),
+  Function.Injective a →
+    0 < q →
+      q < 1 →
+        0 ≤ s →
+          (∀ e ∈ E, 0 ≤ z e) →
+            ∀ (i j : Fin 4),
+              s(a i, a j) ∈ E →
+                RC.Hub.Triple.AllowedLoss (RC.Hub.baseLaw (Finset.erase E s(a i, a j)) z q a) s →
+                  RC.Hub.Triple.AllowedLoss (RC.Hub.baseLaw E z q a) s
+'RC.Hub.Triple.single_direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Triple.loss_descent : ∀ {V : Type u_1} [inst : Fintype V] (E : RC.Hub.Ed V) (z : Sym2 V → ℝ) (q s : ℝ)
+  (a : RC.Hub.Quad V),
+  Function.Injective a →
+    0 < q →
+      q < 1 →
+        0 ≤ s →
+          (∀ e ∈ E, 0 ≤ z e) →
+            ¬RC.Hub.Triple.AllowedLoss (RC.Hub.baseLaw E z q a) s →
+              ∃ K ⊆ E,
+                RC.Hub.NoMarkEdges K a ∧
+                  RC.Hub.Triple.FourContact K a ∧ ¬RC.Hub.Triple.AllowedLoss (RC.Hub.baseLaw K z q a) s
+'RC.Hub.Triple.loss_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Triple.loss_graph : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (z : Sym2 V → ℝ) (q s : ℝ)
+  (a : RC.Hub.Quad V),
+  Function.Injective a →
+    0 < q →
+      q < 1 →
+        0 ≤ s →
+          (∀ e ∈ G.edgeSet, 0 < z e) →
+            ¬RC.Hub.Triple.AllowedLoss (RC.Hub.baseLaw G.edgeFinset z q a) s →
+              ∃ H ≤ G,
+                RC.Hub.NoMarkEdges H.edgeFinset a ∧
+                  RC.Hub.Triple.FourContact H.edgeFinset a ∧
+                    ¬RC.Hub.Triple.AllowedLoss (RC.Hub.baseLaw H.edgeFinset z q a) s
+'RC.Hub.Triple.loss_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
