@@ -1,0 +1,56 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+checking HubPortParent
+41aca276b57a354144f7becfa32bfa3efe3e1cfbfc7450cd43fb7b1c4855995d  HubPortParent.lean
+checking HubPortReduction
+3a5bc4a8263e2b3e33229f176eb0990432433148b0ed2a9b39f9166ea684b474  HubPortReduction.lean
+checking HubPortAudit
+7e2fdd8cfb0d661ddab7edd38d2bed86ae1defc38daeab5cd0e794d90e4b80e4  HubPortAudit.lean
+@CorrelationInequality : {V : Type u_1} → [Fintype V] → SimpleGraph V → ℝ → (Sym2 V → ℝ) → V → V → V → V → Prop
+'OMA.S_random_cluster_connectivity_positive_correlation.CorrelationInequality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OMA.R_random_cluster_connectivity_positive_correlation_R3_H3_R1_H2_R1.degree_four : ∀ {I V : Type} [Fintype V] {m : ℕ}
+  (B : SimpleGraph (Fin m)),
+  (∀ (x : Fin m), Nat.card { y // B.Adj x y } = 3) →
+    ∀ (G : SimpleGraph V) (i : V → I) (v : V → Fin m),
+      (Function.Bijective fun x => (i x, v x)) →
+        (∀ (x y : V), i x = i y → (G.Adj x y ↔ B.Adj (v x) (v y))) →
+          (∀ (x y w : V), G.Adj x y → G.Adj x w → i x ≠ i y → i x ≠ i w → y = w) →
+            ∀ (x : V), Nat.card { y // G.Adj x y } ≤ 4
+'OMA.R_random_cluster_connectivity_positive_correlation_R3_H3_R1_H2_R1.degree_four' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OMA.R_random_cluster_connectivity_positive_correlation_R3_H3_R1_H2_R1.payoff : ∀ {A Z P S L C r q : ℝ},
+  0 ≤ A →
+    0 ≤ Z →
+      0 ≤ L →
+        0 ≤ S →
+          P ≤ Z →
+            S ≤ Z → 1 ≤ C → Z ≤ C * A → 2 * C ≤ r → 0 < q → q < 1 → A * Z + (1 - q) * (P * S - L * Z) ≤ r * (A * Z)
+'OMA.R_random_cluster_connectivity_positive_correlation_R3_H3_R1_H2_R1.payoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OMA.R_random_cluster_connectivity_positive_correlation_R3_H3_R1_H2_R1.power_payoff : ∀ {C r : ℝ},
+  1 ≤ C → 1 < r → ∀ {k t N : ℕ}, 2 * C < r ^ k → 0 < t → k * t ≤ N → 2 * C ^ t ≤ r ^ N
+'OMA.R_random_cluster_connectivity_positive_correlation_R3_H3_R1_H2_R1.power_payoff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OMA.R_random_cluster_connectivity_positive_correlation_R3_H3_R1_H2_R1.mass_nonneg : ∀ {V : Type} [inst : Fintype V]
+  (G : SimpleGraph V) {q w : ℝ}, 0 < q → 0 < w → ∀ (P : Finset (Sym2 V) → Prop), 0 ≤ partitionSum G q (fun x => w) P
+'OMA.R_random_cluster_connectivity_positive_correlation_R3_H3_R1_H2_R1.mass_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@OMA.R_random_cluster_connectivity_positive_correlation_R3_H3_R1_H2_R1.mass_le : ∀ {V : Type} [inst : Fintype V]
+  (G : SimpleGraph V) {q w : ℝ},
+  0 < q →
+    0 < w →
+      ∀ (P : Finset (Sym2 V) → Prop), partitionSum G q (fun x => w) P ≤ partitionSum G q (fun x => w) fun x => True
+'OMA.R_random_cluster_connectivity_positive_correlation_R3_H3_R1_H2_R1.mass_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+OMA.R_random_cluster_connectivity_positive_correlation_R3_H3_R1_H2_R1.main : OMA.R_random_cluster_connectivity_positive_correlation_R3_H3_R1_H2_R1.H1 →
+  OMA.R_random_cluster_connectivity_positive_correlation_R3_H3_R1_H2_R1.H2 →
+    OMA.R_random_cluster_connectivity_positive_correlation_R3_H3_R1.H2
+'OMA.R_random_cluster_connectivity_positive_correlation_R3_H3_R1_H2_R1.main' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
