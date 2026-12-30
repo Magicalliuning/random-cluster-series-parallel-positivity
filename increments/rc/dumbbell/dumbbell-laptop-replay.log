@@ -1,0 +1,77 @@
+=== DUMBBELL CLEAN LAPTOP REPLAY START 2026-12-29T21:29:13Z on DESKTOP-3AICI8F ===
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+=== Compiling HubDumbbellOrbitsA (21:29:14) ===
+ELAPSED=971.39s MAXRSS=6144352KB
+=== Compiling HubDumbbellOrbitsB (21:45:25) ===
+ELAPSED=658.49s MAXRSS=5997632KB
+=== Compiling HubDumbbellOrbits (21:56:24) ===
+ELAPSED=196.74s MAXRSS=3332780KB
+=== Compiling HubDumbbellCertsA0 (21:59:40) ===
+ELAPSED=491.47s MAXRSS=4518180KB
+=== Compiling HubDumbbellCertsA1 (22:07:52) ===
+ELAPSED=680.50s MAXRSS=5133464KB
+=== Compiling HubDumbbellCertsA (22:19:13) ===
+ELAPSED=681.92s MAXRSS=6112148KB
+=== Compiling HubDumbbellCertsB0 (22:30:35) ===
+ELAPSED=376.58s MAXRSS=5561824KB
+=== Compiling HubDumbbellCertsB1a (22:36:51) ===
+ELAPSED=239.15s MAXRSS=4729724KB
+=== Compiling HubDumbbellCertsB1b (22:40:50) ===
+ELAPSED=376.67s MAXRSS=7453564KB
+=== Compiling HubDumbbellCertsB1 (22:47:07) ===
+ELAPSED=334.69s MAXRSS=7059924KB
+=== Compiling HubDumbbellCertsB (22:52:42) ===
+ELAPSED=897.41s MAXRSS=6483184KB
+=== Compiling HubDumbbellCross (23:07:39) ===
+ELAPSED=1689.39s MAXRSS=5723684KB
+=== Compiling HubDumbbellExt (23:35:49) ===
+ELAPSED=1672.11s MAXRSS=2206884KB
+=== Auditing HubDumbbellAudit (00:03:41) ===
+RC.Hub.extra_w05_w06 {q : ℝ} {z : ℕ → ℝ} (H : RC.Hub.Eligible q z) : 0 ≤ RC.Hub.phi (RC.Hub.w05 q z) (RC.Hub.w06 q z)
+RC.Hub.canonOrbit_nonneg {q : ℝ} {z : ℕ → ℝ} (H : RC.Hub.Eligible q z) (cd : List ℕ)
+  (hcd : cd ∈ RC.Hub.allCanonOrbits) : 0 ≤ RC.Hub.fiberCoeff cd q z
+RC.Hub.all_fiberCoeff_nonneg {q : ℝ} {z : ℕ → ℝ} (H : RC.Hub.Eligible q z) (d : List ℕ) (hlen : d.length = 8)
+  (hb : ∀ x ∈ d, x ≤ 2) : 0 ≤ RC.Hub.fiberCoeff d q z
+RC.Hub.dumbbell_crossing_nonneg {q : ℝ} {z : ℕ → ℝ} (H : RC.Hub.Eligible q z) (v : Fin 8 → ℝ)
+  (hv : ∀ (e : Fin 8), 0 ≤ v e) :
+  0 ≤
+    RC.Hub.phi (RC.Hub.sumLaw (fun m => RC.Hub.prodMask v ↑m) fun m => RC.Hub.opLaw0 (↑m) q z)
+      (RC.Hub.sumLaw (fun m => RC.Hub.prodMask v ↑m) fun m => RC.Hub.opLaw1 (↑m) q z)
+RC.Hub.dumbbell_extension.{u_1} {V : Type u_1} [Finite V] (E : RC.Hub.Ed V) (z : Sym2 V → ℝ) (q : ℝ) (u v : V)
+  (a : RC.Hub.Quad V) (huv : u ≠ v) (huE : ∀ (x : V), s(u, x) ∉ E) (hvE : ∀ (x : V), s(v, x) ∉ E)
+  (hu : ∀ (j : Fin 4), a j ≠ u) (hv : ∀ (j : Fin 4), a j ≠ v) (ha : Function.Injective a) (hq : 0 < q) (hq' : q < 1)
+  (hz : ∀ e ∈ RC.Hub.dumbbellEdges E u v a, 0 ≤ z e) (h : 0 ≤ (RC.Hub.baseLaw E z q a).cov) :
+  0 ≤ (RC.Hub.baseLaw (RC.Hub.dumbbellEdges E u v a) z q a).cov
+RC.Hub.dumbbell_between.{u_1} {V : Type u_1} [Finite V] {E K : RC.Hub.Ed V} (z : Sym2 V → ℝ) (q : ℝ) (u v : V)
+  (a : RC.Hub.Quad V) (huv : u ≠ v) (huE : ∀ (x : V), s(u, x) ∉ E) (hvE : ∀ (x : V), s(v, x) ∉ E)
+  (hu : ∀ (j : Fin 4), a j ≠ u) (hv : ∀ (j : Fin 4), a j ≠ v) (ha : Function.Injective a) (he : E ⊆ K)
+  (hk : K ⊆ RC.Hub.dumbbellEdges E u v a) (hq : 0 < q) (hq' : q < 1) (hz : ∀ e ∈ K, 0 ≤ z e)
+  (h : 0 ≤ (RC.Hub.baseLaw E z q a).cov) : 0 ≤ (RC.Hub.baseLaw K z q a).cov
+RC.Hub.six_vertex_correlation.{u_1} {V : Type u_1} [Fintype V] (G : SimpleGraph V) (hcard : Fintype.card V ≤ 6) (q : ℝ)
+  (z : Sym2 V → ℝ) (hq : 0 < q) (hq' : q < 1) (hz : ∀ e ∈ G.edgeSet, 0 < z e) (a b c d : V) (hab : a ≠ b) (hac : a ≠ c)
+  (had : a ≠ d) (hbc : b ≠ c) (hbd : b ≠ d) (hcd : c ≠ d) :
+  OMA.S_random_cluster_connectivity_positive_correlation.CorrelationInequality G q z a b c d
+RC.Hub.ultra_dumbbell_core_witness.{u_1} {V : Type u_1} [Fintype V] (G : SimpleGraph V) (q : ℝ) (z : Sym2 V → ℝ)
+  (a : RC.Hub.Quad V) (ha : Function.Injective a) (hq : 0 < q) (hq' : q < 1) (hz : ∀ e ∈ G.edgeSet, 0 < z e)
+  (h : ¬OMA.S_random_cluster_connectivity_positive_correlation.CorrelationInequality G q z (a 0) (a 1) (a 2) (a 3)) :
+  ∃ H z' a',
+    H.edgeFinset.card ≤ G.edgeFinset.card ∧
+      (∀ e ∈ H.edgeSet, 0 < z' e) ∧
+        Function.Injective a' ∧
+          RC.Hub.UltraDumbbellCore H.edgeFinset a' ∧
+            7 ≤ Fintype.card V ∧
+              ¬OMA.S_random_cluster_connectivity_positive_correlation.CorrelationInequality H q z' (a' 0) (a' 1) (a' 2)
+                  (a' 3)
+RC.Hub.ultra_dumbbell_core_iff.{u} :
+  OMA.S_random_cluster_connectivity_positive_correlation.Target ↔ RC.Hub.UltraDumbbellCoreTarget
+'RC.Hub.extra_w05_w06' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.canonOrbit_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.all_fiberCoeff_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.dumbbell_crossing_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.dumbbell_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.dumbbell_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.six_vertex_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.ultra_dumbbell_core_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.ultra_dumbbell_core_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ELAPSED=60.42s MAXRSS=1865052KB
+=== DUMBBELL CLEAN LAPTOP REPLAY PASSED 2026-12-30T00:04:42Z ===
