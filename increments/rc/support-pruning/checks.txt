@@ -1,0 +1,157 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+checking HubSupport
+40f1bc7ab9b73f0f2578060a97ddd44f67fc419708d338c8a4df0ef6e06b0ed0  HubSupport.lean
+checking HubResidual
+224d3e860f2c58ec055c374b9357e3574e0ef0a3e4513f9916e676c474a19eb8  HubResidual.lean
+checking HubCompress
+30fa53394307e630c721248c1523f0134ca155e2b5403506afb9fd821393097e  HubCompress.lean
+checking HubActiveCore
+5c65681edbd1a7b01481e33910bb99e648524aa1f67b6cb1c6122cc785af8bcc  HubActiveCore.lean
+checking HubPeel
+a8a0db44ea03a91ddf1aea6c149769730a2eb5b129fd360da86e8b78fd800710  HubPeel.lean
+checking HubWindow
+dd7a99f88cf2c1890010dbdb55ff759a2d2d31a6eed2bc036d91b6c77084a7bb  HubWindow.lean
+checking HubSupportAudit
+7e8aa83bbf17146f9d3c5159420331c0b98ab273d2f515c2ae6f77263a03e6a4  HubSupportAudit.lean
+@CorrelationInequality : {V : Type u_1} → [Fintype V] → SimpleGraph V → ℝ → (Sym2 V → ℝ) → V → V → V → V → Prop
+'OMA.S_random_cluster_connectivity_positive_correlation.CorrelationInequality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RC.Hub.Support.preserve : ∀ {V : Type u_1} {W : Type u_2} (f : V → W),
+  Function.Injective f →
+    ∀ (A : RC.Hub.Ed V) (x y : V), connectivityEvent x y A ↔ connectivityEvent (f x) (f y) (Finset.image (Sym2.map f) A)
+'RC.Hub.Support.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Support.shifted_count : ∀ {V : Type u_1} {W : Type u_2} [inst : Fintype V] [inst_1 : Fintype W] (f : V → W),
+  Function.Injective f →
+    ∀ (A : RC.Hub.Ed V),
+      componentCount (Finset.image (Sym2.map f) A) + Fintype.card V = componentCount A + Fintype.card W
+'RC.Hub.Support.shifted_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Support.shifted_mass : ∀ {V : Type u_1} {W : Type u_2} [inst : Fintype V] [inst_1 : Fintype W] (f : V → W),
+  Function.Injective f →
+    ∀ (E : RC.Hub.Ed V) (z : Sym2 W → ℝ) (q : ℝ) (P : RC.Hub.Ed V → Prop) (Q : RC.Hub.Ed W → Prop),
+      (∀ (A : RC.Hub.Ed V), P A ↔ Q (Finset.image (Sym2.map f) A)) →
+        q ^ Fintype.card V * RC.Hub.μ (Finset.image (Sym2.map f) E) z q ∅ Q =
+          q ^ Fintype.card W * RC.Hub.μ E (z ∘ Sym2.map f) q ∅ P
+'RC.Hub.Support.shifted_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Support.shifted_cov : ∀ {V : Type u_1} {W : Type u_2} [inst : Fintype V] [inst_1 : Fintype W] (f : V → W),
+  Function.Injective f →
+    ∀ (E : RC.Hub.Ed V) (z : Sym2 W → ℝ) (q : ℝ) (a : RC.Hub.Quad V),
+      (q ^ Fintype.card V) ^ 2 * (RC.Hub.baseLaw (Finset.image (Sym2.map f) E) z q (f ∘ a)).cov =
+        (q ^ Fintype.card W) ^ 2 * (RC.Hub.baseLaw E (z ∘ Sym2.map f) q a).cov
+'RC.Hub.Support.shifted_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Support.outside_cases : ∀ {V : Type u_1} (E : RC.Hub.Ed V) (a : RC.Hub.Quad V),
+  (∀ (x : V), s(x, x) ∉ E) →
+    ∀ (u : V),
+      RC.Hub.Unmarked a u →
+        ¬RC.Hub.Support.InternalTriple E a u →
+          RC.Hub.Center E a u ∨ ∃ v, RC.Hub.Dumbbell E a u v ∧ ¬RC.Hub.Support.InternalTriple E a v
+'RC.Hub.Support.outside_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Support.keep_card : ∀ {V : Type u_1} [inst : Fintype V] (E : RC.Hub.Ed V) (a : RC.Hub.Quad V),
+  Function.Injective a → (RC.Hub.Support.keepVerts E a).card = 4 + (RC.Hub.Support.activeInterior E a).card
+'RC.Hub.Support.keep_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Support.restore_small : ∀ {V : Type u_1} [inst : Fintype V] (E : RC.Hub.Ed V) (z : Sym2 V → ℝ) (q : ℝ)
+  (a : RC.Hub.Quad V),
+  Function.Injective a →
+    0 < q →
+      q < 1 →
+        (∀ (x : V), s(x, x) ∉ E) →
+          (∀ e ∈ E, 0 ≤ z e) →
+            0 ≤ (RC.Hub.baseLaw (RC.Hub.Support.induced E (RC.Hub.Support.keepVerts E a)) z q a).cov →
+              0 ≤ (RC.Hub.baseLaw E z q a).cov
+'RC.Hub.Support.restore_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Support.induce_filter : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (S : Finset V),
+  Finset.image (Sym2.map Subtype.val) (SimpleGraph.induce (↑S) G).edgeFinset = RC.Hub.Support.induced G.edgeFinset S
+'RC.Hub.Support.induce_filter' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Support.induce_card : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (S : Finset V),
+  (SimpleGraph.induce (↑S) G).edgeFinset.card ≤ G.edgeFinset.card
+'RC.Hub.Support.induce_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Support.restore_induce : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (q : ℝ) (z : Sym2 V → ℝ),
+  0 < q →
+    q < 1 →
+      (∀ e ∈ G.edgeSet, 0 < z e) →
+        ∀ (a : RC.Hub.Quad V),
+          Function.Injective a →
+            let S := RC.Hub.Support.keepVerts G.edgeFinset a;
+            have b := RC.Hub.Support.inside G.edgeFinset a;
+            CorrelationInequality (SimpleGraph.induce (↑S) G) q (z ∘ Sym2.map Subtype.val) (b 0) (b 1) (b 2) (b 3) →
+              CorrelationInequality G q z (a 0) (a 1) (a 2) (a 3)
+'RC.Hub.Support.restore_induce' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Hub.Support.bounded_iff : ∀ (q : ℝ),
+  0 < q → q < 1 → ∀ (N M : ℕ), RC.Hub.Support.Bounded q N M ↔ RC.Hub.Support.CoreTest q N M
+'RC.Hub.Support.bounded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Support.active_witness : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (q : ℝ) (z : Sym2 V → ℝ)
+  (a : RC.Hub.Quad V),
+  0 < q →
+    q < 1 →
+      (∀ e ∈ G.edgeSet, 0 < z e) →
+        Function.Injective a →
+          ¬CorrelationInequality G q z (a 0) (a 1) (a 2) (a 3) →
+            ∃ W x H w b,
+              7 ≤ Fintype.card W ∧
+                Fintype.card W ≤ 4 + (RC.Hub.Support.activeInterior G.edgeFinset a).card ∧
+                  H.edgeFinset.card ≤ G.edgeFinset.card ∧
+                    (∀ e ∈ H.edgeSet, 0 < w e) ∧
+                      Function.Injective b ∧
+                        RC.Hub.UltraDumbbellCore H.edgeFinset b ∧
+                          RC.Hub.Support.FullInterior H.edgeFinset b ∧
+                            ¬CorrelationInequality H q w (b 0) (b 1) (b 2) (b 3)
+'RC.Hub.Support.active_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Hub.Support.original_iff : Target ↔ ∀ (q : ℝ), 0 < q → q < 1 → ∀ (N M : ℕ), RC.Hub.Support.CoreTest q N M
+'RC.Hub.Support.original_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Support.trim_bad : ∀ {V : Type u_1} [inst : Fintype V] {E : RC.Hub.Ed V} {z : Sym2 V → ℝ} {q : ℝ}
+  {a : RC.Hub.Quad V},
+  RC.Hub.Support.Bad E z q a →
+    0 < q →
+      q < 1 →
+        (∀ e ∈ E, 0 ≤ z e) →
+          (∀ (v : V), s(v, v) ∉ E) →
+            ∀ (v u : V), s(v, u) ∈ E → ¬RC.Hub.Support.AtLeastTwo E v → ∃ b, RC.Hub.Support.Bad (RC.Hub.trim E v) z q b
+'RC.Hub.Support.trim_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Support.stable_bad : ∀ {V : Type u_1} [inst : Fintype V] {E : RC.Hub.Ed V} {z : Sym2 V → ℝ} {q : ℝ}
+  {a : RC.Hub.Quad V},
+  RC.Hub.Support.Bad E z q a →
+    0 < q →
+      q < 1 →
+        (∀ e ∈ E, 0 ≤ z e) →
+          (∀ (v : V), s(v, v) ∉ E) → ∃ K ⊆ E, ∃ b, RC.Hub.Support.Stable K ∧ RC.Hub.Support.Bad K z q b
+'RC.Hub.Support.stable_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Support.peeled_bad : ∀ {V : Type u_1} [inst : Fintype V] {E : RC.Hub.Ed V} {z : Sym2 V → ℝ} {q : ℝ}
+  {a : RC.Hub.Quad V},
+  RC.Hub.Support.Bad E z q a →
+    0 < q →
+      q < 1 →
+        (∀ e ∈ E, 0 ≤ z e) →
+          (∀ (v : V), s(v, v) ∉ E) →
+            ∃ K ⊆ E,
+              ∃ b,
+                RC.Hub.Support.Bad K z q b ∧
+                  RC.Hub.Support.Stable K ∧ ∀ (r : ℕ), K ⊆ RC.Hub.Support.rounds (RC.Hub.Support.firstGraph E a) r
+'RC.Hub.Support.peeled_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Support.by_width : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (q : ℝ) (z : Sym2 V → ℝ)
+  (a : RC.Hub.Quad V),
+  0 < q →
+    q < 1 →
+      (∀ e ∈ G.edgeSet, 0 < z e) →
+        Function.Injective a →
+          ∀ (r N M : ℕ),
+            (RC.Hub.Support.widthSet G.edgeFinset a r).card ≤ N →
+              Finset.card (RC.Hub.Support.rounds (RC.Hub.Support.firstGraph G.edgeFinset a) r) ≤ M →
+                RC.Hub.Support.Bounded q N M → CorrelationInequality G q z (a 0) (a 1) (a 2) (a 3)
+'RC.Hub.Support.by_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Support.six_width : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (q : ℝ) (z : Sym2 V → ℝ)
+  (a : RC.Hub.Quad V),
+  0 < q →
+    q < 1 →
+      (∀ e ∈ G.edgeSet, 0 < z e) →
+        Function.Injective a →
+          ∀ (r : ℕ),
+            (RC.Hub.Support.widthSet G.edgeFinset a r).card ≤ 6 → CorrelationInequality G q z (a 0) (a 1) (a 2) (a 3)
+'RC.Hub.Support.six_width' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Support.save_one : ∀ {V : Type u_1} [inst : Fintype V] (E : RC.Hub.Ed V) (a : RC.Hub.Quad V),
+  Function.Injective a →
+    ∀ (i : Fin 4),
+      (∀ (x y : V),
+          x ∈ RC.Hub.Support.activeInterior E a →
+            y ∈ RC.Hub.Support.activeInterior E a → s(a i, x) ∈ E → s(a i, y) ∈ E → x = y) →
+        (RC.Hub.Support.widthSet E a 0).card ≤ 3 + (RC.Hub.Support.activeInterior E a).card
+'RC.Hub.Support.save_one' depends on axioms: [propext, Classical.choice, Quot.sound]
