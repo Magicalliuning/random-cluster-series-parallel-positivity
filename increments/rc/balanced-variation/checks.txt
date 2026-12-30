@@ -1,0 +1,109 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+checking HubBoxTie
+6477ed5d07d20414c8f0dde1754cdb64e993894be7737b81fed9d01ba059cf4c  HubBoxTie.lean
+checking HubBoxPenalty
+d4fcb93349f29336dfc44e3589fd92c0f7fa3667606808fe884077a0d0f6d37f  HubBoxPenalty.lean
+checking HubTieMirror
+7112dc72406d9e52cca9a3fd655b8fb62f966a26a5679223fda574797703ae38  HubTieMirror.lean
+checking HubTieTest
+a58ab2e92495ad7e9fa026ad94f1318b43a89e656c3d0a358c3eeb1955f75d42  HubTieTest.lean
+checking HubSymAudit
+c69dc2d8fdc90f06ee8d5103354517410e6fbc435bf72aaa8cace9dfa6f668f8  HubSymAudit.lean
+@CorrelationInequality : {V : Type u_1} → [Fintype V] → SimpleGraph V → ℝ → (Sym2 V → ℝ) → V → V → V → V → Prop
+'OMA.S_random_cluster_connectivity_positive_correlation.CorrelationInequality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RC.Box.select_slice : ∀ {ι : Type u_1} {β : Type u_2} [inst : Fintype ι] (R : ι → ι → Prop) (o : ι) (q : ℝ)
+  (S : Finset β) (a b : β → ι → ℕ) (c : β → ℝ),
+  (∀ j ∈ S, ∀ (i : ι), 0 < a j i ∧ 0 < b j i) →
+    ∀ {x : ι → ℝ},
+      RC.Box.Inside x →
+        x o = q →
+          RC.Box.Tied R x →
+            RC.Box.total S a b c x < 0 →
+              ∃ p, RC.Box.SliceCritical R o q S a b c p ∧ RC.Box.total S a b c p ≤ RC.Box.total S a b c x
+'RC.Box.select_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Box.signed_value : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (a b c d : V) (q s : ℝ) (z : Sym2 V → ℝ),
+  ∑ r ∈ RC.Box.states G, RC.Box.signed a b c d s r * weight q z r.1 * weight q z r.2 =
+    RC.Box.allowance (RC.Mirror.law G z q a b c d) s
+'RC.Box.signed_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Box.signed_exact : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (a b c d : V) (s : ℝ)
+  {p : RC.Box.Index V → ℝ},
+  RC.Box.Inside p →
+    ∀ (z : Sym2 V → ℝ),
+      (∀ e ∈ G.edgeSet, RC.Box.activities p e = z e) →
+        RC.Box.total (RC.Box.states G) RC.Box.leftExp RC.Box.rightExp (RC.Box.signed a b c d s) p =
+          RC.Box.multiplier p * RC.Box.allowance (RC.Mirror.law G z (p none) a b c d) s
+'RC.Box.signed_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Box.transfer_penalty : ∀ (u : RC.Mirror.Law) {q : ℝ},
+  q < 1 → ∀ (s : ℝ), RC.Box.allowance u s < 0 ↔ (1 + (1 - q) * s) * (u.J * u.Z) < u.transfer q
+'RC.Box.transfer_penalty' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Symmetric.tied_representation : ∀ {V : Type u_1} [inst : Fintype V] (H : SimpleGraph V) (a : RC.Hub.Quad V) (q : ℝ)
+  (p : RC.Box.Index (V ⊕ V) → ℝ),
+  0 < q →
+    RC.Box.Inside p →
+      RC.Box.Tied (RC.Symmetric.pairing H (a 2) (a 3)) p →
+        ∃ w t,
+          0 < t ∧
+            (∀ e ∈ H.edgeSet, 0 < w e) ∧
+              ∀ e ∈ (RC.Mirror.twin H (a 2) (a 3)).edgeSet, RC.Box.activities p e = RC.Mirror.activities H w q t e
+'RC.Symmetric.tied_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Symmetric.balanced_at : ∀ {V : Type u_1} [inst : Fintype V] (H : SimpleGraph V) (a : RC.Hub.Quad V) (q : ℝ)
+  (p : RC.Box.Index (V ⊕ V) → ℝ),
+  0 < q →
+    Function.Injective a →
+      RC.Box.Inside p →
+        RC.Box.Tied (RC.Symmetric.pairing H (a 2) (a 3)) p →
+          (RC.Symmetric.eval H a q p).P = (RC.Symmetric.eval H a q p).S
+'RC.Symmetric.balanced_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Symmetric.symmetric_minimum : ∀ {V : Type u_1} [inst : Fintype V] (H : SimpleGraph V) (a : RC.Hub.Quad V) (q s : ℝ)
+  (z : Sym2 (V ⊕ V) → ℝ),
+  0 < q →
+    q < 1 →
+      (∀ e ∈ (RC.Mirror.twin H (a 2) (a 3)).edgeSet, 0 < z e) →
+        RC.Box.Tied (RC.Symmetric.pairing H (a 2) (a 3)) (RC.Box.encode q z) →
+          (have b := RC.Hub.Single.twinMarks a;
+            RC.Box.allowance (RC.Mirror.law (RC.Mirror.twin H (a 2) (a 3)) z q (b 0) (b 1) (b 2) (b 3)) s < 0) →
+            ∃ p, RC.Symmetric.admissible H a q s p ∧ RC.Box.allowance (RC.Symmetric.eval H a q p) s < 0
+'RC.Symmetric.symmetric_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Symmetric.selects : ∀ (p : RC.Mirror.Panel) {q t s : ℝ} (hq : 0 < q),
+  q < 1 →
+    ∀ (ht : 0 < t),
+      0 ≤ s →
+        RC.Hub.Single.BaseCase p →
+          RC.Box.allowance ((p.copy hq ht).read q) s < 0 →
+            ∃ x,
+              RC.Symmetric.Candidate p.G (RC.Hub.Single.marks p) q s x ∧
+                RC.Box.allowance (RC.Symmetric.eval p.G (RC.Hub.Single.marks p) q x) s < 0
+'RC.Symmetric.selects' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Symmetric.fixed_counterexamples : ∀ (p : RC.Mirror.Panel) {q : ℝ},
+  0 < q →
+    q < 1 →
+      ¬p.Good q →
+        ∀ (s : ℝ),
+          0 ≤ s →
+            ∀ (N : ℕ),
+              ∃ V x H a x_1,
+                N ≤ Fintype.card V ∧
+                  RC.Symmetric.Candidate H a q s x_1 ∧ RC.Box.allowance (RC.Symmetric.eval H a q x_1) s < 0
+'RC.Symmetric.fixed_counterexamples' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Symmetric.growing_counterexamples : ∀ (p : RC.Mirror.Panel) {q : ℝ},
+  0 < q →
+    q < 1 →
+      ¬p.Good q →
+        ∃ r,
+          1 < r ∧
+            ∀ (N : ℕ),
+              ∃ V x H a x_1,
+                have s := RC.Symmetric.budget q r (Fintype.card V + Fintype.card V);
+                N ≤ Fintype.card V ∧
+                  RC.Symmetric.Candidate H a q s x_1 ∧ RC.Box.allowance (RC.Symmetric.eval H a q x_1) s < 0
+'RC.Symmetric.growing_counterexamples' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Symmetric.fixed_iff : ∀ (q : ℝ),
+  0 < q → q < 1 → ∀ (s : ℝ), 0 ≤ s → ∀ (N : ℕ), RC.Symmetric.Sign q ↔ RC.Symmetric.At q s N
+'RC.Symmetric.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Symmetric.growth_iff : ∀ (q : ℝ),
+  0 < q → q < 1 → (RC.Symmetric.Sign q ↔ ∀ (r : ℝ), 1 < r → ∃ N, RC.Symmetric.Growth q r N)
+'RC.Symmetric.growth_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Symmetric.original_iff : Target ↔ ∀ (q : ℝ), 0 < q → q < 1 → ∃ s, 0 ≤ s ∧ ∃ N, RC.Symmetric.At q s N
+'RC.Symmetric.original_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
