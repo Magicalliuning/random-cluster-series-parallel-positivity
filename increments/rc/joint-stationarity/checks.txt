@@ -1,0 +1,65 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+checking HubBox
+b06e15c627202a82883dcb4054eda32a7643de7b4dd61170add8db44faa93c6c  HubBox.lean
+checking HubBoxGraph
+941109eec3edab2a7da82b7e0bbc82c9bbcf1b75bd716cb4d568cec6d7e82ca0  HubBoxGraph.lean
+checking HubBoxAudit
+b48ea7f95c9d368de525350e9e0a5989c055c03ea857dc86f39de34d333e616c  HubBoxAudit.lean
+@CorrelationInequality : {V : Type u_1} → [Fintype V] → SimpleGraph V → ℝ → (Sym2 V → ℝ) → V → V → V → V → Prop
+'OMA.S_random_cluster_connectivity_positive_correlation.CorrelationInequality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RC.Box.min_second : ∀ {F G : ℝ → ℝ},
+  (∀ (s : ℝ), F 0 ≤ F s) → (∀ (s : ℝ), HasDerivAt F (G s) s) → ∀ {k : ℝ}, HasDerivAt G k 0 → G 0 = 0 ∧ 0 ≤ k
+'RC.Box.min_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Box.path_deriv : ∀ {ι : Type u_1} {β : Type u_2} [inst : Fintype ι] (S : Finset β) (a b : β → ι → ℕ) (c : β → ℝ)
+  {p : ι → ℝ},
+  RC.Box.Inside p →
+    ∀ (v : ι → ℝ) (s : ℝ),
+      HasDerivAt (fun t => RC.Box.total S a b c (RC.Box.path p v t)) (RC.Box.gradient S a b c (RC.Box.path p v s) v) s
+'RC.Box.path_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Box.path_second : ∀ {ι : Type u_1} {β : Type u_2} [inst : Fintype ι] (S : Finset β) (a b : β → ι → ℕ) (c : β → ℝ)
+  {p : ι → ℝ},
+  RC.Box.Inside p →
+    ∀ (v : ι → ℝ) (s : ℝ),
+      HasDerivAt (fun t => RC.Box.gradient S a b c (RC.Box.path p v t) v)
+        (RC.Box.curvature S a b c (RC.Box.path p v s) v) s
+'RC.Box.path_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Box.stationary : ∀ {ι : Type u_1} {β : Type u_2} [inst : Fintype ι] (S : Finset β) (a b : β → ι → ℕ) (c : β → ℝ),
+  (∀ j ∈ S, ∀ (i : ι), 0 < a j i ∧ 0 < b j i) →
+    ∀ {x : ι → ℝ},
+      RC.Box.Inside x →
+        RC.Box.total S a b c x < 0 →
+          ∃ p,
+            RC.Box.Inside p ∧
+              RC.Box.total S a b c p ≤ RC.Box.total S a b c x ∧
+                ∀ (v : ι → ℝ), RC.Box.gradient S a b c p v = 0 ∧ 0 ≤ RC.Box.curvature S a b c p v
+'RC.Box.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Box.term_activity : ∀ {V : Type u_1} [inst : Fintype V] (r : RC.Box.Pair V) {p : RC.Box.Index V → ℝ},
+  RC.Box.Inside p →
+    ∀ (z : Sym2 V → ℝ),
+      (∀ e ∈ r.1, RC.Box.activities p e = z e) →
+        (∀ e ∈ r.2, RC.Box.activities p e = z e) →
+          RC.Box.term Finset.univ (RC.Box.leftExp r) (RC.Box.rightExp r) p =
+            RC.Box.multiplier p * weight (p none) z r.1 * weight (p none) z r.2
+'RC.Box.term_activity' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Box.exact_value : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (a b c d : V) {p : RC.Box.Index V → ℝ},
+  RC.Box.Inside p →
+    ∀ (z : Sym2 V → ℝ),
+      (∀ e ∈ G.edgeSet, RC.Box.activities p e = z e) →
+        RC.Box.total (RC.Box.states G) RC.Box.leftExp RC.Box.rightExp (RC.Box.sign a b c d) p =
+          RC.Box.multiplier p * RC.Box.residual G (p none) z a b c d
+'RC.Box.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Box.critical_witness : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (a b c d : V) (q : ℝ)
+  (z : Sym2 V → ℝ),
+  0 < q →
+    q < 1 →
+      (∀ e ∈ G.edgeSet, 0 < z e) →
+        ¬CorrelationInequality G q z a b c d →
+          ∃ p, RC.Box.Critical G a b c d p ∧ ¬CorrelationInequality G (p none) (RC.Box.activities p) a b c d
+'RC.Box.critical_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Box.fixed_graph_iff : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (a b c d : V),
+  (∀ (q : ℝ) (z : Sym2 V → ℝ), 0 < q → q < 1 → (∀ e ∈ G.edgeSet, 0 < z e) → CorrelationInequality G q z a b c d) ↔
+    ∀ (p : RC.Box.Index V → ℝ),
+      RC.Box.Critical G a b c d p → CorrelationInequality G (p none) (RC.Box.activities p) a b c d
+'RC.Box.fixed_graph_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
