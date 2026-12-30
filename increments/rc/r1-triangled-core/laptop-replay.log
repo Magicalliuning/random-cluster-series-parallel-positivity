@@ -1,0 +1,18 @@
+=== CLEAN REPLAY3 START 2026-12-29T21:34:20Z on DESKTOP-3AICI8F ===
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+R1_ELAPSED=5151.36s R1_MAXRSS=11780388KB
+=== R1 built in 5151s ===
+7f0e29c1728f92a0f8b5f70365b291f8967231617eb140d7585c36ad2993b115  /root/build/rc-r1h1r1-replay/src/OMAReductions/R_random_cluster_connectivity_positive_correlation_R1_H1_R1.lean
+R1H1R1_ELAPSED=1394.54s R1H1R1_MAXRSS=8002880KB
+=== R1.H1.R1 strict built in 1395s ===
+'OMA.R_random_cluster_connectivity_positive_correlation_R1_H1_R1.main' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+=== R1.H1.R1 GUARD PASSED ===
+dfde48099e4dde3c183de73fbdd739b66a46aaf8856976a01ecc4821c579154b  /root/build/rc-r1h1r1-replay/src/OMAReductions/R_random_cluster_connectivity_positive_correlation_R1_H2_R1.lean
+R1H2R1_ELAPSED=3695.20s R1H2R1_MAXRSS=7373632KB
+=== R1.H2.R1 strict built in 3696s ===
+'OMA.R_random_cluster_connectivity_positive_correlation_R1_H2_R1.main' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+=== BOTH R1.H1.R1 AND R1.H2.R1 CLEAN REPLAY PASSED 2026-12-30T00:29:18Z ===
