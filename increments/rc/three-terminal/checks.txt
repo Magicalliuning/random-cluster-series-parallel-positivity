@@ -1,0 +1,142 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+checking HubTriplePay
+78078d49bad8d6f7e1fe37926ac51f885ea43c7b6695bfe5867052adac4adddb  HubTriplePay.lean
+checking HubTripleForm
+168fb86e952801a34acdead0c070c0b1d77195ef17a9fb9ebf3392f9a86ef4d3  HubTripleForm.lean
+checking HubTripleMarginal
+370d2b9ab84e2e30e8c2e6e711c63b94ab6c060ef5b6ae47cddbc0520cbad55e  HubTripleMarginal.lean
+checking HubTripleGlue
+0636af1d898ffa754f5c38ce2207aa2e303f429efc67711499641ce3fcad99a6  HubTripleGlue.lean
+checking HubTripleGraph
+ae41faf25fa807705fc7ddf9a1c9fd0d7356db79357027d4286a577c195a7668  HubTripleGraph.lean
+checking HubContactAudit
+3cf28f56d95336ddf2910b5940391cc4496d27da895af91eba31353fbd69b1e4  HubContactAudit.lean
+@CorrelationInequality : {V : Type u_1} → [Fintype V] → SimpleGraph V → ℝ → (Sym2 V → ℝ) → V → V → V → V → Prop
+'OMA.S_random_cluster_connectivity_positive_correlation.CorrelationInequality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RC.Hub.Triple.closed_pair : ∀ (q : ℝ) (A B : RC.Hub.Law),
+  RC.Hub.phi B (RC.Hub.Triple.closed q A) + RC.Hub.phi A (RC.Hub.Triple.closed q B) =
+    q * RC.Hub.phi A B + RC.Hub.Triple.miss B * A.J + RC.Hub.Triple.miss A * B.J
+'RC.Hub.Triple.closed_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Hub.Triple.closed_gain : ∀ (q : ℝ) (B : RC.Hub.Law), B.dx (RC.Hub.Triple.closed q B) = B.Z * B.J - (1 - q) * B.cov
+'RC.Hub.Triple.closed_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Triple.pair_payment : ∀ {q : ℝ} {A B K T : RC.Hub.Law},
+  K = RC.Hub.Triple.closed q A →
+    T = RC.Hub.Triple.closed q B →
+      0 ≤ q →
+        q ≤ 1 →
+          0 ≤ RC.Hub.phi A B →
+            0 ≤ B.cov →
+              0 < B.Z →
+                0 ≤ RC.Hub.Triple.miss A →
+                  0 ≤ RC.Hub.Triple.miss B →
+                    0 ≤ A.J → RC.Hub.Triple.miss A * B.dx T ≤ (RC.Hub.phi B K + RC.Hub.phi A T) * B.Z
+'RC.Hub.Triple.pair_payment' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Triple.mixed_three : ∀ {A B C K T : RC.Hub.Law},
+  0 < B.Z →
+    0 < C.Z →
+      0 ≤ B.cov →
+        0 ≤ C.cov →
+          0 ≤ B.dx T →
+            0 ≤ C.dx T →
+              ∀ (u : ℝ),
+                -RC.Hub.Triple.miss A ≤ u →
+                  u ≤ RC.Hub.Triple.miss A →
+                    B.dy C = u * T.Z →
+                      RC.Hub.Triple.miss A * B.dx T ≤ (RC.Hub.phi B K + RC.Hub.phi A T) * B.Z →
+                        RC.Hub.Triple.miss A * C.dx T ≤ (RC.Hub.phi C K + RC.Hub.phi A T) * C.Z →
+                          0 ≤ RC.Hub.phi B C + RC.Hub.phi B K + RC.Hub.phi C K + 2 * RC.Hub.phi A T
+'RC.Hub.Triple.mixed_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Triple.triple_faces : ∀ {q : ℝ} {z : ℕ → ℝ},
+  RC.Hub.Eligible q z →
+    RC.Hub.Triple.TripleFaces (RC.Hub.w00 q z) (RC.Hub.w05 q z) (RC.Hub.w09 q z) (RC.Hub.w12 q z) (RC.Hub.w13 q z)
+'RC.Hub.Triple.triple_faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Hub.Triple.three_products : ∀ (a b c d U V W P : ℝ),
+  0 ≤ a →
+    0 ≤ b →
+      0 ≤ c →
+        a + b ≤ d →
+          a + c ≤ d →
+            b + c ≤ d →
+              0 ≤ P → 0 ≤ U + P → 0 ≤ V + P → 0 ≤ W + P → 0 ≤ U + V + W + 2 * P → 0 ≤ a * U + b * V + c * W + d * P
+'RC.Hub.Triple.three_products' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Triple.combine_nonneg : ∀ {n x y k t : ℝ} {A B C K T : RC.Hub.Law},
+  RC.Hub.Triple.Boundary n x y k t →
+    RC.Hub.Triple.TripleFaces A B C K T →
+      K.D = 0 ∧ K.U = 0 → T.D = 0 ∧ T.U = 0 → 0 ≤ (RC.Hub.Triple.combine n x y k t A B C K T).cov
+'RC.Hub.Triple.combine_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Triple.form_nonneg : ∀ {q : ℝ} {z : ℕ → ℝ} {n x y k t : ℝ},
+  RC.Hub.Eligible q z →
+    RC.Hub.Triple.Boundary n x y k t →
+      0 ≤
+        (RC.Hub.Triple.combine n x y k t (RC.Hub.w00 q z) (RC.Hub.w05 q z) (RC.Hub.w09 q z) (RC.Hub.w12 q z)
+            (RC.Hub.w13 q z)).cov
+'RC.Hub.Triple.form_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Triple.sparse_network : ∀ {V : Type u_1} [inst : Finite V] (E : RC.Hub.Ed V) (z : Sym2 V → ℝ) (q : ℝ)
+  (a : RC.Hub.Quad V), Function.Injective a → (∀ (x : V), s(a 1, x) ∉ E) → RC.Hub.Triple.Sparse (RC.Hub.masses E z q a)
+'RC.Hub.Triple.sparse_network' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Triple.boundary_network : ∀ {V : Type u_1} [inst : Finite V] (E : RC.Hub.Ed V) (z : Sym2 V → ℝ) (q : ℝ)
+  (a : RC.Hub.Quad V),
+  Function.Injective a →
+    (∀ (x : V), s(a 1, x) ∉ E) →
+      0 < q →
+        q < 1 →
+          (∀ e ∈ E, 0 ≤ z e) →
+            have m := RC.Hub.masses E z q a;
+            RC.Hub.Triple.Boundary (m 14) (m 7) (m 11) (m 13) (m 5)
+'RC.Hub.Triple.boundary_network' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Hub.Triple.five_columns : RC.Hub.Triple.MatchColumn 14 [] ∧
+  RC.Hub.Triple.MatchColumn 7 [(0, 2)] ∧
+    RC.Hub.Triple.MatchColumn 11 [(0, 3)] ∧
+      RC.Hub.Triple.MatchColumn 13 [(2, 3)] ∧ RC.Hub.Triple.MatchColumn 5 [(0, 2), (0, 3)]
+'RC.Hub.Triple.five_columns' depends on axioms: [propext]
+RC.Hub.Triple.sparse_law : ∀ (q : ℝ) (z : ℕ → ℝ) {w : ℕ → ℝ},
+  RC.Hub.Triple.Sparse w →
+    RC.Hub.w00 q (RC.Hub.glue4 q z w) =
+      RC.Hub.Triple.combine (w 14) (w 7) (w 11) (w 13) (w 5) (RC.Hub.w00 q z) (RC.Hub.w05 q z) (RC.Hub.w09 q z)
+        (RC.Hub.w12 q z) (RC.Hub.w13 q z)
+'RC.Hub.Triple.sparse_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Triple.glue_nonneg : ∀ {q : ℝ} {z w : ℕ → ℝ},
+  RC.Hub.Eligible q z →
+    RC.Hub.Triple.Sparse w →
+      RC.Hub.Triple.Boundary (w 14) (w 7) (w 11) (w 13) (w 5) → 0 ≤ (RC.Hub.w00 q (RC.Hub.glue4 q z w)).cov
+'RC.Hub.Triple.glue_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Triple.graph_law : ∀ {V : Type u_1} [inst : Fintype V] (E F : RC.Hub.Ed V) (z : Sym2 V → ℝ) (q : ℝ)
+  (a : RC.Hub.Quad V),
+  Function.Injective a →
+    Disjoint E F →
+      RC.Hub.Triple.MeetsAtMarks E F a →
+        RC.Hub.Law.scale (q ^ Nat.card V) (RC.Hub.w00 q (RC.Hub.masses (E ∪ F) z q a)) =
+          RC.Hub.w00 q (RC.Hub.glue4 q (RC.Hub.masses E z q a) (RC.Hub.masses F z q a))
+'RC.Hub.Triple.graph_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Triple.attach₁ : ∀ {V : Type u_1} [inst : Fintype V] (E F : RC.Hub.Ed V) (z : Sym2 V → ℝ) (q : ℝ)
+  (a : RC.Hub.Quad V),
+  Function.Injective a →
+    Disjoint E F →
+      RC.Hub.Triple.MeetsAtMarks E F a →
+        (∀ (x : V), s(a 1, x) ∉ F) →
+          0 < q →
+            q < 1 → (∀ e ∈ E ∪ F, 0 ≤ z e) → 0 ≤ (RC.Hub.baseLaw E z q a).cov → 0 ≤ (RC.Hub.baseLaw (E ∪ F) z q a).cov
+'RC.Hub.Triple.attach₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Triple.attach : ∀ {V : Type u_1} [inst : Fintype V] (E F : RC.Hub.Ed V) (z : Sym2 V → ℝ) (q : ℝ)
+  (a : RC.Hub.Quad V),
+  Function.Injective a →
+    Disjoint E F →
+      RC.Hub.Triple.MeetsAtMarks E F a →
+        (∃ i, ∀ (x : V), s(a i, x) ∉ F) →
+          0 < q →
+            q < 1 → (∀ e ∈ E ∪ F, 0 ≤ z e) → 0 ≤ (RC.Hub.baseLaw E z q a).cov → 0 ≤ (RC.Hub.baseLaw (E ∪ F) z q a).cov
+'RC.Hub.Triple.attach' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Triple.attach_graph : ∀ {V : Type u_1} [inst : Fintype V] (G H : SimpleGraph V) (z : Sym2 V → ℝ) (q : ℝ)
+  (a : RC.Hub.Quad V),
+  Function.Injective a →
+    G.edgeFinset ⊆ H.edgeFinset →
+      RC.Hub.Triple.MeetsAtMarks G.edgeFinset (H.edgeFinset \ G.edgeFinset) a →
+        (∃ i, ∀ (x : V), s(a i, x) ∉ H.edgeFinset \ G.edgeFinset) →
+          0 < q →
+            q < 1 →
+              (∀ e ∈ H.edgeSet, 0 < z e) →
+                CorrelationInequality G q z (a 0) (a 1) (a 2) (a 3) →
+                  CorrelationInequality H q z (a 0) (a 1) (a 2) (a 3)
+'RC.Hub.Triple.attach_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
