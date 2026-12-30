@@ -1,0 +1,99 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+checking HubLinkScalar
+9a1d3e24027c23b06756d1e6901b7b682cdf1eaa8ab2e408867a0156ac2eae3d  HubLinkScalar.lean
+checking HubLinkPath
+367c875c2fa9f9ad473c9b4f64b48dcfba71fcf4cae006224e2d161ee3028c02  HubLinkPath.lean
+checking HubLinkRestriction
+7705ed25413303a24ff75205c1ddb0666d4b703d4a8a1eae6c3b05ab46fff4ed  HubLinkRestriction.lean
+checking HubLinkTest
+ba474dcbe2bf167d67a09e93bf80bfeef7c791151687993ffbadd9587a98bf62  HubLinkTest.lean
+checking HubLinkAudit
+45c4292e77ec60d341c0eaf03f4ea6149c3cfe3835934e89cec207faca942ca1  HubLinkAudit.lean
+@CorrelationInequality : {V : Type u_1} → [Fintype V] → SimpleGraph V → ℝ → (Sym2 V → ℝ) → V → V → V → V → Prop
+'OMA.S_random_cluster_connectivity_positive_correlation.CorrelationInequality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RC.Symmetric.objective_identity : ∀ (u : RC.Mirror.Law) (q s t : ℝ),
+  (1 - q) * RC.Box.allowance (u.double q t) s = t ^ 2 * RC.Symmetric.U u q s t
+'RC.Symmetric.objective_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Symmetric.link_derivative : ∀ (u : RC.Mirror.Law) (q s t : ℝ),
+  0 < q →
+    0 < t →
+      HasDerivAt (RC.Symmetric.objective u q s)
+        (2 * t ^ 3 * ((3 - q * t) * RC.Symmetric.U u q s t - (1 + q * t) * (1 + t) * RC.Symmetric.A u q s) /
+          (1 + q * t) ^ 9)
+        t
+'RC.Symmetric.link_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Symmetric.stationary_eq : ∀ {u : RC.Mirror.Law} {q s t : ℝ},
+  0 < q →
+    0 < t →
+      HasDerivAt (RC.Symmetric.objective u q s) 0 t →
+        (3 - q * t) * RC.Symmetric.U u q s t = (1 + q * t) * (1 + t) * RC.Symmetric.A u q s
+'RC.Symmetric.stationary_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Symmetric.link_barrier : ∀ {u : RC.Mirror.Law} {q s t : ℝ},
+  0 < q →
+    q < 1 →
+      0 ≤ s →
+        0 < t →
+          RC.Box.allowance (u.double q t) s < 0 →
+            HasDerivAt (RC.Symmetric.objective u q s) 0 t → 2 < q * t ∧ 2 + 3 * t ≤ q * t * (t + 2)
+'RC.Symmetric.link_barrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Symmetric.tangent_tied : ∀ {V : Type u_1} [inst : Fintype V] (H : SimpleGraph V) (a : RC.Hub.Quad V),
+  RC.Box.Tied (RC.Symmetric.pairing H (a 2) (a 3)) (RC.Symmetric.tangent a)
+'RC.Symmetric.tangent_tied' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Symmetric.damping_formula : ∀ {V : Type u_1} [inst : Fintype V] {a : RC.Hub.Quad V},
+  Function.Injective a →
+    ∀ {p : RC.Box.Index (V ⊕ V) → ℝ},
+      RC.Box.Inside p →
+        ∀ (r z : ℝ),
+          (∀ e ∈ RC.Symmetric.links a, RC.Box.activities (RC.Symmetric.move a p r) e = z) →
+            RC.Box.multiplier (RC.Symmetric.move a p r) = RC.Symmetric.damping a p * (z / (1 + z) ^ 4) ^ 2
+'RC.Symmetric.damping_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Symmetric.agrees : ∀ {V : Type u_1} [inst : Fintype V] (H : SimpleGraph V) (a : RC.Hub.Quad V) (q t : ℝ)
+  (w : Sym2 V → ℝ) {p : RC.Box.Index (V ⊕ V) → ℝ},
+  RC.Box.Inside p →
+    (∀ e ∈ (RC.Mirror.twin H (a 2) (a 3)).edgeSet, RC.Box.activities p e = RC.Mirror.activities H w q t e) →
+      ∀ (r : ℝ),
+        (∀ e ∈ RC.Symmetric.links a, RC.Box.activities (RC.Symmetric.move a p r) e = q * (t * Real.exp r)) ∧
+          ∀ e ∈ (RC.Mirror.twin H (a 2) (a 3)).edgeSet,
+            RC.Box.activities (RC.Symmetric.move a p r) e = RC.Mirror.activities H w q (t * Real.exp r) e
+'RC.Symmetric.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Symmetric.formula : ∀ {V : Type u_1} [inst : Fintype V] (H : SimpleGraph V) (a : RC.Hub.Quad V) (q s t : ℝ)
+  (w : Sym2 V → ℝ) {p : RC.Box.Index (V ⊕ V) → ℝ},
+  Function.Injective a →
+    RC.Box.Inside p →
+      p none = q →
+        (∀ e ∈ (RC.Mirror.twin H (a 2) (a 3)).edgeSet, RC.Box.activities p e = RC.Mirror.activities H w q t e) →
+          ∀ (r : ℝ),
+            (1 - q) * RC.Symmetric.weighted H a s (RC.Symmetric.move a p r) =
+              RC.Symmetric.damping a p * q ^ 2 *
+                RC.Symmetric.objective (RC.Mirror.law H w q (a 0) (a 1) (a 2) (a 3)) q s (t * Real.exp r)
+'RC.Symmetric.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Symmetric.zero_along : ∀ {V : Type u_1} [inst : Fintype V] {H : SimpleGraph V} {a : RC.Hub.Quad V} {q s : ℝ}
+  {p : RC.Box.Index (V ⊕ V) → ℝ},
+  RC.Symmetric.admissible H a q s p → HasDerivAt (fun r => RC.Symmetric.weighted H a s (RC.Symmetric.move a p r)) 0 0
+'RC.Symmetric.zero_along' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Symmetric.scalar_zero : ∀ {V : Type u_1} [inst : Fintype V] {H : SimpleGraph V} {a : RC.Hub.Quad V} {q s t : ℝ}
+  {p : RC.Box.Index (V ⊕ V) → ℝ},
+  Function.Injective a →
+    0 < q →
+      0 < t →
+        RC.Symmetric.admissible H a q s p →
+          ∀ (w : Sym2 V → ℝ),
+            (∀ e ∈ (RC.Mirror.twin H (a 2) (a 3)).edgeSet, RC.Box.activities p e = RC.Mirror.activities H w q t e) →
+              HasDerivAt (RC.Symmetric.objective (RC.Mirror.law H w q (a 0) (a 1) (a 2) (a 3)) q s) 0 t
+'RC.Symmetric.scalar_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Symmetric.link_strict : ∀ {V : Type u_1} [inst : Fintype V] {H : SimpleGraph V} {a : RC.Hub.Quad V} {q s : ℝ}
+  {p : RC.Box.Index (V ⊕ V) → ℝ},
+  0 < q →
+    q < 1 →
+      0 ≤ s →
+        RC.Symmetric.Candidate H a q s p →
+          RC.Box.allowance (RC.Symmetric.eval H a q p) s < 0 →
+            2 < RC.Box.activities p (RC.Mirror.link (a 2)) ∧ 2 < RC.Box.activities p (RC.Mirror.link (a 3))
+'RC.Symmetric.link_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Symmetric.heavy_iff : ∀ (q : ℝ),
+  0 < q → q < 1 → ∀ (s : ℝ), 0 ≤ s → ∀ (N : ℕ), RC.Symmetric.Sign q ↔ RC.Symmetric.Heavy q s N
+'RC.Symmetric.heavy_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Symmetric.original_heavy : Target ↔ ∀ (q : ℝ), 0 < q → q < 1 → ∃ s, 0 ≤ s ∧ ∃ N, RC.Symmetric.Heavy q s N
+'RC.Symmetric.original_heavy' depends on axioms: [propext, Classical.choice, Quot.sound]
