@@ -1,0 +1,141 @@
+import MirrorGraph
+
+/-!
+Component counts across two distinct graphs. The interfaces are
+arbitrary pairs of vertices on opposite sides of a disjoint sum.
+The proof generalizes the one-graph component argument in MirrorCut.
+-/
+noncomputable section
+open Finset
+open scoped Classical
+open OMA.S_random_cluster_connectivity_positive_correlation
+namespace RC.Bridge
+open RC.Mirror (Conf map_conn)
+open Rank
+universe u
+variable {V W : Type u}
+
+def left : Sym2 V ↪ Sym2 (V ⊕ W) := Function.Embedding.inl.sym2Map
+def right : Sym2 W ↪ Sym2 (V ⊕ W) := Function.Embedding.inr.sym2Map
+def link (x : V × W) : Sym2 (V ⊕ W) := s(Sum.inl x.1,Sum.inr x.2)
+def halves (A : Conf V) (B : Conf W) := A.map left ∪ B.map right
+def full (A : Conf V) (B : Conf W) (c d : V × W) := insert (link d) (insert (link c) (halves A B))
+
+@[simp] lemma left_mk (x y : V) : left (W := W) s(x,y) = s(Sum.inl x,Sum.inl y) := rfl
+@[simp] lemma right_mk (x y : W) : right (V := V) s(x,y) = s(Sum.inr x,Sum.inr y) := rfl
+@[simp] lemma link_inj {c d : V × W} : link c = link d ↔ c = d := by simp [link,Prod.ext_iff]
+
+lemma no_links (A : Conf V) (B : Conf W) (x : V × W) : link x ∉ halves A B := by
+  intro h
+  rcases mem_union.mp h with h|h <;> obtain ⟨e,_,he⟩ := mem_map.mp h <;>
+    induction e using Sym2.ind <;> simp [link] at he
+
+lemma disjoint_maps (A : Conf V) (B : Conf W) : Disjoint (A.map left) (B.map right) := by
+  rw [disjoint_left]
+  intro e he hf
+  obtain ⟨i,_,rfl⟩ := mem_map.mp he
+  obtain ⟨j,_,h⟩ := mem_map.mp hf
+  induction i using Sym2.ind
+  induction j using Sym2.ind
+  simp at h
+
+lemma on_halves {A : Conf V} {B : Conf W} {T : Type*} (f : V ⊕ W → T)
+    (hl : ∀ x y, connectivityEvent x y A → f (.inl x) = f (.inl y))
+    (hr : ∀ x y, connectivityEvent x y B → f (.inr x) = f (.inr y)) :
+    ∀ u v, s(u,v) ∈ halves A B → f u = f v := by
+  intro u v h
+  rcases mem_union.mp h with h|h
+  · obtain ⟨e,he,heq⟩ := mem_map.mp h
+    induction e using Sym2.ind with
+    | _ i j =>
+      rcases Sym2.eq_iff.mp (show s(Sum.inl i, Sum.inl j) = s(u,v) from heq) with
+        ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+      · exact hl i j (mem_conn he)
+      · exact (hl i j (mem_conn he)).symm
+  · obtain ⟨e,he,heq⟩ := mem_map.mp h
+    induction e using Sym2.ind with
+    | _ i j =>
+      rcases Sym2.eq_iff.mp (show s(Sum.inr i, Sum.inr j) = s(u,v) from heq) with
+        ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+      · exact hr i j (mem_conn he)
+      · exact (hr i j (mem_conn he)).symm
+
+lemma halves_conn (A : Conf V) (B : Conf W) (u v : V ⊕ W) :
+    let f := Sum.map (spanningGraph A).connectedComponentMk (spanningGraph B).connectedComponentMk
+    f u = f v ↔ connectivityEvent u v (halves A B) := by
+  intro f
+  have hh : ∀ x y, s(x,y) ∈ halves A B → f x = f y :=
+    on_halves f (fun _ _ h => congrArg Sum.inl (SimpleGraph.ConnectedComponent.sound h))
+      (fun _ _ h => congrArg Sum.inr (SimpleGraph.ConnectedComponent.sound h))
+  refine ⟨?_,walk_const f hh⟩
+  cases u <;> cases v <;> simp only [f, Sum.map_inl,Sum.map_inr,Sum.inl.injEq,Sum.inr.injEq,
+    reduceCtorEq, false_implies]
+  · intro h
+    exact map_conn (SimpleGraph.ConnectedComponent.exact h) Function.Embedding.inl subset_union_left
+  · intro h
+    exact map_conn (SimpleGraph.ConnectedComponent.exact h) Function.Embedding.inr subset_union_right
+
+lemma across (A : Conf V) (B : Conf W) (c d : V × W) :
+    connectivityEvent (Sum.inl d.1) (Sum.inr d.2) (insert (link c) (halves A B)) ↔
+      connectivityEvent c.1 d.1 A ∧ connectivityEvent c.2 d.2 B := by
+  constructor
+  · intro h
+    let f : V ⊕ W → (spanningGraph A).ConnectedComponent :=
+      Sum.elim (spanningGraph A).connectedComponentMk (fun _ => (spanningGraph A).connectedComponentMk c.1)
+    let g : V ⊕ W → (spanningGraph B).ConnectedComponent :=
+      Sum.elim (fun _ => (spanningGraph B).connectedComponentMk c.2) (spanningGraph B).connectedComponentMk
+    have hfg {T : Type u} (t : V ⊕ W → T) (ht : t (.inl c.1) = t (.inr c.2))
+        (hl : ∀ x y, connectivityEvent x y A → t (.inl x) = t (.inl y))
+        (hr : ∀ x y, connectivityEvent x y B → t (.inr x) = t (.inr y)) :
+        t (.inl d.1) = t (.inr d.2) := by
+      apply walk_const t _ h
+      intro u v he
+      rcases mem_insert.mp he with he | he
+      · rcases Sym2.eq_iff.mp he with ⟨rfl,rfl⟩ | ⟨rfl,rfl⟩
+        · exact ht
+        · exact ht.symm
+      exact on_halves t hl hr _ _ he
+    exact ⟨SimpleGraph.ConnectedComponent.exact
+      (hfg f rfl (fun _ _ h => SimpleGraph.ConnectedComponent.sound h) (fun _ _ _ => rfl)).symm,
+      SimpleGraph.ConnectedComponent.exact
+      (hfg g rfl (fun _ _ _ => rfl) (fun _ _ h => SimpleGraph.ConnectedComponent.sound h))⟩
+  · rintro ⟨ha,hb⟩
+    have hl := map_conn ha Function.Embedding.inl
+      (B := insert (link c) (halves A B)) (subset_union_left.trans (subset_insert _ _))
+    have hr := map_conn hb Function.Embedding.inr
+      (B := insert (link c) (halves A B)) (subset_union_right.trans (subset_insert _ _))
+    have hc : connectivityEvent (Sum.inl c.1) (Sum.inr c.2) (insert (link c) (halves A B)) :=
+      mem_conn (mem_insert_self _ _)
+    exact hl.symm.trans (hc.trans hr)
+
+variable [Fintype V] [Fintype W]
+lemma k_split (A : Conf V) (B : Conf W) :
+    componentCount (halves A B) = componentCount A + componentCount B := by
+  let : Finite (spanningGraph A).ConnectedComponent := Finite.of_surjective _ (components_onto A)
+  let : Finite (spanningGraph B).ConnectedComponent := Finite.of_surjective _ (components_onto B)
+  refine (count_class (halves A B) (Sum.map (spanningGraph A).connectedComponentMk
+    (spanningGraph B).connectedComponentMk) ?_ (halves_conn A B)).trans Nat.card_sum
+  rintro (i | i)
+  · obtain ⟨x,rfl⟩ := components_onto A i
+    exact ⟨.inl x,rfl⟩
+  · obtain ⟨x,rfl⟩ := components_onto B i
+    exact ⟨.inr x,rfl⟩
+
+lemma k_one (A : Conf V) (B : Conf W) (c : V × W) :
+    componentCount (insert (link c) (halves A B)) + 1 = componentCount A + componentCount B := by
+  have hne : ¬ connectivityEvent (.inl c.1) (.inr c.2) (halves A B) := by
+    intro h; have hm := (halves_conn A B _ _).mpr h; simp at hm
+  have h := count_insert (halves A B) (.inl c.1) (.inr c.2)
+  rw [if_neg hne,k_split] at h
+  exact h
+
+lemma k_full (A : Conf V) (B : Conf W) (c d : V × W) :
+    componentCount (full A B c d) + 2 = componentCount A + componentCount B +
+      if connectivityEvent c.1 d.1 A ∧ connectivityEvent c.2 d.2 B then 1 else 0 := by
+  have h := count_insert (insert (link c) (halves A B)) (.inl d.1) (.inr d.2)
+  rw [across] at h
+  change componentCount (full A B c d) + _ = _ at h
+  have h₁ := k_one A B c
+  split at h <;> rename_i htest <;> simp [htest] <;> omega
+
+end RC.Bridge

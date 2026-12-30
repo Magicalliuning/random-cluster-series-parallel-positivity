@@ -1,0 +1,96 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+checking HubBridgeCut
+319ae24e6ffbc49bb5edf9b60b65b672c7b72467b256a4eb205356b9fde6270b  HubBridgeCut.lean
+checking HubBridgeState
+4b0c7103d947255def7bb26895b8a752f00cc29f4e4d038af8e62e965820a325  HubBridgeState.lean
+checking HubBridgeGraph
+f36388ee32384d16b161f4681546e9bf2db577e0db4877e4adc44cc6a4898316  HubBridgeGraph.lean
+checking HubBridgeLaw
+56b655de03d169c74f47c9d8febba4156c051dc32dea497dfe4b84168405da10  HubBridgeLaw.lean
+checking HubBridgeAudit
+94bdf52ba892483aea8e1b3c37671b77b6b254273d1700d81298d9ad4d867c1e  HubBridgeAudit.lean
+@CorrelationInequality : {V : Type u_1} → [Fintype V] → SimpleGraph V → ℝ → (Sym2 V → ℝ) → V → V → V → V → Prop
+'OMA.S_random_cluster_connectivity_positive_correlation.CorrelationInequality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RC.Bridge.k_split : ∀ {V W : Type u_1} [inst : Fintype V] [inst_1 : Fintype W] (A : RC.Mirror.Conf V)
+  (B : RC.Mirror.Conf W), componentCount (RC.Bridge.halves A B) = componentCount A + componentCount B
+'RC.Bridge.k_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Bridge.k_full : ∀ {V W : Type u_1} [inst : Fintype V] [inst_1 : Fintype W] (A : RC.Mirror.Conf V)
+  (B : RC.Mirror.Conf W) (c d : V × W),
+  componentCount (RC.Bridge.full A B c d) + 2 =
+    componentCount A + componentCount B + if connectivityEvent c.1 d.1 A ∧ connectivityEvent c.2 d.2 B then 1 else 0
+'RC.Bridge.k_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Bridge.hit_l : ∀ {V W : Type u_1} [Fintype V] [Fintype W] (m : RC.Mirror.Mode) (A : RC.Mirror.Conf V)
+  (B : RC.Mirror.Conf W) (a b : V) (c d : V × W),
+  RC.Mirror.hit (Sum.inl a) (Sum.inl b) (RC.Bridge.join m A B c d) =
+    RC.Mirror.hit a b A + RC.Mirror.active m * RC.Mirror.jump a b c.1 d.1 A * RC.Mirror.hit c.2 d.2 B
+'RC.Bridge.hit_l' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Bridge.hit_r : ∀ {V W : Type u_1} [Fintype V] [Fintype W] (m : RC.Mirror.Mode) (A : RC.Mirror.Conf V)
+  (B : RC.Mirror.Conf W) (a b : W) (c d : V × W),
+  RC.Mirror.hit (Sum.inr a) (Sum.inr b) (RC.Bridge.join m A B c d) =
+    RC.Mirror.hit a b B + RC.Mirror.active m * RC.Mirror.jump a b c.2 d.2 B * RC.Mirror.hit c.1 d.1 A
+'RC.Bridge.hit_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Bridge.jump_join : ∀ {V W : Type u_1} [Fintype V] [Fintype W] (m : RC.Mirror.Mode) (A : RC.Mirror.Conf V)
+  (B : RC.Mirror.Conf W) (a b : V) (i j : W) (c d : V × W),
+  RC.Mirror.jump (Sum.inl a) (Sum.inl b) (Sum.inr i) (Sum.inr j) (RC.Bridge.join m A B c d) =
+    RC.Mirror.active m * RC.Mirror.jump a b c.1 d.1 A * RC.Mirror.jump i j c.2 d.2 B
+'RC.Bridge.jump_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Bridge.q_join : ∀ {V W : Type u_1} [inst : Fintype V] [inst_1 : Fintype W] (m : RC.Mirror.Mode)
+  (A : RC.Mirror.Conf V) (B : RC.Mirror.Conf W) (c d : V × W) (q : ℝ),
+  q ^ componentCount (RC.Bridge.join m A B c d) * q ^ RC.Mirror.slots m =
+    q ^ componentCount A * q ^ componentCount B *
+      (1 - (1 - q) * RC.Mirror.active m * RC.Mirror.hit c.1 d.1 A * RC.Mirror.hit c.2 d.2 B)
+'RC.Bridge.q_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Bridge.act_pos : ∀ {V W : Type u_1} [inst : Fintype V] [inst_1 : Fintype W] (G : SimpleGraph V) (H : SimpleGraph W)
+  (z : Sym2 V → ℝ) (w : Sym2 W → ℝ) (q x y : ℝ) (c d : V × W),
+  (∀ e ∈ G.edgeSet, 0 < z e) →
+    (∀ e ∈ H.edgeSet, 0 < w e) →
+      0 < q → 0 < x → 0 < y → ∀ e ∈ (RC.Bridge.network G H c d).edgeSet, 0 < RC.Bridge.activity G H z w q x y c e
+'RC.Bridge.act_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Bridge.wt_join : ∀ {V W : Type u_1} [inst : Fintype V] [inst_1 : Fintype W] (G : SimpleGraph V) (H : SimpleGraph W)
+  (z : Sym2 V → ℝ) (w : Sym2 W → ℝ) (q x y : ℝ) (c d : V × W) {A : RC.Mirror.Conf V} {B : RC.Mirror.Conf W}
+  (m : RC.Mirror.Mode),
+  c ≠ d →
+    A ⊆ G.edgeFinset →
+      B ⊆ H.edgeFinset →
+        weight q (RC.Bridge.activity G H z w q x y c) (RC.Bridge.join m A B c d) =
+          weight q z A * weight q w B * RC.Bridge.linkFactor m x y *
+            (1 - (1 - q) * RC.Mirror.active m * RC.Mirror.hit c.1 d.1 A * RC.Mirror.hit c.2 d.2 B)
+'RC.Bridge.wt_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Bridge.sum_join : ∀ {V W : Type u_1} [inst : Fintype V] [inst_1 : Fintype W] (G : SimpleGraph V) (H : SimpleGraph W)
+  (c d : V × W),
+  c ≠ d →
+    ∀ (F : RC.Mirror.Conf (V ⊕ W) → ℝ),
+      ∑ T ∈ (RC.Bridge.network G H c d).edgeFinset.powerset, F T =
+        ∑ A ∈ G.edgeFinset.powerset,
+          ∑ B ∈ H.edgeFinset.powerset,
+            (F (RC.Bridge.join RC.Mirror.Mode.zero A B c d) + F (RC.Bridge.join RC.Mirror.Mode.fst A B c d) +
+              (F (RC.Bridge.join RC.Mirror.Mode.snd A B c d) + F (RC.Bridge.join RC.Mirror.Mode.both A B c d)))
+'RC.Bridge.sum_join' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Bridge.diagonal : ∀ (u : RC.Mirror.Law) (q x : ℝ), RC.Bridge.compose u u q x x = u.double q x
+'RC.Bridge.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Bridge.transfer : ∀ (u v : RC.Mirror.Law) (q x y : ℝ),
+  (RC.Bridge.compose u v q x y).transfer q = (1 + x) * (1 + y) * (x * y) * (u.transfer q * v.transfer q)
+'RC.Bridge.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Bridge.covariance : ∀ (u v : RC.Mirror.Law) (q x y : ℝ),
+  (RC.Bridge.compose u v q x y).cov =
+    (1 + x) * (1 + y) * (x * y) * (u.J * u.Z * v.cov + v.J * v.Z * u.cov - (1 - q) * u.cov * v.cov) -
+      (x * y) ^ 2 * (u.J * v.J) * (u.S * v.S)
+'RC.Bridge.covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Bridge.law_network : ∀ {V W : Type u_1} [inst : Fintype V] [inst_1 : Fintype W] (G : SimpleGraph V)
+  (H : SimpleGraph W) (z : Sym2 V → ℝ) (w : Sym2 W → ℝ) (q x y : ℝ) (a b : V) (i j : W) (c d : V × W),
+  c ≠ d →
+    RC.Mirror.law (RC.Bridge.network G H c d) (RC.Bridge.activity G H z w q x y c) q (Sum.inl a) (Sum.inl b) (Sum.inr i)
+        (Sum.inr j) =
+      RC.Bridge.compose (RC.Mirror.law G z q a b c.1 d.1) (RC.Mirror.law H w q i j c.2 d.2) q x y
+'RC.Bridge.law_network' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Bridge.size : ∀ (p r : RC.Mirror.Panel) {q x y : ℝ} (hq : 0 < q) (hx : 0 < x) (hy : 0 < y),
+  (RC.Bridge.connect p r hq hx hy).n = p.n + r.n
+'RC.Bridge.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Bridge.read_connect : ∀ (p r : RC.Mirror.Panel) {q x y : ℝ} (hq : 0 < q) (hx : 0 < x) (hy : 0 < y),
+  (RC.Bridge.connect p r hq hx hy).read q = RC.Bridge.compose (p.read q) (r.read q) q x y
+'RC.Bridge.read_connect' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Bridge.uses : ∀ (p r : RC.Mirror.Panel) {q x y : ℝ} (hq : 0 < q) (hx : 0 < x) (hy : 0 < y) {K : Finset ℝ},
+  q * x ∈ K → q * y ∈ K → p.Uses K → r.Uses K → (RC.Bridge.connect p r hq hx hy).Uses K
+'RC.Bridge.uses' depends on axioms: [propext, Classical.choice, Quot.sound]
