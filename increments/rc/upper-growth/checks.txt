@@ -1,0 +1,180 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+checking HubAdverse
+03988df537197b02a4c23f75a20a6e38077ee22c41c48927c5c72884f3f06a2e  HubAdverse.lean
+checking HubAdverseGraph
+f577dfac6b632ce995f806017cba38b94de19be6ab124abcaa54ed34f6c9c37f  HubAdverseGraph.lean
+checking HubTemper
+757547d559adfd09e57f6995ddcfbf5e934749c9cee6939c5157ff3feb173545  HubTemper.lean
+checking HubAdversePair
+39b4aa258d9e1f2078762079cd8518b2f58a0243a14f3b3e3db3d9af31216419  HubAdversePair.lean
+checking HubAdverseTest
+a52d475f62f593aedd4bfd8124e73a6afa4458bac32a414cbfa66be66f392506  HubAdverseTest.lean
+checking HubAdverseAudit
+5829909db7d21d984204b995489779911a43ec4df6ba34a8cca53a2fbe4a23a8  HubAdverseAudit.lean
+@CorrelationInequality : {V : Type u_1} → [Fintype V] → SimpleGraph V → ℝ → (Sym2 V → ℝ) → V → V → V → V → Prop
+'OMA.S_random_cluster_connectivity_positive_correlation.CorrelationInequality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def RC.Adverse.Exact.{u} : ℝ → Prop :=
+fun q => ∀ (p : RC.Mirror.Panel), p.Good q
+def RC.Adverse.UpperCap.{u} : ℝ → Prop :=
+fun q =>
+  ∀ (K : Finset ℝ),
+    ∃ C, 0 < C ∧ ∀ (p : RC.Mirror.Panel), p.Uses K → RC.Adverse.Equal p q → (p.read q).cov ≤ C * RC.Adverse.pivot p q
+def RC.Adverse.UpperGrowth.{u} : ℝ → Prop :=
+fun q =>
+  ∀ (K : Finset ℝ) (r : ℝ),
+    1 < r →
+      ∃ N,
+        ∀ (p : RC.Mirror.Panel),
+          p.Uses K → RC.Adverse.Equal p q → N ≤ p.n → -RC.Adverse.flow p q ≤ r ^ p.n * RC.Adverse.pivot p q
+def RC.Adverse.Equal.{u} : RC.Mirror.Panel → ℝ → Prop :=
+fun p q => (p.read q).P = (p.read q).S
+def RC.Adverse.flow.{u} : RC.Mirror.Panel → ℝ → ℝ :=
+fun p q => (p.read q).transfer q
+def RC.Adverse.pivot.{u} : RC.Mirror.Panel → ℝ → ℝ :=
+fun p q => (p.read q).J * (p.read q).Z
+@RC.Adverse.unpin_one : ∀ {V : Type u_1} [inst : Fintype V] {E I : RC.Hub.Ed V} {q : ℝ} {z : Sym2 V → ℝ}
+  {X : RC.Hub.Event V} {e f : Sym2 V},
+  f ∉ E →
+    (∀ i ∈ E, 0 < z i) →
+      RC.Adverse.Decrease E (insert f I) q z e X →
+        ∃ w, (∀ i ∈ insert f E, 0 < w i) ∧ (∀ i ∈ E, w i = z i) ∧ RC.Adverse.Decrease (insert f E) I q w e X
+'RC.Adverse.unpin_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Adverse.unpin : ∀ {V : Type u_1} [inst : Fintype V] {E I : RC.Hub.Ed V} {q : ℝ} {z : Sym2 V → ℝ}
+  {X : RC.Hub.Event V} {e : Sym2 V},
+  Disjoint E I →
+    (∀ i ∈ E, 0 < z i) →
+      RC.Adverse.Decrease E I q z e X →
+        ∃ w, (∀ i ∈ E ∪ I, 0 < w i) ∧ (∀ i ∈ E, w i = z i) ∧ RC.Adverse.Decrease (E ∪ I) ∅ q w e X
+'RC.Adverse.unpin' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Adverse.exit_exists : ∀ {V : Type u_1} [inst : Fintype V] {E I : RC.Hub.Ed V} {q : ℝ} {z : Sym2 V → ℝ}
+  {X : RC.Hub.Event V} (a b : V),
+  0 < q →
+    (∀ i ∈ E, 0 < z i) →
+      ¬RC.Relative.good E I (connectivityEvent a b) X q z →
+        RC.Relative.Up X → ∃ e ∈ E, ∃ u v, e = s(u, v) ∧ connectivityEvent a u I
+'RC.Adverse.exit_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Adverse.descend : ∀ {V : Type u_1} [inst : Fintype V] {E I : RC.Hub.Ed V} {q : ℝ} {z : Sym2 V → ℝ}
+  {X : RC.Hub.Event V},
+  0 < q →
+    q < 1 →
+      Disjoint E I →
+        (∀ i ∈ E, 0 < z i) →
+          ∀ (a b : V),
+            RC.Relative.Up X →
+              ¬RC.Relative.good E I (connectivityEvent a b) X q z →
+                ∃ K J f, Disjoint K J ∧ K ⊆ E ∧ f ∈ E ∧ f ∉ K ∪ J ∧ K ∪ J ⊆ E ∪ I ∧ RC.Adverse.Decrease K J q z f X
+'RC.Adverse.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Adverse.separate : ∀ {V : Type u_1} [inst : Fintype V] {q : ℝ} {z : Sym2 V → ℝ} {E I : RC.Hub.Ed V},
+  0 < q →
+    q < 1 →
+      (∀ i ∈ E, 0 < z i) →
+        ∀ (u v c d : V), RC.Adverse.Decrease E I q z s(u, v) (connectivityEvent c d) → u ≠ c ∧ u ≠ d ∧ v ≠ c ∧ v ≠ d
+'RC.Adverse.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Adverse.transfer_neg : ∀ {V : Type u_1} [inst : Fintype V] {q : ℝ} {z : Sym2 V → ℝ} (G : SimpleGraph V),
+  0 < q →
+    ∀ (u v c d : V),
+      RC.Adverse.Decrease G.edgeFinset ∅ q z s(u, v) (connectivityEvent c d) →
+        (RC.Mirror.law G z q u v c d).transfer q < 0
+'RC.Adverse.transfer_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Adverse.proper_subgraph : ∀ {V : Type u_1} [inst : Fintype V] {q : ℝ} {z : Sym2 V → ℝ} (G : SimpleGraph V)
+  (a b c d : V),
+  c ≠ d →
+    0 < q →
+      q < 1 →
+        (∀ i ∈ G.edgeSet, 0 < z i) →
+          ¬CorrelationInequality G q z a b c d →
+            ∃ u v H w,
+              u ≠ v ∧
+                u ≠ c ∧
+                  u ≠ d ∧
+                    v ≠ c ∧
+                      v ≠ d ∧
+                        c ≠ d ∧
+                          s(u, v) ∈ G.edgeFinset ∧
+                            s(u, v) ∉ H.edgeFinset ∧
+                              H ≤ G ∧ (∀ i ∈ H.edgeSet, 0 < w i) ∧ (RC.Mirror.law H w q u v c d).transfer q < 0
+'RC.Adverse.proper_subgraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Adverse.from_bad : ∀ {q : ℝ} (p : RC.Mirror.Panel),
+  0 < q → q < 1 → ¬p.Good q → ∃ v, v.n = p.n ∧ (v.read q).transfer q < 0
+'RC.Adverse.from_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Adverse.blank_graph : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V),
+  G = ⊥ → ∀ (q : ℝ) (a b : V), a ≠ b → RC.Mirror.law G (fun x => 1) q a b a b = RC.Adverse.blank (q ^ componentCount ∅)
+'RC.Adverse.blank_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Adverse.thin_transfer : ∀ (u : RC.Mirror.Law) (q g t : ℝ),
+  (RC.Adverse.thin u g t).transfer q = 2 * (1 + t) * t * g ^ 2 * u.transfer q
+'RC.Adverse.thin_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Adverse.read_extend : ∀ (p : RC.Mirror.Panel) {q t : ℝ} (hq : 0 < q) (ht : 0 < t),
+  (RC.Adverse.extend p hq ht).read q = RC.Adverse.thin (p.read q) (RC.Adverse.mass0 q) t
+'RC.Adverse.read_extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Adverse.extend_neg : ∀ (p : RC.Mirror.Panel) {q t : ℝ} (hq : 0 < q) (ht : 0 < t),
+  (p.read q).transfer q < 0 → ((RC.Adverse.extend p hq ht).read q).transfer q < 0
+'RC.Adverse.extend_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Adverse.positive_tests : ∀ (p : RC.Mirror.Panel) {q : ℝ},
+  0 < q → q < 1 → (p.read q).transfer q < 0 → 0 < (p.read q).P ∧ 0 < (p.read q).S
+'RC.Adverse.positive_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Adverse.balance_negative : ∀ (p : RC.Mirror.Panel) {q : ℝ},
+  0 < q → q < 1 → (p.read q).transfer q < 0 → ∃ w, (w.read q).P = (w.read q).S ∧ (w.read q).transfer q < 0
+'RC.Adverse.balance_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Adverse.pair_flow : ∀ (p v : RC.Mirror.Panel) {q : ℝ} (hq : 0 < q),
+  RC.Adverse.flow (RC.Adverse.pair p v hq) q = 4 * RC.Adverse.flow p q * RC.Adverse.flow v q
+'RC.Adverse.pair_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Adverse.pair_pivot : ∀ (p v : RC.Mirror.Panel) {q : ℝ} (hq : 0 < q),
+  q < 1 → RC.Adverse.pivot (RC.Adverse.pair p v hq) q ≤ 4 * RC.Adverse.pivot p q * RC.Adverse.pivot v q
+'RC.Adverse.pair_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Adverse.flank_size : ∀ (p v : RC.Mirror.Panel) {q : ℝ} (hq : 0 < q), (RC.Adverse.flank p v hq).n = 2 * p.n + v.n
+'RC.Adverse.flank_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Adverse.flank_equal : ∀ (p v : RC.Mirror.Panel) {q : ℝ} (hq : 0 < q),
+  RC.Adverse.Equal v q → RC.Adverse.Equal (RC.Adverse.flank p v hq) q
+'RC.Adverse.flank_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Adverse.flank_flow : ∀ (p v : RC.Mirror.Panel) {q : ℝ} (hq : 0 < q),
+  RC.Adverse.flow (RC.Adverse.flank p v hq) q = 16 * RC.Adverse.flow p q ^ 2 * RC.Adverse.flow v q
+'RC.Adverse.flank_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Adverse.flank_pivot : ∀ (p v : RC.Mirror.Panel) {q : ℝ} (hq : 0 < q),
+  q < 1 → RC.Adverse.pivot (RC.Adverse.flank p v hq) q ≤ 16 * RC.Adverse.pivot p q ^ 2 * RC.Adverse.pivot v q
+'RC.Adverse.flank_pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Adverse.flank_uses : ∀ (p v : RC.Mirror.Panel) {q : ℝ} (hq : 0 < q) {K : Finset ℝ},
+  q ∈ K → p.Uses K → v.Uses K → (RC.Adverse.flank p v hq).Uses K
+'RC.Adverse.flank_uses' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Adverse.absorb : ∀ {r s a : ℝ},
+  1 < s → s < r → 0 < a → ∀ (m : ℕ) (b : ℝ), ∃ N, ∀ n ≥ N, s ^ (2 * n + m) * b ≤ r ^ (2 * n) * a
+'RC.Adverse.absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Adverse.propagate : ∀ (p v : RC.Mirror.Panel) {q : ℝ} (hq : 0 < q),
+  q < 1 →
+    ∀ {r s : ℝ},
+      0 < s →
+        0 < r →
+          RC.Adverse.flow v q < 0 →
+            p.Beats q r →
+              s ^ (2 * p.n + v.n) * RC.Adverse.pivot v q ≤ r ^ (2 * p.n) * -RC.Adverse.flow v q →
+                s ^ (RC.Adverse.flank p v hq).n * RC.Adverse.pivot (RC.Adverse.flank p v hq) q <
+                  -RC.Adverse.flow (RC.Adverse.flank p v hq) q
+'RC.Adverse.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Adverse.mirror_failure : ∀ {q : ℝ} (hq : 0 < q),
+  q < 1 →
+    ∀ (p : RC.Mirror.Panel), 2 * RC.Adverse.pivot p q < (1 - q) * (p.read q).cov → ¬(RC.Adverse.pair p p hq).Good q
+'RC.Adverse.mirror_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Adverse.necessary : ∀ {q : ℝ},
+  0 < q → q < 1 → RC.Adverse.Exact q → ∀ (p : RC.Mirror.Panel), (1 - q) * (p.read q).cov ≤ 2 * RC.Adverse.pivot p q
+'RC.Adverse.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Adverse.cap_of_exact : ∀ {q : ℝ}, 0 < q → q < 1 → RC.Adverse.Exact q → RC.Adverse.UpperCap q
+'RC.Adverse.cap_of_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Adverse.growth_of_cap : ∀ {q : ℝ}, q < 1 → RC.Adverse.UpperCap q → 0 < q → RC.Adverse.UpperGrowth q
+'RC.Adverse.growth_of_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Adverse.exponential_upper : ∀ {q : ℝ},
+  0 < q →
+    q < 1 →
+      ∀ (p : RC.Mirror.Panel),
+        ¬p.Good q →
+          ∃ K s,
+            1 < s ∧
+              ∀ (N : ℕ),
+                ∃ w, w.Uses K ∧ RC.Adverse.Equal w q ∧ N ≤ w.n ∧ s ^ w.n * RC.Adverse.pivot w q < -RC.Adverse.flow w q
+'RC.Adverse.exponential_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Adverse.growth_iff : ∀ {q : ℝ}, 0 < q → q < 1 → (RC.Adverse.Exact q ↔ RC.Adverse.UpperGrowth q)
+'RC.Adverse.growth_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Adverse.fixed_iff : ∀ {q : ℝ}, 0 < q → q < 1 → (RC.Adverse.Exact q ↔ RC.Adverse.UpperCap q)
+'RC.Adverse.fixed_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Adverse.original_iff : Target ↔ ∀ (q : ℝ), 0 < q → q < 1 → RC.Adverse.UpperCap q
+'RC.Adverse.original_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
