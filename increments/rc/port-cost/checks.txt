@@ -1,0 +1,42 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+checking HubPortPin
+6865a3ca3c470e278ae6c1dddafe652bc972354f224427c20de422398ba03bec  HubPortPin.lean
+checking HubPortFinite
+7f0d0415c3b848c946ce3dc6202229c9f69efe1ebbc8dfe4fcb6703ef63a6afe  HubPortFinite.lean
+checking HubCostAudit
+1f40588be2c9b41c9e9fe36228a3171edc5c872b2e35e07eee7756ea00b4b177  HubCostAudit.lean
+@CorrelationInequality : {V : Type u_1} → [Fintype V] → SimpleGraph V → ℝ → (Sym2 V → ℝ) → V → V → V → V → Prop
+'OMA.S_random_cluster_connectivity_positive_correlation.CorrelationInequality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RC.PivotalSize.count_change : ∀ {V : Type} [inst : Fintype V] (E : Finset (Sym2 V)) (e : Sym2 V),
+  componentCount E ≤ componentCount (insert e E) + 1
+'RC.PivotalSize.count_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.PivotalSize.close_one : ∀ {V : Type} [inst : Fintype V] (G : SimpleGraph V) {q w : ℝ},
+  0 < q →
+    q ≤ 1 →
+      0 < w →
+        ∀ (e : Sym2 V) (P : Finset (Sym2 V) → Prop),
+          (∀ (A : Finset (Sym2 V)), P A → P (A.erase e)) →
+            partitionSum G q (fun x => w) P ≤ (1 + w / q) * partitionSum G q (fun x => w) fun A => e ∉ A ∧ P A
+'RC.PivotalSize.close_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.PivotalSize.close_many : ∀ {V : Type} [inst : Fintype V] (G : SimpleGraph V) {q w : ℝ},
+  0 < q →
+    q ≤ 1 →
+      0 < w →
+        ∀ (S R : Finset (Sym2 V)),
+          Disjoint S R →
+            (partitionSum G q (fun x => w) fun A => R ⊆ A) ≤
+              (1 + w / q) ^ S.card * partitionSum G q (fun x => w) fun A => Disjoint S A ∧ R ⊆ A
+'RC.PivotalSize.close_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.PivotalSize.seen : ∀ {V : Type} {R : Finset (Sym2 V)} {c u : V},
+  connectivityEvent c u R → u ∈ insert c (R.biUnion Sym2.toFinset)
+'RC.PivotalSize.seen' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.PivotalSize.support : ∀ {V : Type} [inst : Fintype V] (G : SimpleGraph V),
+  (∀ (u : V), Nat.card { x // G.Adj u x } ≤ 4) →
+    ∀ (c d : V) (R : Finset (Sym2 V)),
+      ¬connectivityEvent c d R →
+        ∃ S, Disjoint S R ∧ S.card ≤ 8 * (R.card + 1) ∧ ∀ A ⊆ G.edgeFinset, Disjoint S A → ¬connectivityEvent c d A
+'RC.PivotalSize.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.PivotalSize.small_support : OMA.R_random_cluster_connectivity_positive_correlation_R3_H3_R1_H2_R1.H1
+'RC.PivotalSize.small_support' depends on axioms: [propext, Classical.choice, Quot.sound]
