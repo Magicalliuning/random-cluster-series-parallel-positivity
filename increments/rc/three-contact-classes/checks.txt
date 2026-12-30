@@ -1,0 +1,59 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+checking HubTripleSparse
+83e915357b6f70941245a97777fba5d16ca2ad4334653c9786b185da538d9ac1  HubTripleSparse.lean
+checking HubApex
+5c0f34b95700c523cae84fd8457f81f245e7a4d70408d4edc3bdadbcac2aa7ae  HubApex.lean
+checking HubSparseContactAudit
+9a23076dd75073d1d98491e013248731cca355601d51871104f50d048575fe00  HubSparseContactAudit.lean
+@CorrelationInequality : {V : Type u_1} → [Fintype V] → SimpleGraph V → ℝ → (Sym2 V → ℝ) → V → V → V → V → Prop
+'OMA.S_random_cluster_connectivity_positive_correlation.CorrelationInequality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RC.Hub.Triple.no_triple_after : ∀ {V : Type u_1} {E : RC.Hub.Ed V} {a : RC.Hub.Quad V},
+  RC.Hub.Triple.SparseInterior E a → ∀ (u : V), ¬RC.Hub.Support.InternalTriple (RC.Hub.Triple.reduced E a) a u
+'RC.Hub.Triple.no_triple_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Triple.sparse_interior_cov : ∀ {V : Type u_1} [inst : Fintype V] (E : RC.Hub.Ed V) (z : Sym2 V → ℝ) (q : ℝ)
+  (a : RC.Hub.Quad V),
+  Function.Injective a →
+    0 < q →
+      q < 1 →
+        (∀ (x : V), s(x, x) ∉ E) →
+          (∀ e ∈ E, 0 ≤ z e) → RC.Hub.Triple.SparseInterior E a → 0 ≤ (RC.Hub.baseLaw E z q a).cov
+'RC.Hub.Triple.sparse_interior_cov' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Triple.sparse_interior_correlation : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (z : Sym2 V → ℝ)
+  (q : ℝ) (a : RC.Hub.Quad V),
+  Function.Injective a →
+    0 < q →
+      q < 1 →
+        (∀ e ∈ G.edgeSet, 0 < z e) →
+          RC.Hub.Triple.SparseInterior G.edgeFinset a → CorrelationInequality G q z (a 0) (a 1) (a 2) (a 3)
+'RC.Hub.Triple.sparse_interior_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Triple.apex : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (z : Sym2 V → ℝ) (q : ℝ)
+  (a : RC.Hub.Quad V),
+  Function.Injective a →
+    0 < q →
+      q < 1 →
+        (∀ e ∈ G.edgeSet, 0 < z e) →
+          ∀ (v : V),
+            RC.Hub.Unmarked a v →
+              (∀ (x : V), s(a 3, x) ∈ G.edgeFinset → RC.Hub.Unmarked a x → x = v) →
+                RC.Hub.Triple.SparseInterior (RC.Hub.trim (RC.Hub.Support.removeDirect G.edgeFinset a) (a 3))
+                    ![a 0, a 1, a 2, v] →
+                  CorrelationInequality G q z (a 0) (a 1) (a 2) (a 3)
+'RC.Hub.Triple.apex' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Triple.apex_cover : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (z : Sym2 V → ℝ) (q : ℝ)
+  (a : RC.Hub.Quad V),
+  Function.Injective a →
+    0 < q →
+      q < 1 →
+        (∀ e ∈ G.edgeSet, 0 < z e) →
+          ∀ (v : V),
+            RC.Hub.Unmarked a v →
+              (∀ (x : V), s(a 3, x) ∈ G.edgeFinset → RC.Hub.Unmarked a x → x = v) →
+                (∀ (x y : V), s(x, y) ∈ G.edgeFinset → RC.Hub.Unmarked a x → RC.Hub.Unmarked a y → x = v ∨ y = v) →
+                  CorrelationInequality G q z (a 0) (a 1) (a 2) (a 3)
+'RC.Hub.Triple.apex_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Hub.Triple.guo_connections : ∀ (G : SimpleGraph (Fin 8)),
+  G.edgeFinset ⊆ RC.Hub.Triple.guoEdges →
+    ∀ (z : Sym2 (Fin 8) → ℝ) (q : ℝ), 0 < q → q < 1 → (∀ e ∈ G.edgeSet, 0 < z e) → CorrelationInequality G q z 0 1 7 6
+'RC.Hub.Triple.guo_connections' depends on axioms: [propext, Classical.choice, Quot.sound]
