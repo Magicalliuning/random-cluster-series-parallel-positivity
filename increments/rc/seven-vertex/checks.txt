@@ -1,0 +1,211 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+checking HubSevenKernel
+e542029df374da49418269c3f78d8fc7c0fb91bd07971a4b231e7b1328f52298  HubSevenKernel.lean
+checking HubSevenScan
+2b2a7b313287da747a1388d854467992257da65fe580e0eeb34cc48c5200f7e9  HubSevenScan.lean
+checking HubSevenBits
+ee002591537e82067024553bc3bff399cdf05e1273d9501c591dde788e1de0a3  HubSevenBits.lean
+checking HubSevenMasks
+61b078f4bf2c03bedd4d622b7f69e8f30247d7371cf62b50c1ca43ab55ab55fd  HubSevenMasks.lean
+checking HubSevenReduce
+eae725c607146e8dcb990bb87cb7ac5ac8d5b8ba1787ee85acbdb3f2bc303c26  HubSevenReduce.lean
+checking HubSevenArithmetic
+5cde2c706d11a740bb8079f5bb1df646fd0a3d017248a109f48050dd288e28a1  HubSevenArithmetic.lean
+checking HubSevenLeaf
+7163a4a6be56c4b346fe80988ada609ce331a85fceba24914b68fe4217b8b8c8  HubSevenLeaf.lean
+checking HubSevenDfs4
+e1a28dec4e1ef914a7692f623ac09271f9f96f0caf91cc8b57148f18cba6a398  HubSevenDfs4.lean
+checking HubSevenDfs3
+b26639f406691530b5df3a960c36268ccd4c470156b7e99a543da043f296053a  HubSevenDfs3.lean
+checking HubSevenSound
+d9fe3f196537124de1fedc68b629dd2a0e816d6061d9d1a0d8d2e79a60ca8bb2  HubSevenSound.lean
+checking HubSevenOrbitsG0
+57501d8b889113e9206307fb52c39cc57260b83a21bcc32507fe69a835bd1eb7  HubSevenOrbitsG0.lean
+checking HubSevenOrbitsK6A
+76c4002fe9463a94854ee3bd244b433c00fac3205c47d8dfb5e85953651068e0  HubSevenOrbitsK6A.lean
+checking HubSevenOrbitsK6B
+9bf209c7cec5f68c6128b501f83d94014bc2c7436a003e825a68f4875047fbcb  HubSevenOrbitsK6B.lean
+checking HubSevenScanSmall
+9791868117b6ec688345eb70bcff24d25e25bd80673c19bf70d53ef13b367551  HubSevenScanSmall.lean
+checking HubSevenScanK6A
+76cedac8d6d094807f45212245d917ee7492986423ed5bd48c7c2024a78212a9  HubSevenScanK6A.lean
+checking HubSevenScanK6B
+b8504d8f2e5985a078b41daee81f40675e47d35742688b231b18683b89bbb044  HubSevenScanK6B.lean
+checking HubSevenScanG0A
+2e95f85d5c1028570089aeb82f8d802400c7a35a0cb09cd2fbff02ba2166c3f5  HubSevenScanG0A.lean
+checking HubSevenScanG0B
+7b1a93846b57dd7bef599580154e13a13d412e6fa876fd89bb5ee9468f377de1  HubSevenScanG0B.lean
+checking HubSevenCover
+b14e2c46537b10bd22b4ed9542389463827a928e5cb9e07209e5f6aa3abdeb8d  HubSevenCover.lean
+checking HubSevenIndex
+63373edf24fe6616033c6c7e6fdd80094f38b1024b081565658ca2320d3321fa  HubSevenIndex.lean
+checking HubSevenThree
+a3599431eadad5048bd1a0de025515b704f9c577ecdb5be08888b7bd592bb8ed  HubSevenThree.lean
+checking HubSevenSix
+a12df083aad81697d581e7f8da77ac3bd885502d29076ce45e6ad34066621eae  HubSevenSix.lean
+checking HubSevenCanon
+2e76babc43fe30319f3f7b299bcf37466a8060015f3a5a02885d4f87fa166e7b  HubSevenCanon.lean
+checking HubSevenLists
+991caf8bce74844ce4275ee4e59342cba3db9852cc924cc1acc5b9cddb7009af  HubSevenLists.lean
+checking HubSevenVertex
+b4f041788e4d940a09871b1250e61384106e409d7058b88b72ca48f7b8d0a4da  HubSevenVertex.lean
+checking HubSevenAudit
+b5652b8245b4ec0e325225cf37e44097411809905ea0f2710fb0e78ce56a68e8  HubSevenAudit.lean
+@CorrelationInequality : {V : Type u_1} → [Fintype V] → SimpleGraph V → ℝ → (Sym2 V → ℝ) → V → V → V → V → Prop
+'OMA.S_random_cluster_connectivity_positive_correlation.CorrelationInequality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+RC.Hub.Seven.dfs4_spec : ∀ (es : List (Fin 7 × Fin 7)) (A B : RC.Hub.Ed (Fin 7))
+  (a0 a1 a2 a3 a4 a5 a6 accA b0 b1 b2 b3 b4 b5 b6 accB : ℕ) (f : ℕ → ℤ),
+  RC.Hub.Seven.ValidColor7 A a0 a1 a2 a3 a4 a5 a6 accA →
+    RC.Hub.Seven.ValidColor7 B b0 b1 b2 b3 b4 b5 b6 accB →
+      (∀ k < 15, |f k| + 2 ^ es.length < 32768) →
+        RC.Hub.Seven.dfs4 (List.map (fun p => (↑p.1, ↑p.2)) es) a0 a1 a2 a3 a4 a5 a6 accA b0 b1 b2 b3 b4 b5 b6 accB
+            (RC.Hub.Seven.packPoly f) =
+          RC.Hub.Seven.packPoly fun k => f k + RC.Hub.Seven.C_acc 0 1 2 3 k es A B
+'RC.Hub.Seven.dfs4_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Hub.Seven.dfs3_spec : ∀ (es : List (Fin 5 × Fin 5)) (A B : RC.Hub.Ed (Fin 5))
+  (a0 a1 a2 a3 a4 accA b0 b1 b2 b3 b4 accB : ℕ) (f : ℕ → ℤ),
+  RC.Hub.Seven.ValidColor5 A a0 a1 a2 a3 a4 accA →
+    RC.Hub.Seven.ValidColor5 B b0 b1 b2 b3 b4 accB →
+      (∀ k < 15, |f k| + 2 ^ es.length < 32768) →
+        RC.Hub.Seven.dfs3 (List.map (fun p => (↑p.1, ↑p.2)) es) a0 a1 a2 a3 a4 accA b0 b1 b2 b3 b4 accB
+            (RC.Hub.Seven.packPoly f) =
+          RC.Hub.Seven.packPoly fun k => f k + RC.Hub.Seven.C_acc 0 1 0 2 k es A B
+'RC.Hub.Seven.dfs3_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Hub.Seven.check4_sound : ∀ (es : List (Fin 7 × Fin 7)),
+  es.length ≤ 15 →
+    (∀ p ∈ es, p.1 ≠ p.2) →
+      RC.Hub.Seven.check4 (List.map (fun p => (↑p.1, ↑p.2)) es) = true → ∀ (k : ℕ), 0 ≤ RC.Hub.Seven.C_list 0 1 2 3 es k
+'RC.Hub.Seven.check4_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Hub.Seven.check3_sound : ∀ (es : List (Fin 5 × Fin 5)),
+  es.length ≤ 10 →
+    (∀ p ∈ es, p.1 ≠ p.2) →
+      RC.Hub.Seven.check3 (List.map (fun p => (↑p.1, ↑p.2)) es) = true → ∀ (k : ℕ), 0 ≤ RC.Hub.Seven.C_list 0 1 0 2 es k
+'RC.Hub.Seven.check3_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Hub.Seven.scanCanon_mem : ∀ (degOk reachOk : ℕ → Bool) (eps : List (List ℕ)) (count lo : ℕ) (orbs : List ℕ),
+  RC.Hub.Seven.scanCanon degOk reachOk eps lo count orbs = true →
+    ∀ (m : ℕ),
+      lo ≤ m → m < lo + count → degOk m = true → RC.Hub.Seven.isCanon eps m = true → reachOk m = true → m ∈ orbs
+'RC.Hub.Seven.scanCanon_mem' depends on axioms: [propext, Quot.sound]
+@RC.Hub.Seven.reachPair_of_CE : ∀ {n : ℕ},
+  n ≤ 7 →
+    ∀ (base : List (Fin n × Fin n)) (mask : ℕ) {x y : Fin n},
+      connectivityEvent x y (RC.Hub.Seven.listEd (RC.Hub.Seven.maskFinEdges base mask)) →
+        RC.Hub.Seven.reachPair (List.map (fun p => (↑p.1, ↑p.2)) base) mask ↑x ↑y = true
+'RC.Hub.Seven.reachPair_of_CE' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Hub.Seven.all_orbitsG0_ok : RC.Hub.Seven.checkMasks RC.Hub.Seven.edgesG0 RC.Hub.Seven.check4 RC.Hub.Seven.orbitsG0 =
+  true
+'RC.Hub.Seven.all_orbitsG0_ok' depends on axioms: [propext]
+RC.Hub.Seven.all_orbits6_ok : RC.Hub.Seven.checkMasks RC.Hub.Seven.edgesK6 RC.Hub.Seven.check4 RC.Hub.Seven.orbits6 =
+  true
+'RC.Hub.Seven.all_orbits6_ok' depends on axioms: [propext]
+RC.Hub.Seven.all_orbits3_ok : RC.Hub.Seven.checkMasks RC.Hub.Seven.edgesK5 RC.Hub.Seven.check3 RC.Hub.Seven.orbits3 =
+  true
+'RC.Hub.Seven.all_orbits3_ok' depends on axioms: [propext]
+RC.Hub.Seven.mask_K5_3term_nonneg : ∀ (m : ℕ),
+  RC.Hub.Seven.degInList 3 (RC.Hub.Seven.maskFinEdges RC.Hub.Seven.edgesK5Fin m) ≠ 1 ∧
+      RC.Hub.Seven.degInList 3 (RC.Hub.Seven.maskFinEdges RC.Hub.Seven.edgesK5Fin m) ≠ 2 →
+    RC.Hub.Seven.degInList 4 (RC.Hub.Seven.maskFinEdges RC.Hub.Seven.edgesK5Fin m) ≠ 1 ∧
+        RC.Hub.Seven.degInList 4 (RC.Hub.Seven.maskFinEdges RC.Hub.Seven.edgesK5Fin m) ≠ 2 →
+      connectivityEvent 0 1 (RC.Hub.Seven.listEd (RC.Hub.Seven.maskFinEdges RC.Hub.Seven.edgesK5Fin m)) →
+        connectivityEvent 0 2 (RC.Hub.Seven.listEd (RC.Hub.Seven.maskFinEdges RC.Hub.Seven.edgesK5Fin m)) →
+          ∀ (k : ℕ), 0 ≤ RC.Hub.Seven.C_list 0 1 0 2 (RC.Hub.Seven.maskFinEdges RC.Hub.Seven.edgesK5Fin m) k
+'RC.Hub.Seven.mask_K5_3term_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Hub.Seven.mask_K6_4term_nonneg : ∀ (m : ℕ),
+  RC.Hub.Seven.degInList 4 (RC.Hub.Seven.maskFinEdges RC.Hub.Seven.edgesK6Fin m) ≠ 1 ∧
+      RC.Hub.Seven.degInList 4 (RC.Hub.Seven.maskFinEdges RC.Hub.Seven.edgesK6Fin m) ≠ 2 →
+    RC.Hub.Seven.degInList 5 (RC.Hub.Seven.maskFinEdges RC.Hub.Seven.edgesK6Fin m) ≠ 1 ∧
+        RC.Hub.Seven.degInList 5 (RC.Hub.Seven.maskFinEdges RC.Hub.Seven.edgesK6Fin m) ≠ 2 →
+      connectivityEvent 0 1 (RC.Hub.Seven.listEd (RC.Hub.Seven.maskFinEdges RC.Hub.Seven.edgesK6Fin m)) →
+        connectivityEvent 2 3 (RC.Hub.Seven.listEd (RC.Hub.Seven.maskFinEdges RC.Hub.Seven.edgesK6Fin m)) →
+          connectivityEvent 0 2 (RC.Hub.Seven.listEd (RC.Hub.Seven.maskFinEdges RC.Hub.Seven.edgesK6Fin m)) →
+            ∀ (k : ℕ), 0 ≤ RC.Hub.Seven.C_list 0 1 2 3 (RC.Hub.Seven.maskFinEdges RC.Hub.Seven.edgesK6Fin m) k
+'RC.Hub.Seven.mask_K6_4term_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Hub.Seven.mask_G0_n7_nonneg : ∀ (m : ℕ),
+  3 ≤ RC.Hub.Seven.degInList 4 (RC.Hub.Seven.maskFinEdges RC.Hub.Seven.edgesG0Fin m) →
+    3 ≤ RC.Hub.Seven.degInList 5 (RC.Hub.Seven.maskFinEdges RC.Hub.Seven.edgesG0Fin m) →
+      3 ≤ RC.Hub.Seven.degInList 6 (RC.Hub.Seven.maskFinEdges RC.Hub.Seven.edgesG0Fin m) →
+        connectivityEvent 0 1 (RC.Hub.Seven.listEd (RC.Hub.Seven.maskFinEdges RC.Hub.Seven.edgesG0Fin m)) →
+          connectivityEvent 2 3 (RC.Hub.Seven.listEd (RC.Hub.Seven.maskFinEdges RC.Hub.Seven.edgesG0Fin m)) →
+            connectivityEvent 0 2 (RC.Hub.Seven.listEd (RC.Hub.Seven.maskFinEdges RC.Hub.Seven.edgesG0Fin m)) →
+              ∀ (k : ℕ), 0 ≤ RC.Hub.Seven.C_list 0 1 2 3 (RC.Hub.Seven.maskFinEdges RC.Hub.Seven.edgesG0Fin m) k
+'RC.Hub.Seven.mask_G0_n7_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Hub.Seven.C_list_allowed_nonneg : ∀ (M n : ℕ) (a b c d : Fin n) (es : List (Fin n × Fin n)),
+  n + es.length = M → RC.Hub.Seven.Allowed n a b c d es → ∀ (k : ℕ), 0 ≤ RC.Hub.Seven.C_list a b c d es k
+'RC.Hub.Seven.C_list_allowed_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Hub.Seven.g0_seven_cov_nonneg : ∀ (E : RC.Hub.Ed (Fin 7)) (z : Sym2 (Fin 7) → ℝ) (q : ℝ),
+  (∀ (x : Fin 7), s(x, x) ∉ E) →
+    (∀ (i j : Fin 4), s(⟨↑i, ⋯⟩, ⟨↑j, ⋯⟩) ∉ E) →
+      0 ≤ q → (∀ e ∈ E, 0 ≤ z e) → 0 ≤ (RC.Hub.baseLaw E z q ![0, 1, 2, 3]).cov
+@RC.Hub.seven_vertex_correlation : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V),
+  Fintype.card V ≤ 7 →
+    ∀ (q : ℝ) (z : Sym2 V → ℝ),
+      0 < q →
+        q < 1 →
+          (∀ e ∈ G.edgeSet, 0 < z e) →
+            ∀ (a b c d : V), a ≠ b → a ≠ c → a ≠ d → b ≠ c → b ≠ d → c ≠ d → CorrelationInequality G q z a b c d
+@RC.Hub.ultra_seven_core_witness : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (q : ℝ) (z : Sym2 V → ℝ)
+  (a : RC.Hub.Quad V),
+  Function.Injective a →
+    0 < q →
+      q < 1 →
+        (∀ e ∈ G.edgeSet, 0 < z e) →
+          ¬CorrelationInequality G q z (a 0) (a 1) (a 2) (a 3) →
+            ∃ H z' a',
+              H.edgeFinset.card ≤ G.edgeFinset.card ∧
+                (∀ e ∈ H.edgeSet, 0 < z' e) ∧
+                  Function.Injective a' ∧
+                    RC.Hub.UltraDumbbellCore H.edgeFinset a' ∧
+                      8 ≤ Fintype.card V ∧ ¬CorrelationInequality H q z' (a' 0) (a' 1) (a' 2) (a' 3)
+RC.Hub.ultra_seven_core_iff : Target ↔ RC.Hub.UltraSevenCoreTarget
+'RC.Hub.Seven.g0_seven_cov_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.seven_vertex_correlation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.ultra_seven_core_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RC.Hub.ultra_seven_core_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+checking HubSevenLift
+8da8f99572f02a9b7d3b521ae58eb3d81df71f1f836cd0349a49608604c8b90a  HubSevenLift.lean
+checking HubLiftAudit
+6755bf114b40c3bcc5f2c25629f4ec68038dc2e5c98994c5e3e85e1e6d130082  HubLiftAudit.lean
+@CorrelationInequality : {V : Type u_1} → [Fintype V] → SimpleGraph V → ℝ → (Sym2 V → ℝ) → V → V → V → V → Prop
+'OMA.S_random_cluster_connectivity_positive_correlation.CorrelationInequality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RC.Hub.SevenLift.after_pruning : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (a : RC.Hub.Quad V) (q : ℝ)
+  (z : Sym2 V → ℝ),
+  Function.Injective a →
+    0 < q →
+      q < 1 →
+        (∀ e ∈ G.edgeSet, 0 < z e) →
+          ∀ (r : ℕ),
+            (RC.Hub.Support.widthSet (RC.Hub.Triple.reduced G.edgeFinset a) a r).card ≤ 7 →
+              CorrelationInequality G q z (a 0) (a 1) (a 2) (a 3)
+'RC.Hub.SevenLift.after_pruning' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.SevenLift.up_to_three : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (a : RC.Hub.Quad V) (q : ℝ)
+  (z : Sym2 V → ℝ),
+  Function.Injective a →
+    0 < q →
+      q < 1 →
+        (∀ e ∈ G.edgeSet, 0 < z e) →
+          (RC.Hub.Support.activeInterior (RC.Hub.Triple.reduced G.edgeFinset a) a).card ≤ 3 →
+            CorrelationInequality G q z (a 0) (a 1) (a 2) (a 3)
+'RC.Hub.SevenLift.up_to_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.SevenLift.four_thin : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (a : RC.Hub.Quad V) (q : ℝ)
+  (z : Sym2 V → ℝ),
+  Function.Injective a →
+    0 < q →
+      q < 1 →
+        (∀ e ∈ G.edgeSet, 0 < z e) →
+          (RC.Hub.Support.activeInterior (RC.Hub.Triple.reduced G.edgeFinset a) a).card ≤ 4 →
+            ∀ (i : Fin 4),
+              (∀ (x y : V),
+                  x ∈ RC.Hub.Support.activeInterior (RC.Hub.Triple.reduced G.edgeFinset a) a →
+                    y ∈ RC.Hub.Support.activeInterior (RC.Hub.Triple.reduced G.edgeFinset a) a →
+                      s(a i, x) ∈ G.edgeFinset → s(a i, y) ∈ G.edgeFinset → x = y) →
+                CorrelationInequality G q z (a 0) (a 1) (a 2) (a 3)
+'RC.Hub.SevenLift.four_thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Hub.SevenLift.bounded_iff : ∀ (q : ℝ),
+  0 < q → q < 1 → ∀ (N M : ℕ), RC.Hub.Support.Bounded q N M ↔ RC.Hub.SevenLift.Test q N M
+'RC.Hub.SevenLift.bounded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Hub.SevenLift.original_iff : Target ↔ ∀ (q : ℝ), 0 < q → q < 1 → ∀ (N M : ℕ), RC.Hub.SevenLift.Test q N M
+'RC.Hub.SevenLift.original_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
