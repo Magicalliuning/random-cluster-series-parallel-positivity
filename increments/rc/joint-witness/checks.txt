@@ -1,0 +1,24 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+checking HubRelabel
+5dc083bc5f7d389d02fc65ec5906069aba790e88076f85b25bbffa16729960b2  HubRelabel.lean
+checking HubJointWitness
+1d6228a150e03202bf6577edfd2f2dc59d16e46c5c7a1232c642489cc80b5e3f  HubJointWitness.lean
+checking HubJointAudit
+1963b670bee54af8cbd5780dcc79bcb5d9421ce89f15bf1ec7e4047316463f46  HubJointAudit.lean
+@CorrelationInequality : {V : Type u_1} → [Fintype V] → SimpleGraph V → ℝ → (Sym2 V → ℝ) → V → V → V → V → Prop
+'OMA.S_random_cluster_connectivity_positive_correlation.CorrelationInequality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@RC.Hub.Joint.relabel : ∀ {V : Type u_1} {W : Type u_2} [inst : Fintype V] [inst_1 : Fintype W] (e : V ≃ W)
+  (E : RC.Hub.Ed V) (z : Sym2 V → ℝ) (q : ℝ) (a : RC.Hub.Quad V),
+  0 < q →
+    (RC.Hub.baseLaw (Finset.image (Sym2.map ⇑e) E) (z ∘ Sym2.map ⇑e.symm) q (⇑e ∘ a)).cov = (RC.Hub.baseLaw E z q a).cov
+'RC.Hub.Joint.relabel' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RC.Hub.Joint.dip_of_failure : ∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (q : ℝ) (z : Sym2 V → ℝ)
+  (a : RC.Hub.Quad V),
+  0 < q →
+    q < 1 →
+      (∀ e ∈ G.edgeSet, 0 < z e) → ¬CorrelationInequality G q z (a 0) (a 1) (a 2) (a 3) → RC.Hub.Joint.InitialDip G a
+'RC.Hub.Joint.dip_of_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+RC.Hub.Joint.original_iff : Target ↔ RC.Hub.Joint.JointTest
+'RC.Hub.Joint.original_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
